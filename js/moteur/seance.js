@@ -3,7 +3,7 @@
 // Priorités : les nuances à revoir, puis les confusions, puis les nouvelles. S'il reste de la place, des étapes « libres »
 // se décident en cours de route : elles reprennent d'abord ce qui vient d'être manqué.
 
-import { NIVEAUX, REVISION, SEANCE } from '../reglages.js';
+import { CATALOGUE, NIVEAUX, REVISION, SEANCE, TERRAIN } from '../reglages.js';
 import { aRevoir, confusionsActives, SORTIE } from './revision.js';
 
 const melanger = (liste, hasard) => liste.map((x) => ({ x, cle: hasard() })).sort((a, b) => a.cle - b.cle).map(({ x }) => x);
@@ -130,12 +130,15 @@ export function questionSuivante(seance, { progression, generateur, paliers }, h
     const rivale = due && confusionsActives(progression).find((c) => c.ids.includes(id))?.ids.find((x) => x !== id);
     const duel = rivale && generateur.duel({ cible: id, adversaire: rivale });
     if (duel) return duel;
+    const { boite } = progression.nuances[id];
+    // Une fois tous les paliers ouverts, les nuances bien connues se retrouvent en mode terrain.
+    const terrain = paliers === CATALOGUE.paliers && boite >= TERRAIN.boite;
     const recreerPermis = posees.filter((q) => q.exercice === 'recreer' && !q.cibleVisible).length < SEANCE.recreer;
-    const epreuves = melanger(REVISION.epreuves[progression.nuances[id].boite - 1].filter(([e]) => e !== 'recreer' || recreerPermis), hasard);
+    const epreuves = melanger(REVISION.epreuves[boite - 1].filter(([e]) => e !== 'recreer' || recreerPermis), hasard);
     // Pas deux fois de suite le même exercice, si on peut l'éviter
     epreuves.sort(([a], [b]) => (a === posees.at(-1)?.exercice) - (b === posees.at(-1)?.exercice));
     for (const [exercice, niveau] of epreuves) {
-      const question = exercice === 'recreer' ? generateur.recreer({ cible: id, paliers }) : auPlus(exercice, niveau, { cible: id });
+      const question = exercice === 'recreer' ? generateur.recreer({ cible: id, paliers }) : auPlus(exercice, niveau, { cible: id, terrain });
       if (question) return question;
     }
     return null;

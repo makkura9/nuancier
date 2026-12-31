@@ -42,7 +42,7 @@ test('chaque module importé existe, à la majuscule près, et fournit ce qu\'on
 test('chemins relatifs, et aucune ressource externe', () => {
   const adresses = [
     ...[...page.matchAll(/\b(?:href|src)="([^"]+)"/g)].map((m) => m[1]),
-    ...[...scripts.values()].flatMap((code) => [...code.matchAll(/\bfetch\('([^']+)'/g)].map((m) => m[1]))
+    ...[...scripts.values()].flatMap((code) => [...code.matchAll(/\bfetch\('([^']+)'|'(donnees\/[^']+)'/g)].map((m) => m[1] ?? m[2]))
   ];
   assert.ok(adresses.length >= 5);
   for (const a of adresses) assert.ok(fichiers.includes(a) || a === 'version.json', a);

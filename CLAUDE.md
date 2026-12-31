@@ -6,7 +6,7 @@ Appli web pour apprendre à nommer et à reconnaître les nuances de couleurs. U
 - Référence : `docs/cahier-des-charges.md`. S'il contredit ce fichier, c'est lui qui l'emporte.
 - Plan validé le 31 décembre 2026 : `docs/plan.md`. Ses points 1 à 22 s'appliquent ; les sections 8 et suivantes disent ce que chaque phase a changé ou fixé.
 
-**Avancement : phases 0 à 4 validées. Phase 5/8 faite, en ligne depuis le 31 décembre 2026 (version 0.5.0). Le soir du 31 décembre, l'utilisateur a demandé d'enchaîner les phases 5 à 8 sans attendre ; il les valide ensuite. Prochaine étape : la phase 6.** (À mettre à jour à chaque fin de phase.)
+**Avancement : phases 0 à 4 validées. Phases 5 et 6 faites et en ligne (version 0.6.0), à valider. Le soir du 31 décembre, l'utilisateur a demandé d'enchaîner les phases 5 à 8 sans attendre ; il les valide ensuite. Prochaine étape : la phase 7.** (À mettre à jour à chaque fin de phase.)
 
 ## Façon de travailler
 
@@ -30,6 +30,8 @@ Appli web pour apprendre à nommer et à reconnaître les nuances de couleurs. U
   2. Tests, enregistrement, puis `git push` : GitHub Pages publie la racine de `main`.
   3. `node outils/en-ligne.js`, qui attend la nouvelle version et compare chaque fichier.
 - `js/app.js` associe chaque adresse (`#/jeu`) à un écran, c'est-à-dire une fonction qui rend `{ titre, contenu, ambiance, onglet }`. Un exercice de plus : un fichier dans `js/exercices/`, son nom dans `js/exercices/tous.js`, qui dit ce qu'il doit fournir, et dans `MELANGE` (`js/ecrans/partie.js`).
+- Une scène de plus : un dessin dans `images/scenes/` et ses objets dans `donnees/scenes.json`. `tests/scenes.test.js` dit les règles : décor en gris neutres, une zone à colorier par objet, un nom d'objet qui ne donne pas la réponse.
+- Mode terrain : la question porte alors `terrain`, les couleurs à montrer à la place des références. Pour afficher une nuance dans une question, toujours passer par `couleurMontree` (`js/exercices/correction.js`).
 - Les autres sites du compte partagent le même stockage : toujours passer par `js/memoire.js`, qui ajoute le préfixe `nuancier.`, et ne jamais tout effacer.
 - `js/moteur/` ne connaît ni écran ni navigateur. `questions.js` fabrique et corrige les questions (de simples objets, avec des identifiants de nuances), `explication.js` écrit les phrases, `couleur.js` calcule. Les tests recontrôlent 10 000 questions par exercice.
 - La progression est un simple objet (`sauvegarde.js` en donne la forme), que `revision.js`, `jeu.js` et `seance.js` lisent et modifient. Changer sa forme : augmenter `FORMAT` et convertir l'ancienne dans `reparer`, car l'utilisateur a une vraie progression à ne pas perdre.

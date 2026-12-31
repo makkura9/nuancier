@@ -96,6 +96,17 @@ export const INTRUS = {
   ecartFamille: 10 //   et il ne ressemble à aucune nuance de leur famille, même absente de la question
 };
 
+export const SCENE = { objets: 5 }; // objets en couleur quand il faut toucher le bon
+
+// Mode terrain, au dernier palier : la couleur montrée s'écarte un peu de la référence. Un nom couvre une zone, pas un point.
+export const TERRAIN = {
+  exercices: ['quiz', 'duel', 'scene'],
+  ecart: 3, //    au plus
+  marge: 2, //    elle reste au moins deux fois plus proche du bon nom que de tout autre
+  tirages: 40, // couleurs essayées : on garde la plus écartée de celles qui conviennent
+  boite: 4 //     dans la séance : seulement pour les nuances arrivées à cette boîte
+};
+
 // Révisions : une réussite fait avancer la nuance d'une boîte, une erreur la ramène à la première.
 export const REVISION = {
   delais: [1, 2, 4, 8, 16], // attente dans chaque boîte, en jours ; réussie dans la dernière, la nuance quitte la séance
@@ -103,11 +114,11 @@ export const REVISION = {
   partDuPalier: 0.8, //        part d'un palier à acquérir pour ouvrir le suivant
   // Ce qu'on demande dans chaque boîte, de plus en plus difficile. Un niveau impossible est remplacé par un plus facile.
   epreuves: [
-    [['quiz', 'facile']],
-    [['quiz', 'moyen'], ['duel', 'facile']],
-    [['quiz', 'moyen'], ['duel', 'moyen'], ['recreer']],
-    [['quiz', 'difficile'], ['duel', 'moyen'], ['recreer']],
-    [['quiz', 'difficile'], ['duel', 'difficile'], ['recreer']]
+    [['quiz', 'facile'], ['scene', 'facile']],
+    [['quiz', 'moyen'], ['scene', 'facile'], ['duel', 'facile']],
+    [['quiz', 'moyen'], ['scene', 'moyen'], ['duel', 'moyen'], ['recreer']],
+    [['quiz', 'difficile'], ['scene', 'moyen'], ['duel', 'moyen'], ['recreer']],
+    [['quiz', 'difficile'], ['scene', 'difficile'], ['duel', 'difficile'], ['recreer']]
   ]
 };
 

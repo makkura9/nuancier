@@ -7,11 +7,13 @@ import { enregistrer, estAcquise, paliersOuverts, terminer } from '../js/moteur/
 import { creerGenerateur } from '../js/moteur/questions.js';
 import { attente, noterConfusion, presenter, SORTIE } from '../js/moteur/revision.js';
 import { progressionVide, reparer } from '../js/moteur/sauvegarde.js';
+import { lireLesScenes } from '../js/moteur/scenes.js';
 import { composer, compterLesEtapes, questionSuivante } from '../js/moteur/seance.js';
-import { CATALOGUE, REVISION, SEANCE } from '../js/reglages.js';
+import { CATALOGUE, REVISION, SEANCE, TERRAIN } from '../js/reglages.js';
 
 const nuances = JSON.parse(await readFile(new URL('../donnees/nuances.json', import.meta.url), 'utf8'));
 const parId = new Map(nuances.map((n) => [n.id, n]));
+const scenes = lireLesScenes(JSON.parse(await readFile(new URL('../donnees/scenes.json', import.meta.url), 'utf8')), nuances);
 const DEBUT = 20_000;
 
 function hasardDe(graine) {
@@ -93,11 +95,14 @@ function jouer({ progression, generateur, jour, hasard, reussite }) {
       presenter(progression, aPresenter, jour);
       decouvertes += 1;
     }
-    const nomme = ['quiz', 'duel', 'recreer'].includes(question.exercice);
+    const nomme = ['quiz', 'duel', 'scene', 'recreer'].includes(question.exercice);
     // Présentation avant interrogation, et rien qui sorte des paliers ouverts
     if (nomme) assert.ok(progression.nuances[question.cible], `jamais présentée : ${contexte}`);
     for (const id of question.choix ?? question.ordre ?? []) assert.ok(parId.get(id).palier <= paliers, contexte);
     if (etape.id) assert.equal(question.cible, etape.id, contexte);
+    // Le mode terrain attend le dernier palier, et une nuance déjà bien connue.
+    const enTerrain = paliers === CATALOGUE.paliers && nomme && progression.nuances[question.cible].boite >= TERRAIN.boite;
+    if (question.terrain) assert.ok(enTerrain && TERRAIN.exercices.includes(question.exercice), contexte);
     // La même nuance ne revient pas coup sur coup.
     const derniers = seance.resultats.slice(-2).map((r) => r.question).filter((q) => q.exercice !== 'intrus').map((q) => q.cible);
     if (nomme) assert.ok(!derniers.includes(question.cible), contexte);
@@ -121,34 +126,43 @@ function jouer({ progression, generateur, jour, hasard, reussite }) {
 /** Suit un joueur pendant des mois. « assiduite » : la part des jours où il joue. */
 function suivre({ graine, reussite, assiduite = 1, jours = 420 }) {
   const hasard = hasardDe(graine);
-  const generateur = creerGenerateur(nuances, hasard);
+  const generateur = creerGenerateur(nuances, hasard, scenes);
   let progression = progressionVide();
   let toutesVues = null;
   let seances = 0;
+  const faits = { terrain: 0 };
   for (let jour = DEBUT; jour < DEBUT + jours; jour++) {
     if (hasard() >= assiduite) continue;
-    if (jouer({ progression, generateur, jour, hasard, reussite })) seances += 1;
+    const resultats = jouer({ progression, generateur, jour, hasard, reussite });
+    if (resultats) seances += 1;
+    for (const { question } of resultats ?? []) {
+      faits[question.exercice] = (faits[question.exercice] ?? 0) + 1;
+      if (question.terrain) faits.terrain += 1;
+    }
     // Fermer puis rouvrir l'appli ne change rien.
     const relue = reparer(JSON.parse(JSON.stringify(progression)), nuances, jour);
     assert.deepEqual(relue, progression);
     progression = relue;
     if (toutesVues === null && Object.keys(progression.nuances).length === nuances.length) toutesVues = jour - DEBUT + 1;
   }
-  return { progression, toutesVues, seances };
+  return { progression, toutesVues, seances, faits };
 }
 
 test('un an de séances : chaque question est permise, et tout le catalogue est découvert puis acquis', () => {
   for (const [graine, reussite, assiduite] of [[11, 0.8, 1], [12, 0.8, 1], [13, 0.95, 1], [14, 0.9, 0.7]]) {
-    const { progression, toutesVues } = suivre({ graine, reussite, assiduite });
+    const { progression, toutesVues, faits } = suivre({ graine, reussite, assiduite });
     assert.ok(toutesVues !== null, `nuances découvertes : ${Object.keys(progression.nuances).length}`);
     assert.ok(nuances.every((n) => estAcquise(progression, n)));
     assert.equal(paliersOuverts(progression, nuances), CATALOGUE.paliers);
+    // Tous les exercices servent, et le mode terrain finit par venir.
+    assert.deepEqual(Object.keys(faits).sort(), ['duel', 'intrus', 'quiz', 'recreer', 'scene', 'terrain', 'trier']);
+    for (const [quoi, n] of Object.entries(faits)) assert.ok(n >= 50, `${quoi} : ${n} fois. ${JSON.stringify(faits)}`);
   }
 });
 
 test('le palier 2 s\'ouvre au plus tôt le dixième jour', () => {
   const hasard = hasardDe(21);
-  const generateur = creerGenerateur(nuances, hasard);
+  const generateur = creerGenerateur(nuances, hasard, scenes);
   const progression = progressionVide();
   let ouverture = null;
   for (let j = 1; j <= 15; j++) {
@@ -159,7 +173,7 @@ test('le palier 2 s\'ouvre au plus tôt le dixième jour', () => {
 });
 
 test('une erreur revient dans la même séance, un peu plus tard et dans l\'autre sens', () => {
-  const generateur = creerGenerateur(nuances, hasardDe(31));
+  const generateur = creerGenerateur(nuances, hasardDe(31), scenes);
   const progression = progressionVide();
   const etapes = composerAvec(progression);
   const seance = { etapes, resultats: [] };
@@ -176,7 +190,7 @@ test('une erreur revient dans la même séance, un peu plus tard et dans l\'autr
 });
 
 test('une nuance confondue est révisée en duel contre sa rivale', () => {
-  const generateur = creerGenerateur(nuances, hasardDe(41));
+  const generateur = creerGenerateur(nuances, hasardDe(41), scenes);
   const progression = progressionAvec([['vert-canard', 2, 3]], DEBUT);
   noterConfusion(progression, 'vert-canard', 'bleu-petrole', DEBUT - 3);
   const etapes = composerAvec(progression);

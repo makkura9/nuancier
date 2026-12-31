@@ -5,11 +5,11 @@ import { compter, el, insecables, majuscule, pastilleDeFamille } from '../interf
 import { garder, lire } from '../memoire.js';
 import { paliersOuverts, resteAAcquerir } from '../moteur/jeu.js';
 import { CATALOGUE, NIVEAUX, PARTIE } from '../reglages.js';
-import { exercicesDe, nouvellePartie, reprise } from './partie.js';
+import { exercicesDe, nouvellePartie, reprise, terrainPossible } from './partie.js';
 
 const CHOIX = { melange: 'Mélange', ...Object.fromEntries(Object.entries(EXERCICES).map(([cle, { nom }]) => [cle, nom])) };
 const DIFFICULTES = { facile: 'Facile', moyen: 'Moyen', difficile: 'Difficile' };
-const PAR_DEFAUT = { exercice: 'melange', niveau: 'facile', cibleVisible: false, famille: null, paliers: 1 };
+const PAR_DEFAUT = { exercice: 'melange', niveau: 'facile', cibleVisible: false, terrain: false, famille: null, paliers: 1 };
 
 /** Le jeu libre se joue sur les paliers ouverts, sauf si le joueur a choisi de tout débloquer. */
 const paliersPermis = ({ progression, nuances }) => (lire('tout-debloquer', false) === true ? CATALOGUE.paliers : paliersOuverts(progression, nuances));
@@ -31,6 +31,7 @@ export function optionsGardees(contexte) {
     exercice: Object.hasOwn(CHOIX, brut?.exercice) ? brut.exercice : PAR_DEFAUT.exercice,
     niveau: NIVEAUX.includes(brut?.niveau) ? brut.niveau : PAR_DEFAUT.niveau,
     cibleVisible: brut?.cibleVisible === true,
+    terrain: brut?.terrain === true,
     famille: CATALOGUE.familles.includes(brut?.famille) ? brut.famille : null,
     paliers: Number.isInteger(brut?.paliers) && brut.paliers >= 1 ? Math.min(brut.paliers, maximum) : maximum
   };
@@ -39,13 +40,14 @@ export function optionsGardees(contexte) {
 
 const nomDesPaliers = (n) => (n === 1 ? 'palier 1' : `paliers 1 à ${n}`);
 
-export const decrireOptions = ({ exercice, niveau, cibleVisible, famille, paliers }) =>
+export const decrireOptions = ({ exercice, niveau, cibleVisible, terrain, famille, paliers }) =>
   [
     `${PARTIE.questions} questions`,
     exercice === 'melange' ? null : CHOIX[exercice].toLowerCase(),
     famille,
     exercice === 'recreer' ? (cibleVisible ? 'modèle visible' : null) : `niveau ${niveau}`,
-    nomDesPaliers(paliers)
+    nomDesPaliers(paliers),
+    terrain && terrainPossible({ exercice, paliers }) && 'mode terrain'
   ].filter(Boolean).join(', ');
 
 export function jeuLibre(contexte) {
@@ -80,7 +82,9 @@ export function jeuLibre(contexte) {
   }
 
   const compte = el('p', { class: 'aide', role: 'status' });
+  const aideDuTerrain = el('p', { class: 'aide' }, 'Mode terrain : les couleurs s\'écartent un peu de la référence, comme dans la vie.');
   const mettreAJour = () => {
+    aideDuTerrain.hidden = !terrainPossible(choix);
     const grises = groupes.map((actualiser) => actualiser()).some(Boolean);
     const manque = grises ? ' Les choix grisés manquent de questions' : '';
     const conseil = choix.paliers < maximum ? ' : montez d\'un palier.' : '.';
@@ -99,6 +103,8 @@ export function jeuLibre(contexte) {
     // « Recréer » n'a pas de niveau : c'est de voir ou non le modèle qui change tout.
     groupe('niveau', 'Difficulté', Object.entries(DIFFICULTES), { utile: () => choix.exercice !== 'recreer' }),
     groupe('cibleVisible', 'Modèle', [[false, 'Caché'], [true, 'Visible']], { utile: () => choix.exercice === 'recreer' }),
+    groupe('terrain', 'Couleurs', [[false, 'Exactes'], [true, 'Mode terrain']], { utile: () => terrainPossible(choix) }),
+    aideDuTerrain,
     groupe('famille', 'Famille', [[null, 'Toutes'], ...CATALOGUE.familles.map((f) => [f, majuscule(f), pastilleDeFamille(contexte, f)])], { classe: 'familles' }),
     el('div', { class: 'pied' }, el('button', { type: 'button', class: 'bouton', onclick: () => nouvellePartie(contexte, choix) }, 'Commencer')));
   mettreAJour();

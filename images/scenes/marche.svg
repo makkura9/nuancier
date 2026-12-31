@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400">
+  <!-- Fond et poteaux -->
+  <rect width="360" height="400" rx="16" fill="#c6c6c6"/>
+  <path d="M30 84h300v226H30z" fill="#b4b4b4"/>
+  <path d="M28 80v232M332 80v232" stroke="#8a8a8a" stroke-width="8"/>
+
+  <!-- Balance -->
+  <path d="M180 90v22M164 148c2 12 30 12 32 0M166 148l14-12 14 12" fill="none" stroke="#8a8a8a" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="180" cy="122" r="14" fill="#c6c6c6" stroke="#8a8a8a" stroke-width="3"/>
+  <path d="M180 122l5-8" stroke="#8a8a8a" stroke-width="3" stroke-linecap="round"/>
+
+  <g data-objet="store">
+    <path class="zone" fill="#a2a2a2" d="M42 20h276c4 0 6 1 7 4l21 52a20.75 17 0 0 1-41.5 0a20.75 17 0 0 1-41.5 0a20.75 17 0 0 1-41.5 0a20.75 17 0 0 1-41.5 0a20.75 17 0 0 1-41.5 0a20.75 17 0 0 1-41.5 0a20.75 17 0 0 1-41.5 0a20.75 17 0 0 1-41.5 0l21-52c1-3 3-4 7-4z"/>
+    <path d="M76.5 20L55.5 76M111.0 20L97.0 76M145.5 20L138.5 76M180.0 20L180.0 76M214.5 20L221.5 76M249.0 20L263.0 76M283.5 20L304.5 76" stroke="#c6c6c6" stroke-width="2.5"/>
+  </g>
+
+  <!-- Derrière : pommes, fromages, aubergines -->
+  <g data-objet="pommes">
+    <rect class="touche" x="34" y="158" width="96" height="72" fill="none"/>
+    <path class="zone" fill="#a2a2a2" stroke="#b4b4b4" stroke-width="2.5" d="M54 185c5-5 16-4 16 8 0 11-8 19-16 17-8 2-16-6-16-17 0-12 11-13 16-8z"/><path class="zone" fill="#a2a2a2" stroke="#b4b4b4" stroke-width="2.5" d="M83 185c5-5 16-4 16 8 0 11-8 19-16 17-8 2-16-6-16-17 0-12 11-13 16-8z"/><path class="zone" fill="#a2a2a2" stroke="#b4b4b4" stroke-width="2.5" d="M112 185c5-5 16-4 16 8 0 11-8 19-16 17-8 2-16-6-16-17 0-12 11-13 16-8z"/><path class="zone" fill="#a2a2a2" stroke="#b4b4b4" stroke-width="2.5" d="M68 163c5-5 16-4 16 8 0 11-8 19-16 17-8 2-16-6-16-17 0-12 11-13 16-8z"/><path class="zone" fill="#a2a2a2" stroke="#b4b4b4" stroke-width="2.5" d="M98 163c5-5 16-4 16 8 0 11-8 19-16 17-8 2-16-6-16-17 0-12 11-13 16-8z"/>
+    <path d="M54 186l3-7M83 186l3-7M112 186l3-7M68 164l3-7M98 164l3-7" stroke="#8a8a8a" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <g data-objet="fromages">
+    <rect class="touche" x="132" y="158" width="98" height="72" fill="none"/>
+    <path class="zone" fill="#a2a2a2" d="M142 186h78c3 0 5 2 5 5v18c0 3-2 5-5 5h-78c-3 0-5-2-5-5v-18c0-3 2-5 5-5z"/>
+    <path class="zone" fill="#a2a2a2" d="M154 162h36l20 22h-56c-3 0-5-2-5-5v-12c0-3 2-5 5-5z"/>
+    <path d="M137 197h88M149 171h50" stroke="#b4b4b4" stroke-width="2.5"/>
+    <path d="M165 178h.01M182 177h.01M154 206h.01M176 205h.01M200 206h.01" stroke="#c6c6c6" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <g data-objet="aubergines">
+    <rect class="touche" x="232" y="154" width="96" height="76" fill="none"/>
+    <g class="zone" fill="#a2a2a2" stroke="#b4b4b4" stroke-width="2.5">
+      <path d="M246 206c-10-2-13-12-6-18 9-8 24-12 38-22 7-4 15 6 9 13-10 13-24 29-41 27z"/>
+      <path d="M276 212c-11 0-15-10-9-17 8-9 22-14 34-26 7-5 16 4 11 12-8 14-20 31-36 31z"/>
+    </g>
+    <path d="M279 165c3-3 8-6 13-6 0 6-1 12-4 17M302 168c3-4 8-7 13-8 1 6 0 13-2 18" fill="none" stroke="#8a8a8a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M36 206h92v22H36zM134 212h94v16h-94zM234 206h92v22h-92z" fill="#8a8a8a"/>
+  <path d="M36 217h92M234 217h92" stroke="#a2a2a2" stroke-width="2.5"/>
+
+  <!-- Devant : poivrons, salades, tomates -->
+  <g data-objet="poivrons">
+    <rect class="touche" x="26" y="236" width="104" height="66" fill="none"/>
+    <g class="zone" fill="#a2a2a2" stroke="#b4b4b4" stroke-width="2.5">
+      <path d="M48 247c6-5 17-4 17 8 0 12-4 23-10 25-3 1-4-1-7-1s-4 2-7 1c-6-2-10-13-10-25 0-12 11-13 17-8z"/><path d="M112 247c6-5 17-4 17 8 0 12-4 23-10 25-3 1-4-1-7-1s-4 2-7 1c-6-2-10-13-10-25 0-12 11-13 17-8z"/><path d="M80 243c6-5 17-4 17 8 0 12-4 23-10 25-3 1-4-1-7-1s-4 2-7 1c-6-2-10-13-10-25 0-12 11-13 17-8z"/>
+    </g>
+    <path d="M48 248c0-5 2-8 5-10M112 248c0-5-2-8-5-10M80 244c0-5 2-8 5-10" fill="none" stroke="#8a8a8a" stroke-width="3" stroke-linecap="round"/>
+    <path d="M42 252v16M118 252v16M74 248v16" stroke="#c6c6c6" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <g data-objet="salades">
+    <rect class="touche" x="131" y="236" width="104" height="66" fill="none"/>
+    <g class="zone" fill="#a2a2a2" stroke="#b4b4b4" stroke-width="2.5">
+      <path d="M158.0 239.0A9.5 9.5 0 0 1 172.8 244.4A9.5 9.5 0 0 1 180.7 258.0A9.5 9.5 0 0 1 177.9 273.5A9.5 9.5 0 0 1 165.9 283.6A9.5 9.5 0 0 1 150.1 283.6A9.5 9.5 0 0 1 138.1 273.5A9.5 9.5 0 0 1 135.3 258.0A9.5 9.5 0 0 1 143.2 244.4A9.5 9.5 0 0 1 158.0 239.0z"/><path d="M208.0 239.0A9.5 9.5 0 0 1 222.8 244.4A9.5 9.5 0 0 1 230.7 258.0A9.5 9.5 0 0 1 227.9 273.5A9.5 9.5 0 0 1 215.9 283.6A9.5 9.5 0 0 1 200.1 283.6A9.5 9.5 0 0 1 188.1 273.5A9.5 9.5 0 0 1 185.3 258.0A9.5 9.5 0 0 1 193.2 244.4A9.5 9.5 0 0 1 208.0 239.0z"/>
+    </g>
+    <path d="M158 284v-26M158 268l-13-12M158 268l13-12M158 256l-8-12M158 256l8-12M208 284v-26M208 268l-13-12M208 268l13-12M208 256l-8-12M208 256l8-12" fill="none" stroke="#c6c6c6" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <g data-objet="tomates">
+    <rect class="touche" x="237" y="232" width="97" height="70" fill="none"/>
+    <circle class="zone" cx="248" cy="262" r="13" fill="#a2a2a2" stroke="#b4b4b4" stroke-width="2.5"/><circle class="zone" cx="271" cy="262" r="13" fill="#a2a2a2" stroke="#b4b4b4" stroke-width="2.5"/><circle class="zone" cx="294" cy="262" r="13" fill="#a2a2a2" stroke="#b4b4b4" stroke-width="2.5"/><circle class="zone" cx="317" cy="262" r="13" fill="#a2a2a2" stroke="#b4b4b4" stroke-width="2.5"/><circle class="zone" cx="259" cy="244" r="13" fill="#a2a2a2" stroke="#b4b4b4" stroke-width="2.5"/><circle class="zone" cx="282" cy="244" r="13" fill="#a2a2a2" stroke="#b4b4b4" stroke-width="2.5"/><circle class="zone" cx="305" cy="244" r="13" fill="#a2a2a2" stroke="#b4b4b4" stroke-width="2.5"/>
+    <path d="M244 253l4 3 4-3M248 256v-6M267 253l4 3 4-3M271 256v-6M290 253l4 3 4-3M294 256v-6M313 253l4 3 4-3M317 256v-6M255 235l4 3 4-3M259 238v-6M278 235l4 3 4-3M282 238v-6M301 235l4 3 4-3M305 238v-6" fill="none" stroke="#8a8a8a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path d="M26 276h104v26H26zM130 276h106v26H130zM236 276h98v26h-98z" fill="#8a8a8a"/>
+  <path d="M26 289h308M130 276v26M236 276v26" stroke="#a2a2a2" stroke-width="2.5"/>
+
+  <!-- Nappe -->
+  <g data-objet="nappe">
+    <path class="zone" fill="#a2a2a2" d="M14 302h332v74c-14 10-28 10-41 0-14 10-28 10-42 0-14 10-28 10-41 0-14 10-28 10-42 0-14 10-28 10-41 0-14 10-28 10-42 0-14 10-28 10-42 0-14 10-28 10-41 0z"/>
+    <path d="M55 312v62M97 312v62M139 312v62M180 312v62M222 312v62M263 312v62" stroke="#c6c6c6" stroke-width="2.5"/>
+  </g>
+
+  <!-- Seau de tulipes -->
+  <path d="M312 300v56M284 330c4 10 11 18 18 26M338 330c-4 10-9 18-15 26" fill="none" stroke="#8a8a8a" stroke-width="4" stroke-linecap="round"/>
+  <g data-objet="tulipes">
+    <rect class="touche" x="263" y="266" width="94" height="84" fill="none"/>
+    <g class="zone" fill="#b4b4b4" stroke="#c6c6c6" stroke-width="2.5" stroke-linejoin="round">
+      <path d="M312 271l7 9 9-8c5 20-2 34-16 34s-21-14-16-34l9 8z"/><path d="M283 304l7 9 9-8c5 20-2 34-16 34s-21-14-16-34l9 8z"/><path d="M338 304l7 9 9-8c5 20-2 34-16 34s-21-14-16-34l9 8z"/>
+    </g>
+  </g>
+  <path d="M281 352h62l-7 40c0 2-2 4-4 4h-40c-2 0-4-2-4-4z" fill="#8a8a8a"/>
+  <path d="M283 364h58" stroke="#a2a2a2" stroke-width="2.5"/>
+</svg>

@@ -1,4 +1,4 @@
-// Point de départ : charge le catalogue, puis affiche l'écran qui correspond à l'adresse.
+// Point de départ : charge le catalogue et les dessins, puis affiche l'écran qui correspond à l'adresse.
 
 import { aPropos } from './ecrans/a-propos.js';
 import { accueil } from './ecrans/accueil.js';
@@ -18,6 +18,7 @@ import { hexVersOklch } from './moteur/couleur.js';
 import { creerGenerateur } from './moteur/questions.js';
 import { numeroDuJour } from './moteur/revision.js';
 import { reparer } from './moteur/sauvegarde.js';
+import { lireLesScenes } from './moteur/scenes.js';
 import { CATALOGUE, FOND } from './reglages.js';
 
 const ECRANS = [
@@ -103,14 +104,29 @@ function remplacer(adresse) {
   afficher();
 }
 
-function preparer(nuances) {
+/** Un fichier de l'appli, ou une erreur : sans lui, elle ne peut pas démarrer. */
+async function charger(chemin) {
+  const reponse = await fetch(chemin);
+  if (!reponse.ok) throw new Error(`${chemin} : réponse ${reponse.status}`);
+  return reponse;
+}
+
+async function chargerLesDonnees() {
+  const [nuances, scenes] = await Promise.all(['donnees/nuances.json', 'donnees/scenes.json'].map(async (f) => (await charger(f)).json()));
+  const dessins = lireLesScenes(scenes, nuances);
+  await Promise.all([...dessins.values()].map(async (s) => (s.dessin = await (await charger(`images/scenes/${s.id}.svg`)).text())));
+  return { nuances, scenes: dessins };
+}
+
+function preparer({ nuances, scenes }) {
   const clarte = new Map(nuances.map((n) => [n.id, hexVersOklch(n.hex).l]));
   const contexte = {
     nuances,
+    scenes,
     parId: new Map(nuances.map((n) => [n.id, n])),
     // Chaque famille, de la nuance la plus claire à la plus sombre
     familles: new Map(CATALOGUE.familles.map((f) => [f, nuances.filter((n) => n.famille === f).sort((a, b) => clarte.get(b.id) - clarte.get(a.id))])),
-    generateur: creerGenerateur(nuances),
+    generateur: creerGenerateur(nuances, Math.random, scenes),
     aujourdhui: () => numeroDuJour(),
     progression: null,
     partie: null, // la partie libre et la séance du jour, chacune gardée tant qu'elle n'est pas finie
@@ -139,9 +155,7 @@ function relire(contexte) {
 
 async function demarrer() {
   try {
-    const reponse = await fetch('donnees/nuances.json');
-    if (!reponse.ok) throw new Error(`Réponse ${reponse.status}`);
-    contexte = preparer(await reponse.json());
+    contexte = preparer(await chargerLesDonnees());
   } catch (erreur) {
     console.error(erreur);
     zone.replaceChildren(

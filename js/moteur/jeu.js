@@ -92,7 +92,7 @@ export function semaineEnCours(joues, jour) {
 // --- Enregistrer ----------------------------------------------------------------------------------------------------------
 
 /** Exercices où une erreur veut dire « j'ai pris une nuance pour une autre ». Trier et L'intrus ne demandent aucun nom. */
-const NOMME = ['quiz', 'duel', 'recreer'];
+const NOMME = ['quiz', 'duel', 'scene', 'recreer'];
 
 /**
  * Enregistre une réponse et rend les points gagnés. En jeu libre, les boîtes ne bougent pas.

@@ -3,11 +3,13 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { ecart, hexVersLab, hexVersOklch, hexVersTsl, tslVersHex } from '../js/moteur/couleur.js';
 import { creerGenerateur, EXERCICES, scoreDeLEcart } from '../js/moteur/questions.js';
-import { CATALOGUE, ECARTS, FOND, INTRUS, NIVEAUX, PARTIE, RECREER, SOURCES, TRIER, VARIETE_MINIMALE } from '../js/reglages.js';
+import { lireLesScenes } from '../js/moteur/scenes.js';
+import { CATALOGUE, ECARTS, FOND, INTRUS, NIVEAUX, PARTIE, RECREER, SCENE, SOURCES, TERRAIN, TRIER, VARIETE_MINIMALE } from '../js/reglages.js';
 
 // Les contrôles recalculent tout à partir du catalogue, sans rien demander au générateur.
 const nuances = JSON.parse(await readFile(new URL('../donnees/nuances.json', import.meta.url), 'utf8'));
 const parId = new Map(nuances.map((n) => [n.id, n]));
+const scenes = lireLesScenes(JSON.parse(await readFile(new URL('../donnees/scenes.json', import.meta.url), 'utf8')), nuances);
 const memoire = new Map();
 function distance(a, b) {
   const cle = a < b ? `${a} ${b}` : `${b} ${a}`;
@@ -39,7 +41,7 @@ function hasardDe(graine) {
 /** 10 000 questions d'un exercice : tous les paliers, tous les niveaux, avec ou sans famille imposée. */
 function fabriquer(exercice, graine) {
   const hasard = hasardDe(graine);
-  const generateur = creerGenerateur(nuances, hasard);
+  const generateur = creerGenerateur(nuances, hasard, scenes);
   const questions = [];
   while (questions.length < NOMBRE) {
     const options = {
@@ -68,6 +70,21 @@ function controlerLesChoix({ question, options }, combien) {
 function controlerLaReponseUnique(generateur, question) {
   const bonnes = question.choix.filter((id) => generateur.corriger(question, id).juste);
   assert.deepEqual(bonnes, [question.cible], JSON.stringify(question));
+}
+
+/** Chaque nuance peut-elle avoir son objet ? */
+const montrables = (ids, objets) => ids.length === 0 || objets.some((o) => o.nuances.has(ids[0]) && montrables(ids.slice(1), objets.filter((x) => x !== o)));
+
+/** Une scène pouvait-elle montrer une autre nuance de la même famille ? Toutes les combinaisons sont essayées. */
+function parentePossible({ cible, niveau, scene }, options) {
+  const { objets } = scenes.get(scene);
+  const [admises, famille] = [ouvertes(options).map((n) => n.id).filter((id) => id !== cible && distance(cible, id) >= BANDES[niveau][0]), parId.get(cible).famille];
+  const completer = (prises, reste) => {
+    if (!montrables([cible, ...prises], objets)) return false;
+    if (prises.length === SCENE.objets - 1) return prises.some((id) => dansLaBande(distance(cible, id), niveau));
+    return reste.some((id, i) => prises.every((p) => distance(p, id) >= ECARTS.voisines) && completer([...prises, id], reste.slice(i + 1)));
+  };
+  return admises.filter((id) => parId.get(id).famille === famille).some((parente) => completer([parente], admises.filter((id) => id !== parente)));
 }
 
 const autresQue = (question) => question.choix.filter((id) => id !== question.cible);
@@ -115,6 +132,105 @@ test('duel : 10 000 questions', () => {
     premiere += question.choix[0] === question.cible ? 1 : 0;
   }
   assert.ok(Math.abs(premiere / NOMBRE - 0.5) < 0.03, `la bonne réponse vient en premier ${premiere} fois`);
+});
+
+test('scènes : 10 000 questions', () => {
+  const { generateur, questions } = fabriquer('scene', 23);
+  const sens = { nom: 0, couleur: 0 };
+  const parScene = new Map([...scenes.keys()].map((id) => [id, 0]));
+  const porteurs = new Map();
+  let sansParente = 0;
+  for (const { question, options } of questions) {
+    const contexte = JSON.stringify(question);
+    const [objets, portees] = [Object.keys(question.objets), Object.values(question.objets)];
+    controlerLesChoix({ question, options }, question.sens === 'nom' ? SCENE.objets : 4);
+    controlerLaReponseUnique(generateur, question);
+    assert.ok(dansLaBande(plusProche(question), options.niveau), contexte);
+    const { famille } = parId.get(question.cible);
+    if (options.famille) assert.equal(famille, options.famille, contexte);
+    // Chaque objet en couleur existe dans la scène, et peut porter la sienne sans surprendre.
+    const objet = (id) => scenes.get(question.scene).objets.find((o) => o.id === id);
+    for (const [id, nuance] of Object.entries(question.objets)) assert.ok(objet(id).nuances.has(nuance), contexte);
+    if (question.sens === 'nom') {
+      assert.deepEqual([...portees].sort(), [...question.choix].sort(), contexte);
+      if (!autresQue(question).some((id) => parId.get(id).famille === famille)) assert.ok(!parentePossible(question, options), `une parente était possible : ${contexte}`);
+    } else {
+      assert.deepEqual(portees, [question.cible], contexte);
+      // Les quatre noms conviennent à l'objet : aucun ne s'élimine tout seul.
+      for (const id of question.choix) assert.ok(objet(objets[0]).nuances.has(id), contexte);
+      const parentes = [...objet(objets[0]).nuances].filter((id) => id !== question.cible && parId.get(id).famille === famille && distance(id, question.cible) >= BANDES[options.niveau][0]);
+      if (!autresQue(question).some((id) => parId.get(id).famille === famille)) {
+        const permises = new Set(ouvertes(options).map((n) => n.id));
+        assert.deepEqual(parentes.filter((id) => permises.has(id)), [], `une parente était possible : ${contexte}`);
+      }
+    }
+    if (options.paliers > 2 && !autresQue(question).some((id) => parId.get(id).famille === famille)) sansParente += 1;
+    sens[question.sens] += 1;
+    parScene.set(question.scene, parScene.get(question.scene) + 1);
+    const porteur = `${question.scene} ${objets.find((id) => question.objets[id] === question.cible)}`;
+    porteurs.set(porteur, (porteurs.get(porteur) ?? 0) + 1);
+  }
+  assert.ok(Math.abs(sens.nom / NOMBRE - 0.5) < 0.05, JSON.stringify(sens));
+  for (const n of parScene.values()) assert.ok(Math.abs(n / NOMBRE - 1 / scenes.size) < 0.05, JSON.stringify([...parScene]));
+  // Chaque objet est tour à tour la bonne réponse.
+  assert.equal(porteurs.size, [...scenes.values()].reduce((n, s) => n + s.objets.length, 0));
+  assert.ok(Math.min(...porteurs.values()) >= 40, JSON.stringify([...porteurs]));
+  assert.ok(sansParente < 0.15 * NOMBRE, `${sansParente} questions sans autre nuance de la même famille`);
+});
+
+test('une scène d\'un seul objet ne pose qu\'une des deux questions', () => {
+  const [{ objets, ...reste }] = scenes.values();
+  const generateur = creerGenerateur(nuances, hasardDe(29), new Map([[reste.id, { ...reste, objets: objets.filter((o) => o.id === 'tente') }]]));
+  assert.ok(generateur.combien('scene') > 100);
+  assert.equal(generateur.scene({ sens: 'nom' }), null);
+  for (let i = 0; i < 100; i++) assert.equal(generateur.scene().sens, 'couleur');
+});
+
+test('mode terrain : 10 000 questions', () => {
+  // Les limites du cahier des charges et du point 18 du plan
+  assert.ok(TERRAIN.ecart <= 3 && TERRAIN.marge >= 2);
+  const hasard = hasardDe(24);
+  const generateur = creerGenerateur(nuances, hasard, scenes);
+  let [somme, nombre, immobiles] = [0, 0, 0];
+  for (let i = 0; i < NOMBRE; i++) {
+    const options = { niveau: NIVEAUX[i % 3], terrain: true };
+    const question = generateur[TERRAIN.exercices[Math.floor(i / 3) % TERRAIN.exercices.length]](options);
+    const contexte = JSON.stringify(question);
+    // Toutes les couleurs que l'on voit s'écartent, et elles seules : les autres réponses ne sont que des noms.
+    const montrees = question.exercice === 'duel' || question.sens === 'nom' ? question.choix : [question.cible];
+    assert.deepEqual(Object.keys(question.terrain).sort(), [...montrees].sort(), contexte);
+    for (const id of montrees) {
+      const e = ecart(question.terrain[id], parId.get(id).hex);
+      assert.ok(e <= TERRAIN.ecart, contexte);
+      // Nettement plus proche du bon nom que de tout autre. À plus de 15 de la référence, une nuance est hors de cause.
+      for (const n of nuances) if (n.id !== id && distance(n.id, id) < 15) assert.ok(ecart(question.terrain[id], n.hex) >= TERRAIN.marge * e, `${n.id} : ${contexte}`);
+      // Et chaque nom va nettement mieux à sa couleur qu'aux autres couleurs de la question.
+      for (const autre of montrees) {
+        if (autre === id) continue;
+        assert.ok(ecart(question.terrain[autre], parId.get(id).hex) >= TERRAIN.marge * e, contexte);
+        assert.ok(ecart(question.terrain[autre], question.terrain[id]) >= ECARTS.voisines, contexte);
+      }
+      somme += e;
+      nombre += 1;
+      immobiles += e < 0.5 ? 1 : 0;
+    }
+  }
+  assert.ok(somme / nombre > 2.3, `écart moyen : ${(somme / nombre).toFixed(2)}`);
+  assert.ok(immobiles < 0.005 * nombre, `${immobiles} couleurs sur ${nombre} n'ont pas bougé`);
+});
+
+test('hors du mode terrain, une question montre les références', () => {
+  const generateur = creerGenerateur(nuances, hasardDe(25), scenes);
+  for (const exercice of EXERCICES) for (const options of [{}, { terrain: false }]) assert.ok(!('terrain' in generateur[exercice](options)), exercice);
+  // Un duel imposé entre deux nuances confondues peut, lui aussi, se jouer en mode terrain.
+  assert.deepEqual(Object.keys(generateur.duel({ cible: 'vert-canard', adversaire: 'bleu-petrole', terrain: true }).terrain).sort(), ['bleu-petrole', 'vert-canard']);
+});
+
+test('sans dessins, pas de question de scène, et les autres exercices n\'en souffrent pas', () => {
+  const generateur = creerGenerateur(nuances, hasardDe(26));
+  assert.equal(generateur.scene(), null);
+  assert.equal(generateur.combien('scene'), 0);
+  assert.ok(generateur.quiz());
 });
 
 test('recréer la couleur : 10 000 questions', () => {
@@ -216,7 +332,7 @@ test('l\'intrus : 10 000 questions, un seul intrus défendable', () => {
 });
 
 test('le compte des questions est exact : quiz et duel', () => {
-  const generateur = creerGenerateur(nuances, hasardDe(6));
+  const generateur = creerGenerateur(nuances, hasardDe(6), scenes);
   let vides = 0;
   for (let paliers = 1; paliers <= CATALOGUE.paliers; paliers++) {
     for (const niveau of NIVEAUX) {
@@ -246,8 +362,26 @@ test('le compte des questions est exact : quiz et duel', () => {
   assert.ok(vides > 0, 'le contrôle doit aussi rencontrer des choix sans question');
 });
 
+test('le compte des questions est exact : scènes', () => {
+  const generateur = creerGenerateur(nuances, hasardDe(27), scenes);
+  for (const paliers of [1, 2, 6]) for (const niveau of NIVEAUX) for (const famille of [null, ...CATALOGUE.familles]) {
+    // Une à une : cette nuance se fait-elle trouver dans une scène, à ce niveau ?
+    const trouvables = ouvertes({ paliers, niveau }).filter((n) => (!famille || n.famille === famille) && generateur.scene({ paliers, niveau, famille, cible: n.id }) !== null);
+    assert.equal(generateur.combien('scene', { paliers, niveau, famille }), trouvables.length, `${paliers} ${niveau} ${famille}`);
+  }
+});
+
+test('au fil d\'une partie, on change de scène', () => {
+  const generateur = creerGenerateur(nuances, hasardDe(28), scenes);
+  for (let partie = 0; partie < 50; partie++) {
+    const posees = [];
+    while (posees.length < 2 * scenes.size) posees.push(generateur.scene({ posees }));
+    for (const id of scenes.keys()) assert.equal(posees.filter((q) => q.scene === id).length, 2, posees.map((q) => q.scene).join());
+  }
+});
+
 test('le compte des questions est exact : trier', () => {
-  const generateur = creerGenerateur(nuances, hasardDe(13));
+  const generateur = creerGenerateur(nuances, hasardDe(13), scenes);
   const mesures = nuances.map((n) => {
     const [l, a, b] = hexVersLab(n.hex);
     return { id: n.id, famille: n.famille, palier: n.palier, ...hexVersOklch(n.hex), clarteLab: l, teinteLab: ((Math.atan2(b, a) * 180) / Math.PI + 360) % 360 };
@@ -296,7 +430,7 @@ test('le compte des questions est exact : trier', () => {
 });
 
 test('le compte des questions est exact : l\'intrus', () => {
-  const generateur = creerGenerateur(nuances, hasardDe(17));
+  const generateur = creerGenerateur(nuances, hasardDe(17), scenes);
   for (const { paliers, niveau } of [{ paliers: 1, niveau: 'facile' }, { paliers: 2, niveau: 'facile' }, { paliers: 3, niveau: 'moyen' }]) {
     // Toutes les façons d'associer trois nuances d'une famille à une étrangère, vérifiées une à une.
     const groupe = ouvertes({ paliers, niveau }).map((n) => n.id);
@@ -321,7 +455,7 @@ test('le compte des questions est exact : l\'intrus', () => {
 });
 
 test('compter jusqu\'à « assez » donne la même réponse que tout compter', () => {
-  const [presse, complet] = [creerGenerateur(nuances, hasardDe(18)), creerGenerateur(nuances, hasardDe(18))];
+  const [presse, complet] = [creerGenerateur(nuances, hasardDe(18), scenes), creerGenerateur(nuances, hasardDe(18), scenes)];
   const vus = { assez: 0, insuffisant: 0 };
   for (const exercice of EXERCICES) for (const niveau of NIVEAUX) for (const famille of [null, ...CATALOGUE.familles]) for (const paliers of [1, 2, 3, 6]) {
     const options = { paliers, niveau, famille };
@@ -334,7 +468,7 @@ test('compter jusqu\'à « assez » donne la même réponse que tout compter', (
 });
 
 test('chaque exercice a assez de questions dès le palier 1, et n\'en perd jamais ensuite', () => {
-  const generateur = creerGenerateur(nuances, hasardDe(14));
+  const generateur = creerGenerateur(nuances, hasardDe(14), scenes);
   for (const exercice of EXERCICES) {
     for (const niveau of NIVEAUX) {
       const comptes = Array.from({ length: CATALOGUE.paliers }, (_, i) => generateur.combien(exercice, { paliers: i + 1, niveau }));
@@ -345,7 +479,7 @@ test('chaque exercice a assez de questions dès le palier 1, et n\'en perd jamai
 });
 
 test('dès qu\'une nuance est ouverte, on peut l\'interroger en quiz, en duel et en « recréer »', () => {
-  const generateur = creerGenerateur(nuances, hasardDe(7));
+  const generateur = creerGenerateur(nuances, hasardDe(7), scenes);
   for (const { id, palier } of nuances) {
     for (let paliers = palier; paliers <= CATALOGUE.paliers; paliers++) {
       for (const exercice of ['quiz', 'duel', 'recreer']) {
@@ -358,7 +492,7 @@ test('dès qu\'une nuance est ouverte, on peut l\'interroger en quiz, en duel et
 });
 
 test('toutes les nuances sortent, et une même cible donne des questions variées', () => {
-  const generateur = creerGenerateur(nuances, hasardDe(8));
+  const generateur = creerGenerateur(nuances, hasardDe(8), scenes);
   const sorties = new Set(Array.from({ length: 3000 }, () => generateur.quiz({ niveau: 'facile' }).cible));
   assert.equal(sorties.size, nuances.length);
   const variantes = new Set(Array.from({ length: 300 }, () => [...generateur.quiz({ paliers: 3, niveau: 'moyen', cible: 'vert-canard' }).choix].sort().join()));
@@ -366,7 +500,7 @@ test('toutes les nuances sortent, et une même cible donne des questions variée
 });
 
 test('une nuance déjà demandée ne revient pas tant qu\'il en reste d\'autres', () => {
-  const generateur = creerGenerateur(nuances, hasardDe(15));
+  const generateur = creerGenerateur(nuances, hasardDe(15), scenes);
   for (const exercice of ['quiz', 'duel', 'recreer']) {
     const posees = [];
     for (let i = 0; i < 20; i++) posees.push(generateur[exercice]({ paliers: 1, niveau: 'facile', posees }));
@@ -377,12 +511,12 @@ test('une nuance déjà demandée ne revient pas tant qu\'il en reste d\'autres'
 });
 
 test('une partie ne pose jamais deux fois la même question dès qu\'il y en a assez', () => {
-  const generateur = creerGenerateur(nuances, hasardDe(19));
+  const generateur = creerGenerateur(nuances, hasardDe(19), scenes);
   const nuancesDe = (q) => q.ordre ?? (q.exercice === 'intrus' ? q.choix : [q.cible]);
   let reglages = 0;
   for (const exercice of EXERCICES) for (const paliers of [1, 3, 6]) for (const niveau of NIVEAUX) {
-    // Pour un quiz, un duel ou « recréer », ce sont les nuances à trouver qui doivent suffire.
-    const offre = generateur.combien(['trier', 'intrus'].includes(exercice) ? exercice : 'quiz', { paliers, niveau });
+    // Pour un quiz, un duel, une scène ou « recréer », ce sont les nuances à trouver qui doivent suffire.
+    const offre = generateur.combien(['trier', 'intrus', 'scene'].includes(exercice) ? exercice : 'quiz', { paliers, niveau });
     if (offre < PARTIE.questions) continue;
     reglages += 1;
     for (let partie = 0; partie < 25; partie++) {
@@ -396,7 +530,7 @@ test('une partie ne pose jamais deux fois la même question dès qu\'il y en a a
 });
 
 test('au fil d\'une partie, « trier » et « l\'intrus » vont chercher les nuances les moins vues', () => {
-  const generateur = creerGenerateur(nuances, hasardDe(20));
+  const generateur = creerGenerateur(nuances, hasardDe(20), scenes);
   const variete = (exercice, avecMemoire) => {
     let somme = 0;
     for (let partie = 0; partie < 60; partie++) {
@@ -413,7 +547,7 @@ test('au fil d\'une partie, « trier » et « l\'intrus » vont chercher les nua
 });
 
 test('duel imposé entre deux nuances souvent confondues', () => {
-  const generateur = creerGenerateur(nuances, hasardDe(9));
+  const generateur = creerGenerateur(nuances, hasardDe(9), scenes);
   const q = generateur.duel({ cible: 'vert-canard', adversaire: 'bleu-petrole' });
   assert.deepEqual([...q.choix].sort(), ['bleu-petrole', 'vert-canard']);
   assert.equal(q.niveau, 'moyen');
@@ -422,7 +556,7 @@ test('duel imposé entre deux nuances souvent confondues', () => {
 });
 
 test('correction : la nuance à montrer à côté de la bonne', () => {
-  const generateur = creerGenerateur(nuances, hasardDe(10));
+  const generateur = creerGenerateur(nuances, hasardDe(10), scenes);
   const quiz = { exercice: 'quiz', cible: 'vert-canard', choix: ['vert-olive', 'vert-canard', 'bleu-petrole', 'fuchsia'] };
   assert.deepEqual(generateur.corriger(quiz, 'fuchsia'), { juste: false, comparee: 'fuchsia' });
   assert.deepEqual(generateur.corriger(quiz, 'vert-canard'), { juste: true, comparee: 'bleu-petrole' });
@@ -438,7 +572,7 @@ test('correction : la nuance à montrer à côté de la bonne', () => {
 
 test('correction d\'un tri : les deux nuances expliquées sont toujours données dans le bon ordre', () => {
   const hasard = hasardDe(21);
-  const generateur = creerGenerateur(nuances, hasard);
+  const generateur = creerGenerateur(nuances, hasard, scenes);
   const clarte = new Map(nuances.map((n) => [n.id, hexVersOklch(n.hex)]));
   for (let i = 0; i < 2000; i++) {
     const question = generateur.trier({ paliers: 1 + (i % CATALOGUE.paliers), niveau: i % 2 ? 'facile' : 'moyen' });
@@ -466,7 +600,7 @@ test('correction d\'un tri : les deux nuances expliquées sont toujours données
 
 test('recréer : si l\'essai imite une autre nuance en jeu, la correction la nomme', () => {
   const hasard = hasardDe(22);
-  const generateur = creerGenerateur(nuances, hasard);
+  const generateur = creerGenerateur(nuances, hasard, scenes);
   const corriger = (cible, hex, paliers) => generateur.corriger({ exercice: 'recreer', cible, paliers }, hex);
   assert.equal(corriger('vert-canard', parId.get('bleu-petrole').hex, 6).comparee, 'bleu-petrole');
   // Une nuance d'un palier fermé n'est pas nommée : le joueur ne la connaît pas encore.
@@ -504,14 +638,14 @@ test('score de « recréer » : 100 moins 4 points par unité d\'écart, jamais 
 
 test('même graine, mêmes questions', () => {
   const serie = () => {
-    const generateur = creerGenerateur(nuances, hasardDe(11));
+    const generateur = creerGenerateur(nuances, hasardDe(11), scenes);
     return Array.from({ length: 200 }, (_, i) => generateur[EXERCICES[i % EXERCICES.length]]({ paliers: 4, niveau: 'facile' }));
   };
   assert.deepEqual(serie(), serie());
 });
 
 test('une demande mal écrite est refusée', () => {
-  const generateur = creerGenerateur(nuances, hasardDe(12));
+  const generateur = creerGenerateur(nuances, hasardDe(12), scenes);
   assert.throws(() => generateur.quiz({ niveau: 'extrême' }), /Niveau inconnu/);
   assert.throws(() => generateur.duel({ famille: 'turquoises' }), /Famille inconnue/);
   assert.throws(() => generateur.recreer({ cible: 'vert-martien' }), /Nuance inconnue/);

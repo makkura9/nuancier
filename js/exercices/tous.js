@@ -8,6 +8,7 @@ import { duel } from './duel.js';
 import { intrus } from './intrus.js';
 import { quiz } from './quiz.js';
 import { recreer } from './recreer.js';
+import { scene } from './scene.js';
 import { trier } from './trier.js';
 
-export const EXERCICES = { quiz, duel, recreer, trier, intrus };
+export const EXERCICES = { quiz, duel, scene, recreer, trier, intrus };

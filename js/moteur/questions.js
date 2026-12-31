@@ -3,10 +3,10 @@
 // Aucun affichage ici : une question est un petit objet, où les nuances sont désignées par leur identifiant.
 // Chaque fonction rend une question, ou null si les nuances ouvertes ne le permettent pas.
 
-import { CATALOGUE, ECARTS, FOND, INTRUS, NIVEAUX, PARTIE, PIEGES, QUIZ, RECREER, SOURCES, TRIER } from '../reglages.js';
-import { ecartLab, hexVersLab, hexVersOklch, hexVersTsl, tslVersHex } from './couleur.js';
+import { CATALOGUE, ECARTS, FOND, INTRUS, NIVEAUX, PARTIE, PIEGES, QUIZ, RECREER, SCENE, SOURCES, TERRAIN, TRIER } from '../reglages.js';
+import { ecartLab, hexVersLab, hexVersOklch, hexVersRvb, hexVersTsl, rvbVersHex, tslVersHex } from './couleur.js';
 
-export const EXERCICES = ['quiz', 'duel', 'recreer', 'trier', 'intrus'];
+export const EXERCICES = ['quiz', 'duel', 'scene', 'recreer', 'trier', 'intrus'];
 
 // Écart minimal entre la bonne réponse et les autres, à chaque niveau.
 const PLANCHER = { facile: ECARTS.moyen, moyen: ECARTS.difficile, difficile: ECARTS.voisines };
@@ -24,6 +24,9 @@ export const admiseAuDifficile = ({ statut, ecartSources }) =>
 
 /** Score de « Recréer la couleur », de 0 à 100. */
 export const scoreDeLEcart = (e) => Math.max(0, Math.round(100 - RECREER.penalite * e));
+
+/** Les nuances dont une question montre la couleur. Des autres réponses, elle ne donne que le nom. */
+const montrees = ({ exercice, sens, cible, choix }) => (exercice === 'duel' || sens === 'nom' ? choix : [cible]);
 
 /** Les nuances qu'une question a fait travailler. */
 const sujetsDe = ({ exercice, cible, choix, ordre }) => ordre ?? (exercice === 'intrus' ? choix : [cible]);
@@ -60,7 +63,8 @@ function compterSuites({ liste, debuts = liste.length, peutFinir = () => true },
 
 const sommeDes = (paquets) => paquets.reduce((s, p) => s + p.total, 0);
 
-export function creerGenerateur(nuances, hasard = Math.random) {
+/** « scenes » : ce que rend lireLesScenes. Sans elles, aucune question de scène. */
+export function creerGenerateur(nuances, hasard = Math.random, scenes = new Map()) {
   const fiches = nuances.map((n, rang) => {
     const lab = hexVersLab(n.hex);
     return { ...n, rang, lab, teinteLab: teinteLab(lab), oklch: hexVersOklch(n.hex) };
@@ -101,12 +105,12 @@ export function creerGenerateur(nuances, hasard = Math.random) {
   // --- Nuances disponibles ------------------------------------------------------------------------------------
 
   /** « posees » : les questions déjà posées dans cette partie, pour ne pas les refaire. */
-  function verifier({ paliers = CATALOGUE.paliers, niveau = 'facile', famille = null, cible = null, posees = [] } = {}) {
+  function verifier({ paliers = CATALOGUE.paliers, niveau = 'facile', famille = null, cible = null, posees = [], terrain = false } = {}) {
     if (!Number.isInteger(paliers) || paliers < 1 || paliers > CATALOGUE.paliers) throw new Error(`Nombre de paliers invalide : ${paliers}`);
     if (!NIVEAUX.includes(niveau)) throw new Error(`Niveau inconnu : ${niveau}`);
     if (famille !== null && !CATALOGUE.familles.includes(famille)) throw new Error(`Famille inconnue : ${famille}`);
     if (cible !== null && !parId.has(cible)) throw new Error(`Nuance inconnue : ${cible}`);
-    return { paliers, niveau, famille, cible, posees };
+    return { paliers, niveau, famille, cible, posees, terrain };
   }
 
   const ouvertes = (paliers, niveau) =>
@@ -142,24 +146,62 @@ export function creerGenerateur(nuances, hasard = Math.random) {
     return meilleure;
   }
 
+  // --- Mode terrain -------------------------------------------------------------------------------------------
+
+  /**
+   * Une couleur voisine de la référence, qui reste nettement plus proche d'elle que de toute autre nuance du catalogue.
+   * « autres » : les autres couleurs montrées. Le nom de chacune doit lui aller nettement mieux qu'à celle-ci, et l'inverse.
+   */
+  function variante(f, autres) {
+    const rvb = hexVersRvb(f.hex);
+    const alentour = fiches.filter((g) => g !== f && distance(f, g) < (TERRAIN.marge + 2) * TERRAIN.ecart);
+    let choisie = { f, hex: f.hex, lab: f.lab, e: 0 };
+    for (let i = 0; i < TERRAIN.tirages; i++) {
+      const portee = 1 + 27 * hasard() ** 2;
+      const hex = rvbVersHex(rvb.map((v) => v + (2 * hasard() - 1) * portee));
+      const lab = hexVersLab(hex);
+      const e = ecartLab(lab, f.lab);
+      if (e <= choisie.e || e > TERRAIN.ecart || alentour.some((g) => ecartLab(lab, g.lab) < TERRAIN.marge * e)) continue;
+      const seDistingue = (x) =>
+        ecartLab(lab, x.lab) >= ECARTS.voisines && ecartLab(x.lab, f.lab) >= TERRAIN.marge * e && ecartLab(lab, x.f.lab) >= TERRAIN.marge * x.e;
+      if (autres.every(seDistingue)) choisie = { f, hex, lab, e };
+    }
+    return choisie;
+  }
+
+  /** En mode terrain, ajoute à la question les couleurs à montrer à la place des références. */
+  function habiller(question, { terrain }) {
+    if (!terrain) return question;
+    const vues = montrees(question).map((id) => parId.get(id)).map((f) => ({ f, hex: f.hex, lab: f.lab, e: 0 }));
+    // Une à une, chacune face aux couleurs déjà choisies et aux références encore en place : la référence reste un recours.
+    for (const i of vues.keys()) vues[i] = variante(vues[i].f, vues.filter((_, k) => k !== i));
+    return { ...question, terrain: Object.fromEntries(vues.map(({ f, hex }) => [f.id, hex])) };
+  }
+
   // --- Quiz ---------------------------------------------------------------------------------------------------
 
-  /** La première combinaison de n nuances, dans l'ordre de la liste, toutes opposables et qui conviennent. */
-  function combiner(liste, n, convient, prises = [], debut = 0) {
-    if (prises.length === n) return convient(prises) ? prises : null;
-    for (let i = debut; i < liste.length; i++) {
-      if (!prises.every((p) => opposables(p, liste[i]))) continue;
-      const trouvee = combiner(liste, n, convient, [...prises, liste[i]], i + 1);
+  /**
+   * La première combinaison de n nuances, dans l'ordre de la liste, toutes opposables. Chaque exigence y est remplie par
+   * une nuance au moins. « possible » dit si un début de combinaison peut servir.
+   */
+  function combiner(liste, n, exigences, possible, prises = []) {
+    const manquantes = exigences.filter((exigence) => !prises.some(exigence));
+    if (prises.length === n) return manquantes.length === 0 ? prises : null;
+    const admises = liste.filter((f) => prises.every((p) => opposables(p, f)) && possible([...prises, f]));
+    for (const [i, f] of admises.entries()) {
+      // Plus rien ne peut remplir une exigence : inutile d'essayer les milliers de combinaisons restantes.
+      if (manquantes.some((exigence) => !admises.some((x, k) => k >= i && exigence(x)))) return null;
+      const trouvee = combiner(admises.slice(i + 1), n, exigences, possible, [...prises, f]);
       if (trouvee) return trouvee;
     }
     return null;
   }
 
   /**
-   * Trois mauvaises réponses pour cette cible, ou null. Le niveau est donné par la plus proche des trois.
+   * Les mauvaises réponses pour cette cible, ou null. Le niveau est donné par la plus proche.
    * « ranger » met les candidates dans l'ordre d'essai : au hasard pour jouer, tel quel pour compter.
    */
-  function mauvaisesReponses(cible, groupe, niveau, famille, ranger = melangerSelonPoids) {
+  function mauvaisesReponses(cible, groupe, { niveau, famille }, { n = QUIZ.choix - 1, ranger = melangerSelonPoids, possible = () => true } = {}) {
     const auNiveau = (f) => niveauDeLEcart(distance(cible, f)) === niveau;
     const parente = (f) => f.famille === cible.famille;
     const candidates = groupe.filter((f) => f !== cible && distance(cible, f) >= PLANCHER[niveau]);
@@ -169,24 +211,23 @@ export function creerGenerateur(nuances, hasard = Math.random) {
       (parente(f) ? (famille ? PIEGES.parenteImposee : PIEGES.parente) : 1) *
       attrait(distance(cible, f));
     const liste = ranger(candidates, poids);
-    const n = QUIZ.choix - 1;
     // Une réponse au moins est de la même famille, sinon « vert olive » se devinerait à son seul nom.
     return (
-      (candidates.some(parente) && combiner(liste, n, (l) => l.some(auNiveau) && l.some(parente))) ||
-      combiner(liste, n, (l) => l.some(auNiveau))
+      (candidates.some(parente) && combiner(liste, n, [auNiveau, parente], possible)) ||
+      combiner(liste, n, [auNiveau], possible)
     );
   }
 
   /** Un nom et 4 couleurs (sens 'nom'), ou une couleur et 4 noms (sens 'couleur'). */
   function quiz({ sens = null, ...options } = {}) {
     const demande = verifier(options);
-    const { paliers, niveau, famille } = demande;
+    const { paliers, niveau } = demande;
     const groupe = ouvertes(paliers, niveau);
     for (const c of ciblesPossibles(groupe, demande)) {
-      const autres = mauvaisesReponses(c, groupe, niveau, famille);
+      const autres = mauvaisesReponses(c, groupe, demande);
       if (autres) {
         const choix = melanger([c, ...autres]).map((f) => f.id);
-        return { exercice: 'quiz', niveau, sens: sens ?? tirer(['nom', 'couleur']), cible: c.id, choix };
+        return habiller({ exercice: 'quiz', niveau, sens: sens ?? tirer(['nom', 'couleur']), cible: c.id, choix }, demande);
       }
     }
     return null;
@@ -211,20 +252,65 @@ export function creerGenerateur(nuances, hasard = Math.random) {
       if (!c || !a) throw new Error('Un duel imposé demande une cible et un adversaire connus');
       const niveauReel = niveauDeLEcart(distance(c, a));
       const admis = niveauReel !== 'difficile' || (admiseAuDifficile(c) && admiseAuDifficile(a));
-      return niveauReel && admis ? { exercice: 'duel', niveau: niveauReel, cible, choix: melanger([cible, adversaire]) } : null;
+      return niveauReel && admis ? habiller({ exercice: 'duel', niveau: niveauReel, cible, choix: melanger([cible, adversaire]) }, demande) : null;
     }
     const groupe = ouvertes(paliers, niveau);
     for (const c of ciblesPossibles(groupe, demande)) {
       const rivales = rivalesDe(c, groupe, niveau);
       if (rivales.length === 0) continue;
       const rivale = tirerSelonPoids(rivales, (f) => (f.famille === c.famille ? PIEGES.parente : 1) * attrait(distance(c, f)));
-      return { exercice: 'duel', niveau, cible: c.id, choix: melanger([c.id, rivale.id]) };
+      return habiller({ exercice: 'duel', niveau, cible: c.id, choix: melanger([c.id, rivale.id]) }, demande);
     }
     return null;
   }
 
   /** L'appli peut-elle un jour opposer ces deux nuances dans une question ? */
   const peutOpposer = (idA, idB) => duel({ cible: idA, adversaire: idB }) !== null;
+
+  // --- Scènes dessinées ---------------------------------------------------------------------------------------
+
+  /** Donne à chaque nuance un objet qui peut la porter, chacune le sien. Rend { objet: nuance }, ou null. */
+  function repartir([f, ...suivantes], objets) {
+    if (!f) return {};
+    for (const o of objets) {
+      const reste = o.nuances.has(f.id) && repartir(suivantes, objets.filter((x) => x !== o));
+      if (reste) return { [o.id]: f.id, ...reste };
+    }
+    return null;
+  }
+
+  /** Colorie un dessin pour faire trouver cette nuance. Rend les objets en couleur et les réponses, ou null. */
+  function colorier({ objets }, sens, c, groupe, demande, { ordre = melanger, ranger } = {}) {
+    if (sens === 'nom') {
+      const possible = (prises) => repartir([c, ...prises], objets) !== null;
+      const portables = groupe.filter((f) => objets.some((o) => o.nuances.has(f.id)));
+      const autres = possible([]) && mauvaisesReponses(c, portables, demande, { n: SCENE.objets - 1, ranger, possible });
+      return autres ? { objets: repartir([c, ...autres], ordre(objets)), choix: ordre([c, ...autres]).map((f) => f.id) } : null;
+    }
+    // Les quatre noms conviennent à l'objet : « rose bonbon » pour un sapin s'éliminerait tout seul.
+    for (const o of ordre(objets.filter((x) => x.nuances.has(c.id)))) {
+      const autres = mauvaisesReponses(c, groupe.filter((f) => o.nuances.has(f.id)), demande, { ranger });
+      if (autres) return { objets: { [o.id]: c.id }, choix: ordre([c, ...autres]).map((f) => f.id) };
+    }
+    return null;
+  }
+
+  /** « Touchez l'objet vert sapin » (sens 'nom'), ou « De quelle couleur est le fauteuil ? » (sens 'couleur'). */
+  function scene({ sens = null, ...options } = {}) {
+    const demande = verifier(options);
+    const groupe = ouvertes(demande.paliers, demande.niveau);
+    const vues = (d) => demande.posees.filter((q) => q.scene === d.id).length;
+    for (const c of ciblesPossibles(groupe, demande)) {
+      // Les dessins les moins vus d'abord
+      for (const d of melanger([...scenes.values()]).sort((a, b) => vues(a) - vues(b))) {
+        for (const s of sens ? [sens] : melanger(['nom', 'couleur'])) {
+          const coloriage = colorier(d, s, c, groupe, demande);
+          if (coloriage) return habiller({ exercice: 'scene', niveau: demande.niveau, scene: d.id, sens: s, cible: c.id, ...coloriage }, demande);
+        }
+      }
+    }
+    return null;
+  }
 
   // --- Recréer la couleur -------------------------------------------------------------------------------------
 
@@ -400,7 +486,7 @@ export function creerGenerateur(nuances, hasard = Math.random) {
   // --- Correction ---------------------------------------------------------------------------------------------
 
   /**
-   * Corrige une réponse. Quiz, duel et intrus : un identifiant. Trier : les identifiants dans l'ordre proposé.
+   * Corrige une réponse. Quiz, duel, scène et intrus : l'identifiant d'une nuance. Trier : les identifiants dans l'ordre proposé.
    * Recréer : un code couleur. « comparee » est la nuance à montrer à côté de la bonne ; pour Recréer, celle que
    * l'essai imite sans le vouloir, ou null.
    * « comparees », pour un tri : deux nuances à expliquer, dans le bon ordre. Celles que le joueur a inversées,
@@ -436,16 +522,22 @@ export function creerGenerateur(nuances, hasard = Math.random) {
   // --- Comptage -----------------------------------------------------------------------------------------------
 
   /**
-   * Combien de questions différentes ce choix offre-t-il ? Quiz et recréer : le nombre de nuances à trouver.
+   * Combien de questions différentes ce choix offre-t-il ? Quiz, scènes et recréer : le nombre de nuances à trouver.
    * Duel : le nombre de face-à-face. Trier et intrus : le nombre d'ensembles.
    * « assez » : on s'arrête de compter dès ce nombre atteint.
    */
   function combien(exercice, { critere = null, assez = Infinity, ...options } = {}) {
-    const { paliers, niveau, famille } = verifier(options);
+    const demande = verifier(options);
+    const { paliers, niveau, famille } = demande;
     const groupe = ouvertes(paliers, exercice === 'recreer' ? undefined : niveau);
     const cibles = groupe.filter((f) => famille === null || f.famille === famille);
+    const telQuel = (liste) => liste;
     const compter = {
-      quiz: () => cibles.filter((c) => mauvaisesReponses(c, groupe, niveau, famille, (liste) => liste)).length,
+      quiz: () => cibles.filter((c) => mauvaisesReponses(c, groupe, demande, { ranger: telQuel })).length,
+      scene: () => {
+        const possible = (c) => [...scenes.values()].some((d) => ['couleur', 'nom'].some((s) => colorier(d, s, c, groupe, demande, { ordre: telQuel, ranger: telQuel })));
+        return cibles.reduce((n, c) => (n < assez && possible(c) ? n + 1 : n), 0);
+      },
       duel: () => cibles.reduce((n, c) => n + rivalesDe(c, groupe, niveau).length, 0),
       recreer: () => cibles.length,
       trier: () => {
@@ -471,5 +563,5 @@ export function creerGenerateur(nuances, hasard = Math.random) {
     return compter[exercice]();
   }
 
-  return { quiz, duel, recreer, trier, intrus, corriger, combien, peutOpposer };
+  return { quiz, duel, scene, recreer, trier, intrus, corriger, combien, peutOpposer };
 }

@@ -20,6 +20,9 @@ export function hexVersRvb(hex) {
   return [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 }
 
+/** L'inverse. Les valeurs sont arrondies, et ramenées entre 0 et 255. */
+export const rvbVersHex = (rvb) => `#${rvb.map((v) => Math.round(Math.min(255, Math.max(0, v))).toString(16).padStart(2, '0')).join('')}`;
+
 /** Composantes de lumière réelle, de 0 à 1 (sans la correction gamma de l'écran). */
 function hexVersLineaire(hex) {
   return hexVersRvb(hex).map((v) => {
@@ -66,9 +69,9 @@ export function tslVersHex({ teinte, saturation, luminosite }) {
   const amplitude = s * Math.min(l, 1 - l);
   const composante = (n) => {
     const k = (n + teinte / 30) % 12;
-    return Math.round(255 * (l - amplitude * Math.max(-1, Math.min(k - 3, 9 - k, 1))));
+    return 255 * (l - amplitude * Math.max(-1, Math.min(k - 3, 9 - k, 1)));
   };
-  return `#${[0, 8, 4].map((n) => composante(n).toString(16).padStart(2, '0')).join('')}`;
+  return rvbVersHex([0, 8, 4].map(composante));
 }
 
 /** L'inverse : la position des trois curseurs pour un code. La teinte d'un gris vaut 0. */

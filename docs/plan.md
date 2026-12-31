@@ -147,6 +147,7 @@ nuancier/
 │   │   ├── explication.js   « plus sombre, tire vers le bleu »            phase 2
 │   │   ├── questions.js     générateur de questions                       phase 2
 │   │   ├── recherche.js     recherche dans le Nuancier                    phase 3
+│   │   ├── scenes.js        les nuances que chaque objet peut porter      phase 6
 │   │   ├── revision.js      boîtes et confusions                          phase 5
 │   │   ├── seance.js        composition de la séance du jour              phase 5
 │   │   ├── jeu.js           points, niveaux, badges, paliers, série       phase 5
@@ -339,6 +340,24 @@ Phase validée le 31 décembre 2026. Vous m'avez alors demandé d'enchaîner les
 
 **Export et import.** L'export donne un fichier `nuancier-AAAA-MM-JJ.json`, par le menu de partage du téléphone ou en téléchargement. L'import contrôle chaque valeur, compare les deux progressions et attend votre accord avant de remplacer.
 
-**Ce qui a été contrôlé.** Tests : un an de séances simulées, changements d'heure, données abîmées de 14 façons sur chaque écran, appli ouverte deux fois, stockage refusé. Dans Chrome, 13 jours de séances à dates simulées, chaque couleur et chaque verdict vérifiés ; une séance entière dans Firefox ; export et import de vrais fichiers. Écrans de 390 × 844, 320 × 568 et 844 × 390 px, texte agrandi à 200 %. 46 erreurs volontaires : quatre avaient échappé aux tests, qui ont été complétés et les détectent maintenant toutes.
+**Ce qui a été contrôlé.** Tests : un an de séances simulées, changements d'heure, données abîmées de 14 façons sur chaque écran, appli ouverte deux fois, stockage refusé. Dans Chrome, 13 jours de séances à dates simulées, chaque couleur et chaque verdict vérifiés ; une séance entière dans Firefox ; export et import de vrais fichiers. Écrans de 390 × 844, 320 × 568 et 844 × 390 px, texte agrandi à 200 %. 45 erreurs volontaires : quatre avaient échappé aux tests, qui ont été complétés et les détectent maintenant toutes.
 
 **Ce qui ne l'a pas été.** Safari et l'iPhone, en particulier le menu de partage à l'export et le choix du fichier à l'import.
+
+## 13. Ce que la phase 6 a fixé
+
+**Cinq scènes, 41 objets** : la forêt, le salon, la garde-robe, le marché et le bord du lac. Le décor est en gris neutres. Seuls les objets de la question sont en couleur : cinq quand il faut toucher le bon, un seul quand il faut nommer sa couleur.
+
+**Des couleurs plausibles.** Chaque objet a sa palette, dans `donnees/scenes.json` : une robe peut être de presque toutes les couleurs, une tomate non. Quand il faut nommer une couleur, les quatre noms proposés conviennent à l'objet : aucun ne s'élimine tout seul. Ces palettes sont une appréciation, pas une donnée sourcée.
+
+**Sans les gris ni les noirs.** Cette famille se confondrait avec le décor. Elle reste travaillée par les autres exercices. Chacune des 112 autres nuances peut être demandée dans deux scènes au moins.
+
+**Le doigt.** Un objet menu est entouré d'une zone invisible, qui rattrape un appui posé à côté. Elle passe sous le dessin : elle ne répond jamais à la place d'un autre objet.
+
+**Mode terrain.** En plus du point 18, chaque nom va au moins deux fois mieux à sa couleur qu'aux autres couleurs de la question. La correction remet la couleur montrée à côté de sa référence, avec leur écart. Il concerne Quiz, Duel et Scènes : en jeu libre, quand les six paliers sont en jeu ; en séance, quand ils sont tous ouverts, pour les nuances arrivées à la quatrième boîte.
+
+**Mélange.** Quiz, Trier, Scènes, Recréer, Duel, L'intrus, en boucle. Le rythme des paliers, recalculé, n'a pas changé.
+
+**Ce qui a été contrôlé.** 10 000 questions de scènes et 10 000 de mode terrain. Dans Chrome, 420 questions jouées automatiquement en 390 × 844, 320 × 568 et 844 × 390 px, dont 180 avec le texte agrandi à 200 % ; appuis au doigt simulés, clavier. Une séance et trois parties dans Firefox. 53 erreurs volontaires : six avaient échappé aux tests, qui ont été complétés et les détectent maintenant toutes.
+
+**Ce qui ne l'a pas été.** Safari et l'iPhone, et le confort des petits objets sous un vrai doigt.

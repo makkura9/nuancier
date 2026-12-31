@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400">
+  <!-- Ciel, lointain et sol -->
+  <rect width="360" height="400" rx="16" fill="#c6c6c6"/>
+  <path d="M0 250l22-50 18 34 24-62 26 60 20-40 26 58 22-66 26 62 20-44 24 52 26-68 24 60 22-40 26 50 34-60v90H0z" fill="#b4b4b4"/>
+  <path d="M0 292c70-24 220-26 360 0v92a16 16 0 0 1-16 16H16a16 16 0 0 1-16-16z" fill="#b4b4b4"/>
+  <path d="M0 292c70-24 220-26 360 0" fill="none" stroke="#c6c6c6" stroke-width="3"/>
+  <path d="M18 344q0-6-4-9M22 344v-12M26 344q0-6 4-9M102 324q0-6-4-9M106 324v-12M110 324q0-6 4-9M208 392q0-6-4-9M212 392v-12M216 392q0-6 4-9M282 330q0-6-4-9M286 330v-12M290 330q0-6 4-9M334 312q0-6-4-9M338 312v-12M342 312q0-6 4-9M101 386q0-6-4-9M105 386v-12M109 386q0-6 4-9" fill="none" stroke="#8a8a8a" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Sapin -->
+  <path d="M60 232h22v62H60z" fill="#8a8a8a"/>
+  <g data-objet="sapin">
+    <g class="zone" fill="#a2a2a2" stroke="#c6c6c6" stroke-width="2.5">
+      <path d="M71 142c2 0 3 1 4 3l58 98c2 4 0 7-4 7-38 6-82 6-116 0-4 0-6-3-4-7l58-98c1-2 2-3 4-3z"/>
+      <path d="M71 88c2 0 3 1 4 3l46 82c2 4 0 7-4 7-31 6-65 6-92 0-4 0-6-3-4-7l46-82c1-2 2-3 4-3z"/>
+      <path d="M71 36c2 0 3 1 4 3l34 68c2 4 0 7-4 7-24 6-48 6-68 0-4 0-6-3-4-7l34-68c1-2 2-3 4-3z"/>
+    </g>
+  </g>
+
+  <!-- Grand arbre -->
+  <path d="M270 306c6-38 8-78 6-130h22c-2 52 0 92 8 130-12 5-24 5-36 0z" fill="#8a8a8a"/>
+  <path d="M278 200c-34-21-70-27-124-24" fill="none" stroke="#8a8a8a" stroke-width="8" stroke-linecap="round"/>
+  <g data-objet="feuillage">
+    <path class="zone" fill="#a2a2a2" d="M236 160c-22 0-32-26-16-42-10-22 10-44 30-38 6-30 46-40 64-16 24-6 42 18 32 40 16 14 8 46-14 48-10 24-42 26-54 8-12 14-32 14-42 0z"/>
+    <path d="M250 112c6-8 18-8 24 0M290 90c6-8 18-8 24 0M296 138c6-8 18-8 24 0M250 146c6-8 16-8 22 0" fill="none" stroke="#c6c6c6" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Oiseau -->
+  <path d="M165 172v-8M177 172v-8" stroke="#8a8a8a" stroke-width="3" stroke-linecap="round"/>
+  <g data-objet="oiseau">
+    <rect class="touche" x="121" y="110" width="78" height="60" fill="none"/>
+    <path class="zone" fill="#a2a2a2" d="M179 114c12 0 19 8 19 18 0 20-14 34-34 34-12 0-20-4-26-12l-14 4c-2 0-3-2-2-3l24-29c6-8 12-8 20-6 2-4 6-6 13-6z"/>
+    <path d="M138 146c6-14 22-18 36-10-4 14-20 20-36 10z" fill="none" stroke="#c6c6c6" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M197 126l13 5-12 5z" fill="#8a8a8a"/>
+    <path d="M185 127h.01" stroke="#c6c6c6" stroke-width="6" stroke-linecap="round"/>
+  </g>
+
+  <!-- Tente -->
+  <g data-objet="tente">
+    <path class="zone" fill="#a2a2a2" d="M168 220l62 8 34 76-50 14z"/>
+    <path class="zone" fill="#a2a2a2" d="M168 220l46 98h-94z"/>
+    <path d="M168 220l46 98" stroke="#c6c6c6" stroke-width="3"/>
+    <path d="M168 246l17 72h-36z" fill="#8a8a8a"/>
+    <path d="M168 222v-8M120 318l-8 6M264 304l10 6" stroke="#8a8a8a" stroke-width="4" stroke-linecap="round"/>
+  </g>
+
+  <!-- Feu de camp -->
+  <g data-objet="feu">
+    <rect class="touche" x="34" y="316" width="64" height="72" fill="none"/>
+    <path class="zone" fill="#c6c6c6" d="M66 318c4 16 26 24 26 46 0 14-11 22-25 22s-25-8-25-22c0-12 6-18 10-26 2 6 4 9 8 11-2-12 0-22 6-31z"/>
+  </g>
+  <path d="M40 392l54-14M40 378l54 14" stroke="#8a8a8a" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Buisson -->
+  <g data-objet="buisson">
+    <rect class="touche" x="110" y="338" width="98" height="60" fill="none"/>
+    <path class="zone" fill="#a2a2a2" d="M124 392c-14 0-20-18-8-26-2-16 14-24 26-16 8-16 36-14 40 4 16-2 24 14 16 24 4 8-2 14-10 14z"/>
+    <path d="M138 372c4-6 12-6 16 0M168 376c4-6 12-6 16 0M154 358c4-6 12-6 16 0" fill="none" stroke="#c6c6c6" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- Sac à dos -->
+  <g data-objet="sac-a-dos">
+    <rect class="touche" x="220" y="316" width="60" height="72" fill="none"/>
+    <path d="M242 328c0-10 16-10 16 0" fill="none" stroke="#8a8a8a" stroke-width="4"/>
+    <path class="zone" fill="#a2a2a2" d="M238 326h24c10 0 14 6 14 16v36c0 6-3 9-9 9h-34c-6 0-9-3-9-9v-36c0-10 4-16 14-16z"/>
+    <path d="M224 346h52M234 360h32v27h-32zM250 346v6" fill="none" stroke="#c6c6c6" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Champignon -->
+  <path d="M308 356h20c-1 12 2 22 7 32-10 5-24 5-34 0 5-10 8-20 7-32z" fill="#c6c6c6" stroke="#8a8a8a" stroke-width="2.5"/>
+  <g data-objet="champignon">
+    <rect class="touche" x="286" y="318" width="64" height="72" fill="none"/>
+    <path class="zone" fill="#a2a2a2" d="M318 320c18 0 31 16 32 34 0 4-2 6-6 7-17 4-35 4-52 0-4-1-6-3-6-7 1-18 14-34 32-34z"/>
+    <path d="M306 342h.01M328 334h.01M334 351h.01M317 354h.01" stroke="#c6c6c6" stroke-width="8" stroke-linecap="round"/>
+  </g>
+
+  <!-- Le bord du dessin, là où son fond est celui de l'écran -->
+  <rect x="1.5" y="1.5" width="357" height="397" rx="14.5" fill="none" stroke="#c6c6c6" stroke-width="3"/>
+</svg>

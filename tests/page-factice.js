@@ -1,11 +1,16 @@
 // Une page réduite au strict nécessaire : de quoi faire tourner l'appli entière sans navigateur.
 // Elle ne dessine rien et ne connaît pas les gestes : l'affichage et le doigt s'essaient dans un vrai navigateur.
 
+import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { hexVersTsl } from '../js/moteur/couleur.js';
+import { lireLesScenes } from '../js/moteur/scenes.js';
 
-export const nuances = JSON.parse(await readFile(new URL('../donnees/nuances.json', import.meta.url), 'utf8'));
+const lire = (chemin) => readFile(new URL(`../${chemin}`, import.meta.url), 'utf8');
+export const nuances = JSON.parse(await lire('donnees/nuances.json'));
 export const parId = new Map(nuances.map((n) => [n.id, n]));
+export const scenes = lireLesScenes(JSON.parse(await lire('donnees/scenes.json')), nuances);
+for (const s of scenes.values()) s.dessin = await lire(`images/scenes/${s.id}.svg`);
 
 export class Element {
   constructor(balise) {
@@ -21,11 +26,46 @@ export class Element {
   removeAttribute(cle) { delete this.attributs[cle]; }
   toggleAttribute(cle, mis) { mis ? (this.attributs[cle] = '') : delete this.attributs[cle]; }
   addEventListener(type, f) { this.ecouteurs[type] = f; }
-  append(...enfants) { this.enfants.push(...enfants); }
+  append(...enfants) { for (const e of enfants) this.enfants.push(adopter(e, this)); }
+  prepend(enfant) { this.enfants.unshift(adopter(enfant, this)); }
   replaceChildren(...enfants) { this.enfants = enfants; }
   focus() {}
   scrollIntoView() {}
   click() { this.ecouteurs.click?.({ detail: 0, target: this }); }
+  /** « .zone » ou « [data-objet="tente"] » : rien de plus. */
+  querySelectorAll(choix) {
+    const [, classe, cle, valeur] = choix.match(/^(?:\.([\w-]+)|\[([\w-]+)="([^"]+)"\])$/);
+    return tous(this).filter((e) => e !== this && (classe ? e.attributs.class?.split(' ').includes(classe) : e.attributs[cle] === valeur));
+  }
+  querySelector(choix) { return this.querySelectorAll(choix)[0] ?? null; }
+}
+
+/** Comme dans un vrai document, un élément n'a qu'un parent : le placer ailleurs l'enlève d'où il était. */
+function adopter(enfant, parent) {
+  if (!(enfant instanceof Element)) return enfant;
+  if (enfant.parentNode) enfant.parentNode.enfants = enfant.parentNode.enfants.filter((e) => e !== enfant);
+  enfant.parentNode = parent;
+  return enfant;
+}
+
+/** Lit un dessin SVG : des balises bien fermées et des attributs entre guillemets, comme dans images/scenes/. */
+class LecteurDeDessin {
+  parseFromString(source) {
+    const racine = new Element('document');
+    const ouverts = [racine];
+    for (const [, fin, balise, attributs, vide] of source.replace(/<!--.*?-->/gs, '').matchAll(/<(\/?)([a-z]+)([^>]*?)(\/?)>/g)) {
+      if (fin) {
+        assert.equal(ouverts.pop().balise, balise, 'balise mal fermée');
+        continue;
+      }
+      const e = new Element(balise);
+      for (const [, cle, valeur] of attributs.matchAll(/([\w:-]+)="([^"]*)"/g)) e.setAttribute(cle, valeur);
+      ouverts.at(-1).append(e);
+      if (!vide) ouverts.push(e);
+    }
+    assert.deepEqual(ouverts, [racine], 'balise jamais fermée');
+    return { documentElement: racine.enfants[0] };
+  }
 }
 
 // --- Le navigateur --------------------------------------------------------------------------------------------------
@@ -62,8 +102,13 @@ export function nouvellePage(adresse = '#/') {
   });
   poser('history', { state: null, replaceState(etat, _, adresse) { this.state = etat; if (adresse) ici = adresse; } });
   poser('matchMedia', () => ({ matches: false }));
-  // Le catalogue répond, version.json non : comme hors ligne
-  poser('fetch', async (chemin) => (chemin === 'donnees/nuances.json' ? { ok: true, json: async () => structuredClone(nuances) } : { ok: false, status: 404 }));
+  poser('DOMParser', LecteurDeDessin);
+  // Les fichiers de l'appli répondent, version.json non : comme hors ligne
+  poser('fetch', async (chemin) => {
+    if (chemin.startsWith('version.json')) return { ok: false, status: 404 };
+    const contenu = await lire(chemin);
+    return { ok: true, text: async () => contenu, json: async () => JSON.parse(contenu) };
+  });
   return page;
 }
 
@@ -72,7 +117,11 @@ let lancements = 0;
 export async function lancerLAppli(adresse) {
   const page = nouvellePage(adresse);
   await import(`../js/app.js?lancement=${++lancements}`);
-  while (page.ecran.enfants.length === 0) await new Promise((suite) => setImmediate(suite));
+  const attente = performance.now();
+  while (page.ecran.enfants.length === 0) {
+    assert.ok(performance.now() - attente < 10_000, 'l\'appli n\'a pas démarré');
+    await new Promise((suite) => setImmediate(suite));
+  }
   return page;
 }
 
@@ -114,7 +163,13 @@ export function repondreSelon(ecran, question, juste) {
     cliquer(boutonDit(ecran, /^Valider$/));
   } else {
     const id = question.choix.find((x) => (x === question.cible) === juste);
-    const { nom, hex } = parId.get(id);
+    if (question.exercice === 'scene' && question.sens === 'nom') {
+      const [objet] = Object.entries(question.objets).find(([, nuance]) => nuance === id);
+      cliquer(ecran.querySelector(`[data-objet="${objet}"]`));
+      return;
+    }
+    const { nom } = parId.get(id);
+    const hex = question.terrain?.[id] ?? parId.get(id).hex;
     cliquer(tous(ecran).find((x) => x.balise === 'button' && (texte(x) === texte(nom) || x.style.backgroundColor === hex)));
   }
 }

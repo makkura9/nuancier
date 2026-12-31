@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 400">
+  <!-- Ciel -->
+  <rect width="360" height="400" rx="16" fill="#c6c6c6"/>
+  <path d="M26 58c0-13 17-17 24-7 6-16 33-12 34 5 14-2 17 18 2 18H34c-14 0-18-16-8-16z" fill="#b4b4b4"/>
+  <g data-objet="soleil">
+    <circle class="zone" cx="296" cy="58" r="30" fill="#b4b4b4"/>
+  </g>
+
+  <!-- Montagnes et lac -->
+  <g data-objet="montagne">
+    <path class="zone" fill="#a2a2a2" d="M0 206v-40l48-50c3-3 6-3 9 0l30 32 58-82c3-4 7-4 10 0l62 90 27-28c3-3 6-3 9 0l46 50 61-32v60z"/>
+    <path d="M143.2 67.2c4-6.4 9.6-6.4 13.6 0l22.5 32.8-10.8-5-9 9-10-10-9 11-8-9-12.6 4.6z" fill="#dcdcdc"/>
+  </g>
+  <g data-objet="lac">
+    <path class="zone" fill="#b4b4b4" d="M0 206h360v98c-50 22-110-8-180 0S50 330 0 312z"/>
+    <path d="M150 226h44M306 222h34M12 234h30M232 226h26M150 292h46M320 290h28" stroke="#c6c6c6" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Voilier -->
+  <path d="M96 104v114" stroke="#8a8a8a" stroke-width="4" stroke-linecap="round"/>
+  <g data-objet="voiles">
+    <path class="zone" fill="#c6c6c6" d="M101 110c28 28 40 60 42 96h-42z"/>
+    <path class="zone" fill="#c6c6c6" d="M91 122c-10 34-22 58-38 84h38z"/>
+  </g>
+  <path d="M56 212h86l-13 19c-1 2-3 3-5 3H75c-2 0-4-1-5-3z" fill="#8a8a8a"/>
+
+  <!-- Rive -->
+  <path d="M0 306c50 18 110-4 180-12s130 22 180 0v90a16 16 0 0 1-16 16H16a16 16 0 0 1-16-16z" fill="#b4b4b4"/>
+  <path d="M130 334h.01M164 322h.01M196 334h.01M226 394h.01M20 384h.01M346 368h.01M110 352h.01" stroke="#8a8a8a" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Barque -->
+  <g data-objet="barque">
+    <rect class="touche" x="176" y="222" width="164" height="64" fill="none"/>
+    <path d="M224 230l-38 44M290 230l38 44" stroke="#8a8a8a" stroke-width="4" stroke-linecap="round"/>
+    <path class="zone" fill="#a2a2a2" d="M189 234c-4 0-5 2-4 6 7 25 19 40 37 40h70c18 0 30-15 37-40 1-4 0-6-4-6-45 9-91 9-136 0z"/>
+    <path d="M195 252c40 7 84 7 124 0" fill="none" stroke="#c6c6c6" stroke-width="2.5"/>
+  </g>
+
+  <!-- Ponton -->
+  <path d="M36 246v-14M80 246v-14" stroke="#8a8a8a" stroke-width="7" stroke-linecap="round"/>
+  <g data-objet="ponton">
+    <path class="zone" fill="#a2a2a2" d="M33 246h50l15 90H18z"/>
+    <path d="M31 262h54M28 279h60M25 297h66M22 316h72" stroke="#c6c6c6" stroke-width="2.5"/>
+  </g>
+  <path d="M18 340v-16M98 340v-16" stroke="#8a8a8a" stroke-width="8" stroke-linecap="round"/>
+
+  <!-- Sur le sable -->
+  <g data-objet="bouee">
+    <rect class="touche" x="26" y="338" width="60" height="58" fill="none"/>
+    <path class="zone" fill="#a2a2a2" fill-rule="evenodd" d="M56 342a25 25 0 1 0 0 50 25 25 0 1 0 0-50zm0 15a10 10 0 1 1 0 20 10 10 0 1 1 0-20z"/>
+    <path d="M56 342v15M56 377v15M31 367h15M66 367h15" stroke="#c6c6c6" stroke-width="8"/>
+  </g>
+  <g data-objet="serviette">
+    <rect class="touche" x="100" y="338" width="132" height="58" fill="none"/>
+    <path class="zone" fill="#a2a2a2" d="M134 350h92l-22 38h-96z"/>
+    <path d="M140 350l-24 38M218 350l-23 38" stroke="#c6c6c6" stroke-width="3"/>
+  </g>
+  <path d="M288 296v96" stroke="#8a8a8a" stroke-width="5" stroke-linecap="round"/>
+  <g data-objet="parasol">
+    <path class="zone" fill="#a2a2a2" d="M228 346c2-36 26-58 60-58s58 22 60 58c-10-9-20-9-30 0-10-9-20-9-30 0-10-9-20-9-30 0-10-9-20-9-30 0z"/>
+    <path d="M288 288c-18 12-28 32-30 58M288 288v58M288 288c18 12 28 32 30 58" fill="none" stroke="#c6c6c6" stroke-width="2.5"/>
+    <path d="M288 288v-6" stroke="#8a8a8a" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- Le bord du dessin, là où son fond est celui de l'écran -->
+  <rect x="1.5" y="1.5" width="357" height="397" rx="14.5" fill="none" stroke="#c6c6c6" stroke-width="3"/>
+</svg>

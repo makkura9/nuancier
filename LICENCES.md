@@ -15,7 +15,7 @@ Il n'existe pas de correspondance officielle entre les noms de couleurs françai
 | [Thésaurus de couleurs de l'EPFL](https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/). À citer : A. Lindner, B. Z. Li, N. Bonnier et S. Süsstrunk, *A large-scale multi-lingual color thesaurus*, 2012 | Valeurs « photos » de `outils/candidats.json` et de la planche. Aucune n'est utilisée dans l'appli | CC BY-NC-SA 3.0 |
 | [Données de test CIEDE2000](https://hajim.rochester.edu/ece/sites/gsharma/ciede2000/), G. Sharma, W. Wu et E. N. Dalal, 2005 | 34 paires de référence, dans `tests/couleur.test.js` | Non précisée |
 
-Le sens des noms a été vérifié dans le dictionnaire du [CNRTL](https://www.cnrtl.fr/), et leur fréquence d'emploi dans [Google Ngram Viewer](https://books.google.com/ngrams/). Les phrases de l'appli sont originales.
+Le sens des noms a été vérifié dans le dictionnaire du [CNRTL](https://www.cnrtl.fr/), et leur fréquence d'emploi dans [Google Ngram Viewer](https://books.google.com/ngrams/). Les phrases et les dessins de l'appli sont originaux.
 
 ## Paquet `recueil-de-couleur`
 

@@ -12,7 +12,7 @@
   --fond: var(--clair);
   --trait: #cfcfcf;
   --champ: var(--blanc);
-  --marge: 1.125rem;
+  --marge: min(1.125rem, 6vw);
   --rayon: 1rem;
   --police: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --titres: ui-rounded, 'SF Pro Rounded', 'Segoe UI Variable Display', var(--police);
@@ -470,6 +470,11 @@ body[data-onglets] .pied {
   flex-basis: 30%;
 }
 
+/* « Mélange » seul sur sa ligne, puis les six exercices */
+.exercices .option:first-child {
+  flex-basis: 100%;
+}
+
 .option input {
   position: absolute;
   inset: 0;
@@ -608,6 +613,60 @@ body[data-onglets] .pied {
     outline: 3px solid var(--encre);
     outline-offset: 3px;
   }
+}
+
+/* --- Scènes dessinées ------------------------------------------------------------------------------------------- */
+
+/* Le dessin garde ses proportions : il prend toute la largeur ou, sur un écran court, la hauteur qui reste. */
+.dessin {
+  position: relative;
+  min-height: min(20rem, 100vw);
+}
+
+/* Rien à toucher dans le dessin : il peut rapetisser davantage. */
+.avec-noms .dessin {
+  min-height: min(15rem, 70vw);
+}
+
+/* Le décor laisse passer le doigt : seuls les objets en couleur répondent. */
+.dessin svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.dessin [role='button'] {
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+/* Sous le dessin, un rectangle invisible autour des objets menus : il rattrape un doigt posé juste à côté. */
+.dessin svg > .touche {
+  pointer-events: all;
+  cursor: pointer;
+}
+
+/* Au clavier, l'objet lui-même est cerné : un cadre passerait derrière ceux qui sont dessinés après lui. */
+.dessin [role='button']:focus-visible {
+  outline: none;
+}
+
+.dessin [role='button']:focus-visible .zone {
+  stroke: var(--encre);
+  stroke-width: 9;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+/* Deux par ligne, ou un seul quand le texte est agrandi */
+.scene .noms {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.25rem), 1fr));
+}
+
+.scene .bouton.nom {
+  padding-inline: 0.5rem;
 }
 
 /* --- Recréer la couleur ---------------------------------------------------------------------------------------- */
@@ -855,8 +914,9 @@ body[data-onglets] .pied {
 
 .verdict {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0 0.5rem;
 }
 
 .verdict .icone {
@@ -878,7 +938,7 @@ body[data-onglets] .pied {
 
 .face-a-face {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .face-a-face .aplat {
@@ -896,6 +956,7 @@ body[data-onglets] .pied {
 figcaption {
   padding: 0.5rem 0.5rem 0 0;
   line-height: 1.3;
+  overflow-wrap: anywhere;
 }
 
 figcaption > * {
@@ -949,8 +1010,9 @@ figcaption span {
 
 .tri-corrige {
   display: grid;
-  grid-template-columns: 1fr 1fr 1.6fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.6fr);
   line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .tri-corrige > span:not(.aplat) {
@@ -970,7 +1032,7 @@ figcaption span {
 }
 
 .tri-corrige.juste {
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 /* Les coins du rectangle formé par les aplats */
@@ -1012,6 +1074,23 @@ figcaption span {
   display: flex;
   gap: 0.6rem;
   text-wrap: pretty;
+}
+
+/* Côte à côte, ou l'un sous l'autre quand le texte est agrandi */
+.terrain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+}
+
+.terrain span {
+  flex: 1 1 12rem;
+}
+
+.terrain .bandeau {
+  width: 4.5rem;
+  height: 3.25rem;
 }
 
 .restantes {

@@ -41,6 +41,7 @@ const ICONES = {
   progres: 'M5 20v-6M12 20V4M19 20V9',
   quiz: 'M8.5 9a3.5 3.5 0 1 1 5.2 3.1c-1.2.7-1.7 1.3-1.7 2.9M12 19v.01',
   recreer: 'M6 4v16M12 4v16M18 4v16M4 9h4M10 15h4M16 7h4',
+  scene: 'M4 5h16v14H4zM4 16l5-5 4 4 2.5-2.5L20 17M15.5 9v.01',
   reglages: 'M4 7h8M18 7h2M15 4.5v5M4 17h2M12 17h8M9 14.5v5',
   repere: 'M7 4h10v16l-5-4-5 4z',
   retour: 'M15 5l-7 7 7 7',

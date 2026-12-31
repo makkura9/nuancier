@@ -1,0 +1,94 @@
+{
+  "palettes": {
+    "peinture et tissu": ["rouges", "roses", "oranges", "jaunes", "verts", "bleus", "violets", "bruns", "beiges et blancs"],
+    "sapin": ["vert-foret", "vert-bouteille", "vert-canard", "vert-militaire", "vert-mousse", "vert-olive", "vert-gazon", "vert-sauge", "vert-amande", "vert-de-gris", "emeraude", "jade", "kaki", "bleu-canard", "bleu-petrole", "bleu-gris"],
+    "feuillage": ["verts", "rouges", "bruns", "-vert-menthe", "-vert-d-eau", "-celadon", "-vert-canard", "-framboise", "-taupe", "-cafe-au-lait", "rouille", "orange-brule", "citrouille", "mandarine", "orange-sanguine", "cuivre", "safran", "ocre", "bouton-d-or", "moutarde", "miel", "jaune-paille", "prune", "aubergine"],
+    "buisson en fleurs": ["verts", "roses", "violets", "rouges", "-vert-menthe", "-vert-d-eau", "-celadon", "-indigo", "bouton-d-or", "jaune-citron", "jaune-poussin", "safran", "bleuet", "bleu-pastel", "ivoire", "creme", "blanc-casse"],
+    "tulipes": ["rouges", "roses", "oranges", "jaunes", "violets", "-rouille", "-cuivre", "-terre-cuite", "-ocre", "-moutarde", "-rouge-brique", "-indigo", "vert-anis", "celadon", "ivoire", "creme", "blanc-casse", "vanille", "coquille-d-oeuf"],
+    "feu": ["mandarine", "orange-sanguine", "citrouille", "abricot", "peche", "orange-brule", "corail", "saumon", "vermillon", "ecarlate", "carmin", "rouge-sang", "rouge-cerise", "bouton-d-or", "safran", "miel", "jaune-citron", "jaune-paille", "jaune-poussin", "ble"],
+    "champignon": ["rouges", "bruns", "beiges et blancs", "-framboise", "citrouille", "mandarine", "abricot", "peche", "cuivre", "rouille", "orange-brule", "terre-cuite", "ocre", "miel", "moutarde", "safran", "ble", "amethyste", "mauve", "lilas", "parme", "vert-olive", "kaki", "bois-de-rose", "vieux-rose"],
+    "soleil": ["jaunes", "oranges", "-rouille", "-cuivre", "-terre-cuite", "-ocre", "-moutarde", "corail", "saumon", "rose-dragee", "vermillon", "ecarlate", "rouge-cerise", "ivoire", "creme", "vanille", "blanc-casse", "coquille-d-oeuf"],
+    "montagne": ["bruns", "violets", "vert-foret", "vert-sapin", "vert-olive", "vert-militaire", "vert-mousse", "vert-bouteille", "vert-sauge", "vert-amande", "vert-de-gris", "vert-canard", "kaki", "bleu-marine", "bleu-gris", "bleu-petrole", "bleu-canard", "bleu-jean", "bleu-nuit", "bleu-pastel", "bleu-acier", "bleu-de-prusse", "bleu-outremer", "vieux-rose", "bois-de-rose", "terre-cuite", "rouille", "cuivre", "orange-brule", "ocre", "moutarde", "sable", "grege", "mastic", "lie-de-vin", "pourpre"],
+    "lac": ["bleus", "-bleu-electrique", "-bleu-majorelle", "vert-canard", "vert-menthe", "vert-foret", "vert-sapin", "vert-bouteille", "vert-sauge", "vert-de-gris", "emeraude", "jade", "celadon", "indigo", "pervenche"],
+    "ponton": ["bruns", "beiges et blancs", "rouille", "cuivre", "terre-cuite", "orange-brule", "ocre", "miel", "moutarde", "ble", "kaki", "vert-olive", "vert-mousse", "vert-sauge", "vert-de-gris", "vert-amande", "vert-canard", "rouge-brique", "bordeaux", "bleu-gris", "bleu-pastel", "bleu-acier", "vieux-rose"],
+    "pommes": ["rouges", "-pourpre", "-lie-de-vin", "vert-anis", "vert-citron", "vert-gazon", "vert-olive", "pistache", "tilleul", "chartreuse", "jaune-citron", "bouton-d-or", "jaune-paille", "jaune-poussin", "miel", "ble", "corail", "vieux-rose", "bois-de-rose", "rose-bonbon", "saumon", "orange-sanguine"],
+    "fromages": ["jaunes", "beiges et blancs", "mandarine", "abricot", "peche", "citrouille", "orange-brule", "caramel", "camel", "cafe-au-lait", "cannelle"],
+    "aubergines": ["violets", "-aubergine", "lie-de-vin", "bordeaux", "pourpre", "magenta", "bleu-nuit", "ivoire", "creme", "blanc-casse", "vanille", "vert-anis", "vert-pomme", "tilleul", "celadon"],
+    "poivrons": ["rouges", "oranges", "jaunes", "verts", "-vert-menthe", "-vert-d-eau", "-vert-canard", "-vert-de-gris", "-celadon", "-peche", "-ocre", "-jaune-poussin", "chocolat", "prune", "aubergine", "ivoire"],
+    "salades": ["verts", "-vert-menthe", "-vert-d-eau", "-vert-canard", "-vert-de-gris", "jaune-paille", "jaune-poussin", "lie-de-vin", "bordeaux", "pourpre", "prune"],
+    "tomates": ["rouges", "jaune-citron", "bouton-d-or", "safran", "miel", "jaune-paille", "mandarine", "orange-sanguine", "citrouille", "abricot", "orange-brule", "corail", "saumon", "vieux-rose", "vert-anis", "vert-pomme", "vert-olive", "vert-citron", "tilleul", "pistache", "vert-gazon", "chocolat", "acajou", "cannelle", "prune", "ivoire"]
+  },
+  "scenes": [
+    {
+      "id": "foret",
+      "nom": "la forêt",
+      "objets": [
+        { "id": "sapin", "nom": "le sapin", "palette": "sapin" },
+        { "id": "feuillage", "nom": "le feuillage", "palette": "feuillage" },
+        { "id": "oiseau", "nom": "l'oiseau", "palette": "peinture et tissu" },
+        { "id": "tente", "nom": "la tente", "palette": "peinture et tissu" },
+        { "id": "feu", "nom": "le feu", "palette": "feu" },
+        { "id": "buisson", "nom": "le buisson", "palette": "buisson en fleurs" },
+        { "id": "sac-a-dos", "nom": "le sac à dos", "palette": "peinture et tissu" },
+        { "id": "champignon", "nom": "le champignon", "palette": "champignon" }
+      ]
+    },
+    {
+      "id": "salon",
+      "nom": "le salon",
+      "objets": [
+        { "id": "rideaux", "nom": "les rideaux", "palette": "peinture et tissu" },
+        { "id": "tableau", "nom": "le tableau", "palette": "peinture et tissu" },
+        { "id": "abat-jour", "nom": "l'abat-jour", "palette": "peinture et tissu" },
+        { "id": "tapis", "nom": "le tapis", "palette": "peinture et tissu" },
+        { "id": "canape", "nom": "le canapé", "palette": "peinture et tissu" },
+        { "id": "coussin", "nom": "le coussin", "palette": "peinture et tissu" },
+        { "id": "fauteuil", "nom": "le fauteuil", "palette": "peinture et tissu" }
+      ]
+    },
+    {
+      "id": "garde-robe",
+      "nom": "la garde-robe",
+      "objets": [
+        { "id": "chapeau", "nom": "le chapeau", "palette": "peinture et tissu" },
+        { "id": "sac", "nom": "le sac à main", "palette": "peinture et tissu" },
+        { "id": "robe", "nom": "la robe", "palette": "peinture et tissu" },
+        { "id": "manteau", "nom": "le manteau", "palette": "peinture et tissu" },
+        { "id": "pull", "nom": "le pull", "palette": "peinture et tissu" },
+        { "id": "echarpe", "nom": "l'écharpe", "palette": "peinture et tissu" },
+        { "id": "bottes", "nom": "les bottes", "palette": "peinture et tissu" },
+        { "id": "valise", "nom": "la valise", "palette": "peinture et tissu" }
+      ]
+    },
+    {
+      "id": "marche",
+      "nom": "le marché",
+      "objets": [
+        { "id": "store", "nom": "le store", "palette": "peinture et tissu" },
+        { "id": "pommes", "nom": "les pommes", "palette": "pommes" },
+        { "id": "fromages", "nom": "les fromages", "palette": "fromages" },
+        { "id": "aubergines", "nom": "les aubergines", "palette": "aubergines" },
+        { "id": "poivrons", "nom": "les poivrons", "palette": "poivrons" },
+        { "id": "salades", "nom": "les salades", "palette": "salades" },
+        { "id": "tomates", "nom": "les tomates", "palette": "tomates" },
+        { "id": "nappe", "nom": "la nappe", "palette": "peinture et tissu" },
+        { "id": "tulipes", "nom": "les tulipes", "palette": "tulipes" }
+      ]
+    },
+    {
+      "id": "bord-de-lac",
+      "nom": "le bord du lac",
+      "objets": [
+        { "id": "soleil", "nom": "le soleil", "palette": "soleil" },
+        { "id": "montagne", "nom": "la montagne", "palette": "montagne" },
+        { "id": "lac", "nom": "le lac", "palette": "lac" },
+        { "id": "voiles", "nom": "les voiles", "palette": "peinture et tissu" },
+        { "id": "barque", "nom": "la barque", "palette": "peinture et tissu" },
+        { "id": "ponton", "nom": "le ponton", "palette": "ponton" },
+        { "id": "bouee", "nom": "la bouée", "palette": "peinture et tissu" },
+        { "id": "serviette", "nom": "la serviette", "palette": "peinture et tissu" },
+        { "id": "parasol", "nom": "le parasol", "palette": "peinture et tissu" }
+      ]
+    }
+  ]
+}

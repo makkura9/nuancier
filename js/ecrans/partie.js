@@ -8,7 +8,7 @@ import { garder, lire } from '../memoire.js';
 import { enregistrer, gains, paliersOuverts, terminer } from '../moteur/jeu.js';
 import { confusionsActives, presenter } from '../moteur/revision.js';
 import { composer, questionSuivante } from '../moteur/seance.js';
-import { CONFUSIONS, PARTIE, VARIETE_MINIMALE } from '../reglages.js';
+import { CATALOGUE, CONFUSIONS, PARTIE, TERRAIN, VARIETE_MINIMALE } from '../reglages.js';
 import { bilan } from './bilan.js';
 import { presentation } from './presentation.js';
 
@@ -16,7 +16,7 @@ import { presentation } from './presentation.js';
 const FORMAT = 1;
 
 // Le mélange alterne exercices rapides et exercices plus longs.
-const MELANGE = ['quiz', 'trier', 'duel', 'recreer', 'intrus'];
+const MELANGE = ['quiz', 'trier', 'scene', 'recreer', 'duel', 'intrus'];
 
 const memoire = new Map();
 /** Cet exercice a-t-il assez de questions différentes avec ces options ? */
@@ -30,9 +30,13 @@ export function assezDeQuestions({ generateur }, exercice, { niveau, famille, pa
 export const exercicesDe = (contexte, { exercice, ...options }) =>
   (exercice === 'melange' ? MELANGE : [exercice]).filter((e) => assezDeQuestions(contexte, e, options));
 
+/** Le mode terrain attend le dernier palier, et une question qui fasse nommer une couleur. */
+export const terrainPossible = ({ exercice, paliers }) => paliers === CATALOGUE.paliers && ['melange', ...TERRAIN.exercices].includes(exercice);
+
 // --- Commencer et reprendre -----------------------------------------------------------------------------------------
 
-export function nouvellePartie(contexte, options) {
+export function nouvellePartie(contexte, choix) {
+  const options = { ...choix, terrain: choix.terrain && terrainPossible(choix) };
   commencer(contexte, 'partie', { total: PARTIE.questions, options, exercices: exercicesDe(contexte, options) });
 }
 
@@ -58,10 +62,11 @@ function commencer(contexte, genre, propre) {
 }
 
 /** Retrouve une partie interrompue par la fermeture de la page. La séance d'un autre jour, elle, est oubliée. */
-export function retrouver({ parId, aujourdhui }, genre) {
+export function retrouver({ parId, scenes, aujourdhui }, genre) {
   const p = lire(genre);
   if (p?.format !== FORMAT || (genre === 'seance' && p.jour !== aujourdhui())) return null;
-  const connue = (q) => Object.hasOwn(EXERCICES, q.exercice) && [q.cible, ...(q.choix ?? q.ordre ?? [])].every((id) => !id || parId.has(id));
+  const dessinee = (q) => q.exercice !== 'scene' || Object.keys(q.objets).every((id) => scenes.get(q.scene)?.objets.some((o) => o.id === id));
+  const connue = (q) => Object.hasOwn(EXERCICES, q.exercice) && [q.cible, ...(q.choix ?? q.ordre ?? [])].every((id) => !id || parId.has(id)) && dessinee(q);
   try {
     const finie = p.resultats.length === p.total && p.gains;
     return (finie || p.question) && [p.question, ...p.resultats.map((r) => r.question)].every((q) => !q || connue(q)) ? p : null;
@@ -111,12 +116,12 @@ function questionLibre(contexte, { options, exercices, paires, resultats }) {
 }
 
 /** De temps en temps, un duel oppose deux nuances que le joueur a confondues, si elles entrent dans ses réglages. */
-function duelDeConfusion({ progression, generateur, parId }, { niveau, famille, paliers }, posees) {
+function duelDeConfusion({ progression, generateur, parId }, { niveau, famille, paliers, terrain }, posees) {
   if (Math.random() >= CONFUSIONS.part) return null;
   for (const { ids } of confusionsActives(progression)) {
     if (ids.some((id) => parId.get(id).palier > paliers)) continue;
     const cible = ids.find((id) => (famille === null || parId.get(id).famille === famille) && !posees.some((q) => q.cible === id));
-    const duel = cible && generateur.duel({ cible, adversaire: ids.find((id) => id !== cible) });
+    const duel = cible && generateur.duel({ cible, adversaire: ids.find((id) => id !== cible), terrain });
     if (duel?.niveau === niveau) return duel;
   }
   return null;
@@ -124,9 +129,9 @@ function duelDeConfusion({ progression, generateur, parId }, { niveau, famille, 
 
 // --- Les écrans ------------------------------------------------------------------------------------------------------------
 
-const avancement = (numero, total) =>
+const avancement = (numero, total, { terrain }) =>
   el('div', { class: 'avancement' },
-    el('span', {}, `${numero} sur ${total}`),
+    el('span', {}, `${numero} sur ${total}${terrain ? ' · terrain' : ''}`),
     el('span', { class: 'jauge', 'aria-hidden': 'true' }, ...Array.from({ length: total }, (_, i) => el('i', { class: i < numero ? 'fait' : '' }))));
 
 function afficher(contexte, genre) {
@@ -181,7 +186,7 @@ function afficher(contexte, genre) {
     titre: p.aPresenter ? 'Nouvelle nuance' : `Question ${numero}`,
     ambiance: 'gris',
     contenu: el('div', { class: 'partie' },
-      barreDuHaut(el('button', { type: 'button', class: 'bouton-rond', 'aria-label': seance ? 'Quitter la séance' : 'Quitter la partie', onclick: quitter }, icone('croix')), avancement(numero, p.total)),
+      barreDuHaut(el('button', { type: 'button', class: 'bouton-rond', 'aria-label': seance ? 'Quitter la séance' : 'Quitter la partie', onclick: quitter }, icone('croix')), avancement(numero, p.total, p.question)),
       corps())
   };
 }
