@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import test from 'node:test';
-import { ecart, ecartLab, hexVersLab, hexVersOklch, hexVersRvb } from '../js/moteur/couleur.js';
+import { ecart, ecartLab, hexVersLab, hexVersOklch, hexVersRvb, hexVersTsl, tslVersHex } from '../js/moteur/couleur.js';
 
 const proche = (obtenu, attendu, tolerance, message) =>
   assert.ok(Math.abs(obtenu - attendu) <= tolerance, `${message} : ${obtenu} au lieu de ${attendu}`);
@@ -96,5 +97,26 @@ test('un code couleur mal écrit est refusé', () => {
   assert.deepEqual(hexVersRvb('#228B22'), [34, 139, 34]);
   for (const faux of ['228B22', '#228B2', '#228B2G', '#fff', '', null, undefined]) {
     assert.throws(() => hexVersRvb(faux), /Code couleur invalide/);
+  }
+});
+
+test('curseurs : couleurs repères, et aller-retour exact', () => {
+  const REPERES = [['#ff0000', 0, 100, 50], ['#00ff00', 120, 100, 50], ['#0000ff', 240, 100, 50], ['#ffffff', 0, 0, 100], ['#000000', 0, 0, 0]];
+  for (const [hex, teinte, saturation, luminosite] of REPERES) {
+    assert.deepEqual(hexVersTsl(hex), { teinte, saturation, luminosite }, hex);
+    assert.equal(tslVersHex({ teinte, saturation, luminosite }), hex);
+  }
+  for (let i = 0; i < 4096; i++) {
+    const hex = `#${((i * 4099) % 0x1000000).toString(16).padStart(6, '0')}`;
+    assert.equal(tslVersHex(hexVersTsl(hex)), hex);
+  }
+});
+
+test('curseurs : avec des pas de 1, chaque nuance du catalogue peut valoir au moins 95 points', async () => {
+  const nuances = JSON.parse(await readFile(new URL('../donnees/nuances.json', import.meta.url), 'utf8'));
+  for (const { id, hex } of nuances) {
+    const { teinte, saturation, luminosite } = hexVersTsl(hex);
+    const auPlusPres = tslVersHex({ teinte: Math.round(teinte), saturation: Math.round(saturation), luminosite: Math.round(luminosite) });
+    assert.ok(100 - 4 * ecart(hex, auPlusPres) >= 95, `${id} : écart ${ecart(hex, auPlusPres).toFixed(2)}`);
   }
 });

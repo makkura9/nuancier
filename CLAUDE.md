@@ -5,7 +5,7 @@ Appli web pour apprendre à nommer et à reconnaître les nuances de couleurs. U
 - Référence : `docs/cahier-des-charges.md`. S'il contredit ce fichier, c'est lui qui l'emporte.
 - Plan validé le 31 décembre 2026 : `docs/plan.md`. Ses points 1 à 22 s'appliquent ; la section 8 dit ce que la phase 1 a changé.
 
-**Avancement : phase 1/8 faite, les 32 cas contestés sont arbitrés. Prochaine étape : la phase 2, après accord.** (À mettre à jour à chaque fin de phase.)
+**Avancement : phase 2/8 faite (questions, explications et tests), en attente de validation. Prochaine étape : la phase 3.** (À mettre à jour à chaque fin de phase.)
 
 ## Façon de travailler
 
@@ -24,6 +24,8 @@ Appli web pour apprendre à nommer et à reconnaître les nuances de couleurs. U
 - Chemins relatifs : l'appli est servie dans le sous-dossier `/nuancier/`.
 - Aucune donnée personnelle dans le dépôt, qui sera public. Page en `noindex`.
 - Tests : `node --test`.
+- `js/moteur/` ne connaît ni écran ni navigateur. `questions.js` fabrique et corrige les questions (de simples objets, avec des identifiants de nuances), `explication.js` écrit les phrases, `couleur.js` calcule. Les tests recontrôlent 10 000 questions par exercice.
+- Après un changement dans les règles des questions, regarder aussi des exemples : une question peut respecter toutes les règles et n'avoir aucun intérêt.
 - Après toute modification du catalogue : `node outils/construire.js`, qui recalcule statuts, sources et voisines, et refait la planche.
 - Git : auteur anonyme, réglé dans ce dossier. Ne pas le changer. Aucun dépôt distant avant la phase 3.
 

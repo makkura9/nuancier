@@ -2,6 +2,7 @@
 //
 // - sRGB vers CIELAB, blanc D65
 // - sRGB vers OKLCH (Björn Ottosson, 2020)
+// - teinte, saturation et luminosité (les trois curseurs du joueur) vers sRGB, et retour
 // - écart CIEDE2000 (formule de Sharma, Wu et Dalal, 2005)
 
 const BLANC_D65 = [0.95047, 1, 1.08883];
@@ -56,6 +57,38 @@ export function hexVersOklch(hex) {
   const axeB = 0.0259040371 * p + 0.7827717662 * q - 0.808675766 * s;
   const c = Math.hypot(axeA, axeB);
   return { l, c, h: c < CHROMA_NUL ? null : enDegres(Math.atan2(axeB, axeA)) };
+}
+
+/** Trois curseurs vers un code : teinte de 0 à 360, saturation et luminosité de 0 à 100. */
+export function tslVersHex({ teinte, saturation, luminosite }) {
+  const s = saturation / 100;
+  const l = luminosite / 100;
+  const amplitude = s * Math.min(l, 1 - l);
+  const composante = (n) => {
+    const k = (n + teinte / 30) % 12;
+    return Math.round(255 * (l - amplitude * Math.max(-1, Math.min(k - 3, 9 - k, 1))));
+  };
+  return `#${[0, 8, 4].map((n) => composante(n).toString(16).padStart(2, '0')).join('')}`;
+}
+
+/** L'inverse : la position des trois curseurs pour un code. La teinte d'un gris vaut 0. */
+export function hexVersTsl(hex) {
+  const [r, v, b] = hexVersRvb(hex).map((x) => x / 255);
+  const max = Math.max(r, v, b);
+  const min = Math.min(r, v, b);
+  const d = max - min;
+  const l = (max + min) / 2;
+  let teinte = 0;
+  if (d > 0) {
+    if (max === r) teinte = ((v - b) / d + 6) % 6;
+    else if (max === v) teinte = (b - r) / d + 2;
+    else teinte = (r - v) / d + 4;
+  }
+  return {
+    teinte: teinte * 60,
+    saturation: d === 0 ? 0 : (100 * d) / (1 - Math.abs(2 * l - 1)),
+    luminosite: 100 * l
+  };
 }
 
 /** Écart CIEDE2000 entre deux couleurs données en [L, a, b]. 0 : identiques. */

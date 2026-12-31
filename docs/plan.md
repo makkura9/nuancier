@@ -233,3 +233,30 @@ Rien n'est publié avant la phase 3, et pas sans votre accord.
 **À surveiller en phase 2.** CIEDE2000 sous-estime certaines différences dans les bleus : azur `#1e7fcb` et l'un des bleus acier, `#4682b4`, n'y sont qu'à 3,3, alors qu'on les distingue bien. Une nuance retenue peut donc paraître plus éloignée que son écart ne le dit.
 
 Avec la règle du point 6, le niveau difficile dispose de 70 nuances et de 42 paires, dont 2 dès le palier 3 et 8 de plus au palier 4.
+
+## 9. Ce que la phase 2 a fixé
+
+**Le niveau d'une question** est donné par la plus proche des mauvaises réponses. Les autres sont tirées parmi les plus trompeuses : proches, et de préférence de la même famille.
+
+**Nombre de questions différentes**, en facile / moyen / difficile, selon le dernier palier ouvert. Quiz : nuances à trouver. Duel : face-à-face. Trier et l'intrus : ensembles de couleurs.
+
+| Exercice | Palier 1 | Palier 2 | Palier 3 | Palier 6 |
+|---|---|---|---|---|
+| Quiz | 20 / 14 / 0 | 40 / 39 / 0 | 60 / 60 / 4 | 120 / 120 / 48 |
+| Duel | 126 / 22 / 0 | 298 / 118 / 0 | 653 / 298 / 4 | 2 128 / 1 384 / 84 |
+| Trier | 97 / 166 / 0 | 1 512 / 3 483 / 0 | 7 733 / 26 687 / 2 | 180 352 / 661 647 / 525 |
+| L'intrus | 30 / 0 / 0 | 1 234 / 0 / 0 | 7 218 / 15 / 0 | 182 169 / 686 / 0 |
+
+« Recréer la couleur » n'a pas de niveau : toutes les nuances ouvertes conviennent. L'appli grise un choix qui offre moins de 4 questions (point 9).
+
+**Duel.** Au niveau facile, les deux nuances sont de la même famille dès que c'est possible : opposer un jaune à un gris n'apprend rien.
+
+**Trier.** Par clarté, dans une même famille, ou entre familles avec un écart plus grand, car une couleur vive paraît plus claire qu'elle n'est. Par teinte, seulement d'une famille à une autre (« du rouge au vert, en passant par le jaune ») et jamais au niveau difficile : plus serré, l'ordre se discuterait. Dans les deux cas, deux mesures indépendantes doivent donner le même ordre.
+
+**L'intrus.** Il est au moins 1,5 fois plus isolé que chacune des trois autres, et ne ressemble à aucune nuance de leur famille, même absente de la question. Aucun intrus n'est incontestable au niveau difficile : ce niveau n'existe pas pour cet exercice.
+
+**Explications.** Elles citent au plus trois différences, de la plus forte à la plus faible. Au-delà d'un sixième de tour sur le cercle des teintes, elles nomment les familles : « Vert pomme est un vert, Fuchsia est un rose. »
+
+**Bleus** (section 8). Aucune règle n'est faussée, mais quelques questions sur les bleus vifs sont annoncées plus difficiles qu'elles ne le paraissent.
+
+**Fiabilité des tests.** J'ai introduit 13 erreurs volontaires dans des copies du projet : les tests les ont toutes détectées.
