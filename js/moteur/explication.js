@@ -24,7 +24,7 @@ const tour = (angle) => ((((angle + 180) % 360) + 360) % 360) - 180;
 /** « que Vert olive », mais « qu'Abricot ». */
 const que = (nom) => (/^[aeiouy]/i.test(nom.normalize('NFD').replace('Œ', 'O')) ? `qu'${nom}` : `que ${nom}`);
 
-const enumerer = (mots) => (mots.length < 2 ? mots.join('') : `${mots.slice(0, -1).join(', ')} et ${mots.at(-1)}`);
+export const enumerer = (mots) => (mots.length < 2 ? mots.join('') : `${mots.slice(0, -1).join(', ')} et ${mots.at(-1)}`);
 
 /** Le nom d'une teinte repère dépend de la clarté : un rouge clair est un rose, un orange sombre un brun. */
 function nomDuRepere(repere, clarte, sens) {

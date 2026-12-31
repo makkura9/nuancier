@@ -2,7 +2,7 @@
 
 Écrit en phase 0. **Validé en entier le 31 décembre 2026.**
 
-Les points réglés sont numérotés de 1 à 22, chacun avec la solution retenue (→). Les sections 8 à 10 disent ce que chaque phase a changé ou fixé.
+Les points réglés sont numérotés de 1 à 22, chacun avec la solution retenue (→). Les sections 8 et suivantes disent ce que chaque phase a changé ou fixé.
 
 ## 1. Les outils
 
@@ -138,7 +138,7 @@ nuancier/
 │   ├── app.js               démarrage, passage d'un écran à l'autre       phase 3
 │   ├── reglages.js          tous les seuils, à un seul endroit            phase 1
 │   ├── interface.js         boutons, aplats, icônes, communs aux écrans   phase 3
-│   ├── memoire.js           petites préférences gardées                   phase 3
+│   ├── memoire.js           ce que garde le navigateur                    phase 3
 │   ├── mise-a-jour.js       propose la nouvelle version                   phase 3
 │   ├── sources.js           noms des sources affichés dans les fiches     phase 3
 │   ├── version.js           la version qui tourne                         phase 3
@@ -147,9 +147,10 @@ nuancier/
 │   │   ├── explication.js   « plus sombre, tire vers le bleu »            phase 2
 │   │   ├── questions.js     générateur de questions                       phase 2
 │   │   ├── recherche.js     recherche dans le Nuancier                    phase 3
-│   │   ├── revision.js      boîtes, séance du jour, confusions            phase 5
+│   │   ├── revision.js      boîtes et confusions                          phase 5
+│   │   ├── seance.js        composition de la séance du jour              phase 5
 │   │   ├── jeu.js           points, niveaux, badges, paliers, série       phase 5
-│   │   └── sauvegarde.js    lecture, écriture, export, import             phase 5
+│   │   └── sauvegarde.js    lecture prudente, export, import              phase 5
 │   ├── ecrans/              un fichier par écran                          phase 3
 │   └── exercices/           un fichier par exercice, liste dans tous.js   phases 3 et 4
 ├── donnees/
@@ -292,6 +293,8 @@ Phase validée le 31 décembre 2026.
 
 ## 11. Ce que la phase 4 a fixé
 
+Phase validée le 31 décembre 2026. Vous m'avez alors demandé d'enchaîner les phases 5 à 8 dans la nuit.
+
 **Recréer.** La saturation est le premier curseur. Tant que la couleur est grise, une phrase rappelle que la teinte ne se voit pas ; ensuite, des mots (rouge, jaune, vert…) jalonnent le curseur de teinte. Le gris de départ se détache aussi du fond de l'écran : près d'un départ sur six s'y confondait. Si l'essai imite une autre nuance des paliers ouverts, la correction la nomme. « Modèle visible » est un réglage du jeu libre ; il prend la place de la difficulté, et ne vaut pas dans un mélange.
 
 **Trier.** Cinq bandes qui se touchent. On en fait glisser une, ou on en touche deux pour les échanger. La bande prise dépasse des autres, sans ombre ni contour, qui changeraient sa couleur à l'œil. La correction met les deux ordres côte à côte et explique deux nuances : deux que vous avez inversées ou, si tout est juste, les deux plus difficiles à départager. Par teinte, l'ordre fait au plus un demi-tour du cercle : au-delà, l'autre chemin serait le plus court.
@@ -311,3 +314,31 @@ Phase validée le 31 décembre 2026.
 **Ce qui a été contrôlé.** Plus de 200 questions jouées automatiquement dans le navigateur. Gestes au doigt simulés dans Chrome et Firefox : glisser, toucher, sortir du cadre, deux doigts à la fois. Clavier, écrans de 390 × 844, 390 × 664, 320 × 568 et 1280 × 800 px, texte agrandi à 200 %, processeur ralenti six fois. Mise à jour de la version précédente essayée sur le vrai site. 47 erreurs volontaires : trois avaient échappé aux tests, qui ont été complétés et les détectent maintenant toutes.
 
 **Ce qui ne l'a pas été.** Safari et l'iPhone, et le confort des curseurs et des bandes sous un vrai doigt.
+
+## 12. Ce que la phase 5 a fixé
+
+**Une nuance ne change de boîte que le jour où elle est à revoir.** Le point 13 disait « la première réponse du jour ». Mais une séance interroge aussi des nuances qui ne sont pas encore à revoir, pour arriver à 12 questions : une erreur sur l'une d'elles la renvoyait en boîte 1, et les parcours simulés n'arrivaient plus au bout. Ces questions en plus sont désormais de l'entraînement.
+
+**Le rythme**, recalculé avec la vraie séance et 80 % de bonnes réponses, à une séance par jour : les paliers s'ouvrent vers les jours 12, 29, 50, 73 et 99, et les 120 nuances sont découvertes vers le 120e jour. Le point 12 annonçait le 96e, avec un calcul plus simple. À 95 % de réussite, c'est vers le 78e jour.
+
+**La séance.** D'abord les nuances à revoir, puis trois duels de confusion au plus, puis trois nouvelles nuances au plus. S'il reste de la place, elle reprend ce qui vient d'être manqué, puis alterne Trier, L'intrus et des nuances en cours. La toute première présente vert olive, vert canard et vert forêt. Plus la boîte est haute, plus la question est difficile. Une même nuance ne revient pas avant la troisième question suivante, ni plus de trois fois.
+
+**Présentation.** « La plus proche » est cherchée dans les paliers ouverts : c'est elle que les questions vont lui opposer.
+
+**Confusions.** Une erreur inscrit la paire ; deux bonnes réponses où les deux étaient proposées la règlent. En jeu libre, un duel sur trois environ reprend une confusion, si elle entre dans les réglages. Trier et L'intrus n'en créent pas, car ils ne demandent aucun nom.
+
+**Points.** 10, 15 ou 20 selon la difficulté ; jusqu'à 20 pour Recréer, la moitié avec le modèle visible ; 20 pour une séance terminée et 20 par nuance acquise. Douze niveaux, de « Petit bleu » à « Arc-en-ciel à deux pattes » (17 000 points, près de quatre mois à une séance par jour).
+
+**Badges.** Un par palier et un par famille, quand toutes leurs nuances sont acquises ; un par exercice, après 50 bonnes réponses.
+
+**Série.** Une partie terminée compte pour la journée, séance ou jeu libre. Le joker couvre un jour manqué par semaine, du lundi au dimanche.
+
+**Reprendre.** Partie et séance survivent à la fermeture de la page, avec la réponse en cours. Une séance laissée en plan est oubliée le lendemain, mais ce qui a été appris reste. Commencée avant minuit et finie après, elle compte pour la veille.
+
+**Jeu libre.** Seuls les paliers ouverts sont jouables, comme le demande la section 6 du cahier des charges. « Tout débloquer », dans les réglages, ouvre les six ; la séance garde son rythme.
+
+**Export et import.** L'export donne un fichier `nuancier-AAAA-MM-JJ.json`, par le menu de partage du téléphone ou en téléchargement. L'import contrôle chaque valeur, compare les deux progressions et attend votre accord avant de remplacer.
+
+**Ce qui a été contrôlé.** Tests : un an de séances simulées, changements d'heure, données abîmées de 14 façons sur chaque écran, appli ouverte deux fois, stockage refusé. Dans Chrome, 13 jours de séances à dates simulées, chaque couleur et chaque verdict vérifiés ; une séance entière dans Firefox ; export et import de vrais fichiers. Écrans de 390 × 844, 320 × 568 et 844 × 390 px, texte agrandi à 200 %. 46 erreurs volontaires : quatre avaient échappé aux tests, qui ont été complétés et les détectent maintenant toutes.
+
+**Ce qui ne l'a pas été.** Safari et l'iPhone, en particulier le menu de partage à l'export et le choix du fichier à l'import.

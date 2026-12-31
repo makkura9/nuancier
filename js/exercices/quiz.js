@@ -3,7 +3,7 @@
 import { couleursAToucher, el } from '../interface.js';
 import { corrigerUnChoix, resumerUnChoix } from './correction.js';
 
-function poser(question, { parId }, repondre) {
+function poser(question, partie, { parId }, repondre) {
   const cible = parId.get(question.cible);
   const choix = question.choix.map((id) => parId.get(id));
   if (question.sens === 'nom') {

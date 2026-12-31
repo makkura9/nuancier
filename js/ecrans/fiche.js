@@ -3,6 +3,8 @@
 import { bandeau, barreDuHaut, boutonRetour, el, icone, nombre } from '../interface.js';
 import { ecart } from '../moteur/couleur.js';
 import { nomDeFamille } from '../moteur/explication.js';
+import { estAcquise } from '../moteur/jeu.js';
+import { attente } from '../moteur/revision.js';
 import { nomDeLaSource } from '../sources.js';
 
 const PROCHES = 3;
@@ -18,6 +20,15 @@ const STATUTS = {
   arbitré: 'Les sources se contredisent : vous avez tranché.',
   'source unique': 'Une seule source donne cette valeur.'
 };
+
+/** Où en est le joueur avec cette nuance ? */
+function apprentissage({ progression, aujourdhui }, nuance) {
+  const etat = progression.nuances[nuance.id];
+  if (!etat) return 'Pas encore découverte en séance';
+  const jours = attente(etat, aujourdhui());
+  const quand = jours === null ? 'révisions terminées' : jours === 0 ? 'à revoir aujourd\'hui' : jours === 1 ? 'à revoir demain' : `à revoir dans ${jours} jours`;
+  return `${estAcquise(progression, nuance) ? 'Acquise' : 'En cours'}, ${quand}`;
+}
 
 export function fiche(contexte, id) {
   const nuance = contexte.parId.get(id);
@@ -35,7 +46,9 @@ export function fiche(contexte, id) {
       barreDuHaut(boutonRetour(contexte, '/nuancier')),
       el('div', { class: 'aplat grand-aplat', fond: nuance.hex }),
       el('h1', {}, nuance.nom),
-      el('p', { class: 'aide' }, [`Un ${nomDeFamille(nuance)}`, `palier ${nuance.palier}`, nuance.autresNoms.length ? `aussi : ${nuance.autresNoms.join(', ')}` : ''].filter(Boolean).join(' · ')),
+      el('p', { class: 'aide' },
+        el('span', {}, [`Un ${nomDeFamille(nuance)}`, `palier ${nuance.palier}`, nuance.autresNoms.length ? `aussi : ${nuance.autresNoms.join(', ')}` : ''].filter(Boolean).join(' · ')),
+        el('span', {}, apprentissage(contexte, nuance))),
       el('p', { class: 'repere' }, icone('repere'), el('span', {}, nuance.repere)),
 
       el('h2', {}, 'À ne pas confondre avec'),

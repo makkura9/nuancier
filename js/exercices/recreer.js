@@ -48,7 +48,7 @@ function curseur({ cle, nom, maximum, bouts, mots }, valeurs, changer) {
   return zone;
 }
 
-function poser(question, { parId, partie }, repondre) {
+function poser(question, partie, { parId }, repondre) {
   const cible = parId.get(question.cible);
   const valeurs = (partie.brouillon ??= { ...question.depart });
   const essai = el('div', { class: 'aplat' });

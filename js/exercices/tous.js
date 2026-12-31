@@ -1,6 +1,6 @@
 // La liste des exercices, dans l'ordre du menu. Chacun fournit :
 // - nom ;
-// - poser(question, contexte, repondre) : l'écran de la question ;
+// - poser(question, partie, contexte, repondre) : l'écran de la question ; « partie.brouillon » garde la réponse en cours ;
 // - corriger(question, correction, contexte) : ce que la correction montre et explique ;
 // - resumer(resultat, contexte) : sa ligne dans le bilan.
 

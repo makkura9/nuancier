@@ -29,7 +29,7 @@ export function aPropos(contexte) {
         el('li', {}, lien('RAL', 'https://www.ral-farben.de/en/all-ral-colours'), ', ', lien('couleurs nommées du web', 'https://www.w3.org/TR/css-color-4/#named-colors'), ', ', lien('dictionnaire de Maerz et Paul', 'https://people.csail.mit.edu/jaffer/Color/M.htm'), ' et articles de Wikipédia (CC BY-SA 4.0)')),
 
       el('h2', {}, 'Vos données'),
-      el('p', {}, 'Tout reste dans ce navigateur. Pas de compte, pas de serveur, pas de statistiques de visite.'),
+      el('p', {}, 'Tout reste dans ce navigateur. Pas de compte, pas de serveur, pas de statistiques de visite. ', el('a', { href: '#/reglages' }, 'Garder une copie de ma progression')),
       el('p', { class: 'aide' }, `Version ${VERSION}, ${new Date(`${DATE}T12:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}`))
   };
 }

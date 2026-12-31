@@ -223,6 +223,9 @@ export function creerGenerateur(nuances, hasard = Math.random) {
     return null;
   }
 
+  /** L'appli peut-elle un jour opposer ces deux nuances dans une question ? */
+  const peutOpposer = (idA, idB) => duel({ cible: idA, adversaire: idB }) !== null;
+
   // --- Recréer la couleur -------------------------------------------------------------------------------------
 
   /** Un nom, trois curseurs qui partent d'un gris. La variante d'initiation montre la cible. */
@@ -468,5 +471,5 @@ export function creerGenerateur(nuances, hasard = Math.random) {
     return compter[exercice]();
   }
 
-  return { quiz, duel, recreer, trier, intrus, corriger, combien };
+  return { quiz, duel, recreer, trier, intrus, corriger, combien, peutOpposer };
 }

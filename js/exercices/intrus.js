@@ -4,7 +4,7 @@ import { couleursAToucher, el, figure } from '../interface.js';
 import { expliquerIntrus } from '../moteur/explication.js';
 import { resumerUnChoix } from './correction.js';
 
-const poser = (question, { parId }, repondre) =>
+const poser = (question, partie, { parId }, repondre) =>
   el('div', { class: 'question' },
     el('h1', {}, el('small', {}, 'Trois nuances sont de la même famille.'), 'Où est l\'intrus ?'),
     couleursAToucher(question.choix.map((id) => parId.get(id)), repondre));

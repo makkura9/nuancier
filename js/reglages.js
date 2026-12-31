@@ -96,6 +96,64 @@ export const INTRUS = {
   ecartFamille: 10 //   et il ne ressemble à aucune nuance de leur famille, même absente de la question
 };
 
+// Révisions : une réussite fait avancer la nuance d'une boîte, une erreur la ramène à la première.
+export const REVISION = {
+  delais: [1, 2, 4, 8, 16], // attente dans chaque boîte, en jours ; réussie dans la dernière, la nuance quitte la séance
+  acquise: 3, //               boîte à atteindre une fois pour que la nuance soit « acquise »
+  partDuPalier: 0.8, //        part d'un palier à acquérir pour ouvrir le suivant
+  // Ce qu'on demande dans chaque boîte, de plus en plus difficile. Un niveau impossible est remplacé par un plus facile.
+  epreuves: [
+    [['quiz', 'facile']],
+    [['quiz', 'moyen'], ['duel', 'facile']],
+    [['quiz', 'moyen'], ['duel', 'moyen'], ['recreer']],
+    [['quiz', 'difficile'], ['duel', 'moyen'], ['recreer']],
+    [['quiz', 'difficile'], ['duel', 'difficile'], ['recreer']]
+  ]
+};
+
+export const SEANCE = {
+  questions: 12,
+  nouvelles: 3, //   nuances découvertes par jour, au plus
+  premieres: ['vert-olive', 'vert-canard', 'vert-foret'], // le premier jour : les trois verts qui ont fait naître l'appli
+  confusions: 3, //  duels entre nuances confondues, au plus
+  recreer: 2, //     « Recréer » prend du temps : au plus deux par séance, hors initiation
+  repos: 3, //       une même nuance ne revient pas avant la troisième question suivante
+  parNuance: 3, //   ni plus de trois fois
+  jeux: 3 //         Trier et L'intrus, pour compléter une séance peu chargée
+};
+
+export const CONFUSIONS = {
+  aRegler: 2, //  bonnes réponses à donner pour qu'une confusion soit réglée
+  part: 1 / 3 //  part des duels du jeu libre consacrée aux confusions
+};
+
+// Points, niveaux et badges
+export const POINTS = {
+  juste: { facile: 10, moyen: 15, difficile: 20 },
+  recreer: 0.2, //  par point de score : 20 pour un essai parfait
+  initiation: 0.5, // la moitié quand le modèle est visible
+  seance: 20, //    séance du jour terminée
+  acquise: 20 //    pour chaque nuance acquise
+};
+
+// Le nombre de points à atteindre, et le titre qu'il donne
+export const NIVEAUX_DU_JOUEUR = [
+  [0, 'Petit bleu'],
+  [150, 'Rouge de confusion'],
+  [400, 'Matière grise'],
+  [800, 'Main verte'],
+  [1400, 'Fleur bleue'],
+  [2200, 'Carte blanche'],
+  [3300, 'Cordon-bleu'],
+  [4700, 'Éminence grise'],
+  [6500, 'Caméléon diplômé'],
+  [9000, 'Merle blanc'],
+  [12500, 'Œil de colvert'],
+  [17000, 'Arc-en-ciel à deux pattes']
+];
+
+export const BADGES = { reussites: 50 }; // bonnes réponses à donner dans un exercice pour en gagner le badge
+
 // Explications : différences en unités OKLCH. Celles de vivacité et de teinte comptent double, l'œil y est plus sensible.
 export const EXPLICATION = {
   poidsVivacite: 2,

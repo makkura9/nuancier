@@ -1,15 +1,17 @@
 // Après chaque réponse, juste ou fausse : les couleurs côte à côte, et ce qui les distingue.
 
-import { bandeau, el, faceAFace, icone } from '../interface.js';
+import { compter, el, faceAFace, icone } from '../interface.js';
 import { expliquer } from '../moteur/explication.js';
 
 /**
  * Le cadre commun à toutes les corrections. « Juste » et « Faux » : un signe et un mot, jamais un voile de couleur.
  * « note », facultative : [84, 100] s'écrit « 84 sur 100 ».
  */
-export const montrerCorrection = ({ juste, mot = juste ? 'Juste' : 'Faux', note = null, couleurs, explication, repere, suite = null }, { continuer, derniere }) =>
+export const montrerCorrection = ({ juste, mot = juste ? 'Juste' : 'Faux', note = null, points = 0, couleurs, explication, repere, suite = null }, { continuer, derniere }) =>
   el('div', { class: 'correction' },
-    el('h1', { class: 'verdict' }, icone(juste ? 'coche' : 'croix'), mot, note && el('span', { class: 'note-obtenue' }, el('strong', {}, String(note[0])), ` sur ${note[1]}`)),
+    el('h1', { class: 'verdict' }, icone(juste ? 'coche' : 'croix'), mot,
+      note ? el('span', { class: 'note-obtenue' }, el('strong', {}, String(note[0])), ` sur ${note[1]}`)
+        : points > 0 && el('span', { class: 'note-obtenue' }, `+ ${compter(points, 'point')}`)),
     couleurs,
     el('p', { class: 'explication' }, explication),
     el('p', { class: 'repere' }, icone('repere'), el('span', {}, repere)),

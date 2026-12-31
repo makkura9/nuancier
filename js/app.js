@@ -3,16 +3,21 @@
 import { aPropos } from './ecrans/a-propos.js';
 import { accueil } from './ecrans/accueil.js';
 import { comparaison } from './ecrans/comparaison.js';
+import { confusions } from './ecrans/confusions.js';
 import { conseil } from './ecrans/conseil.js';
 import { fiche } from './ecrans/fiche.js';
 import { jeuLibre } from './ecrans/jeu-libre.js';
+import { mesReglages } from './ecrans/mes-reglages.js';
 import { nuancier } from './ecrans/nuancier.js';
-import { partie } from './ecrans/partie.js';
+import { garderLesParties, partie, retrouver, seance } from './ecrans/partie.js';
+import { progres } from './ecrans/progres.js';
 import { el, icone } from './interface.js';
-import { lire } from './memoire.js';
+import { aChangeAilleurs, garder, lire } from './memoire.js';
 import { surveillerLaVersion } from './mise-a-jour.js';
 import { hexVersOklch } from './moteur/couleur.js';
 import { creerGenerateur } from './moteur/questions.js';
+import { numeroDuJour } from './moteur/revision.js';
+import { reparer } from './moteur/sauvegarde.js';
 import { CATALOGUE, FOND } from './reglages.js';
 
 const ECRANS = [
@@ -20,6 +25,10 @@ const ECRANS = [
   [/^\/conseil$/, conseil],
   [/^\/jeu$/, jeuLibre],
   [/^\/partie$/, partie],
+  [/^\/seance$/, seance],
+  [/^\/progres$/, progres],
+  [/^\/confusions$/, confusions],
+  [/^\/reglages$/, mesReglages],
   [/^\/nuancier$/, nuancier],
   [/^\/famille\/([a-z-]+)$/, nuancier],
   [/^\/nuancier\/([a-z0-9-]+)$/, fiche],
@@ -30,7 +39,8 @@ const ECRANS = [
 const ONGLETS = [
   ['/', 'Accueil', 'accueil'],
   ['/jeu', 'Jeu libre', 'jeu'],
-  ['/nuancier', 'Nuancier', 'nuancier']
+  ['/nuancier', 'Nuancier', 'nuancier'],
+  ['/progres', 'Progrès', 'progres']
 ];
 
 // Couleur de la barre du navigateur, accordée au fond de l'écran : toujours un gris neutre.
@@ -42,6 +52,7 @@ const couleurDuNavigateur = document.querySelector('meta[name="theme-color"]');
 
 let contexte;
 let adresseAffichee = null;
+let jourAffiche = null;
 let placeDansLeNuancier = 0;
 
 const adresseDemandee = () => location.hash.slice(1) || '/';
@@ -69,6 +80,7 @@ function afficher() {
   const { titre = '', contenu, ambiance = 'clair', onglet = null, place = null } = ecran;
   if (adresseAffichee === '/nuancier') placeDansLeNuancier = window.scrollY;
   adresseAffichee = adresse;
+  jourAffiche = contexte.aujourdhui();
 
   document.title = titre ? `${titre} · Nuancier` : 'Nuancier';
   document.body.dataset.ambiance = ambiance;
@@ -93,18 +105,36 @@ function remplacer(adresse) {
 
 function preparer(nuances) {
   const clarte = new Map(nuances.map((n) => [n.id, hexVersOklch(n.hex).l]));
-  return {
+  const contexte = {
     nuances,
     parId: new Map(nuances.map((n) => [n.id, n])),
     // Chaque famille, de la nuance la plus claire à la plus sombre
     familles: new Map(CATALOGUE.familles.map((f) => [f, nuances.filter((n) => n.famille === f).sort((a, b) => clarte.get(b.id) - clarte.get(a.id))])),
     generateur: creerGenerateur(nuances),
-    partie: null,
+    aujourdhui: () => numeroDuJour(),
+    progression: null,
+    partie: null, // la partie libre et la séance du jour, chacune gardée tant qu'elle n'est pas finie
+    seance: null,
     recherche: '',
+    sauver: () => garder('progression', contexte.progression),
+    remplacerLaProgression(nouvelle) {
+      contexte.progression = nouvelle;
+      contexte.sauver();
+      garder('seance', (contexte.seance = null));
+    },
     aller: (adresse) => (adresse === adresseDemandee() ? afficher() : (location.hash = adresse)),
     remplacer,
     redessiner: afficher
   };
+  relire(contexte);
+  return contexte;
+}
+
+/** Relit ce que le navigateur a gardé, et n'en retient que ce qui a un sens. */
+function relire(contexte) {
+  contexte.progression = reparer(lire('progression'), contexte.nuances, contexte.aujourdhui(), contexte.generateur.peutOpposer);
+  contexte.partie = retrouver(contexte, 'partie');
+  contexte.seance = retrouver(contexte, 'seance');
 }
 
 async function demarrer() {
@@ -129,6 +159,14 @@ async function demarrer() {
     if (!history.state?.interne) history.replaceState({ interne: true }, '');
     afficher();
   });
+  // L'appli peut être ouverte deux fois, ou rester ouverte jusqu'au lendemain.
+  const seRemettreAJour = () => {
+    if (jourAffiche === contexte.aujourdhui() && !aChangeAilleurs(['progression', 'partie', 'seance'])) return;
+    relire(contexte);
+    afficher();
+  };
+  window.addEventListener('storage', seRemettreAJour);
+  document.addEventListener('visibilitychange', () => (document.visibilityState === 'visible' ? seRemettreAJour() : garderLesParties(contexte)));
   afficher();
   surveillerLaVersion();
 }

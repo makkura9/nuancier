@@ -1,8 +1,11 @@
-// Accueil : un éventail de nuancier, et de quoi jouer tout de suite.
+// Accueil : un éventail de nuancier, où en est le joueur, et la séance du jour.
 
-import { el, enAdresse, icone, svg } from '../interface.js';
+import { compter, el, enAdresse, icone, svg } from '../interface.js';
+import { badges, niveauDuJoueur, paliersOuverts, serieDeJours } from '../moteur/jeu.js';
+import { compterLesEtapes } from '../moteur/seance.js';
+import { REVISION } from '../reglages.js';
 import { decrireOptions, optionsGardees } from './jeu-libre.js';
-import { nouvellePartie, reprise } from './partie.js';
+import { nouvellePartie, nouvelleSeance, programme, reprise, seanceEnPause } from './partie.js';
 
 // Une lame par famille. Les teintes se suivent, et la dernière lame, la seule entièrement visible, est celle des verts.
 const LAMES = ['gris et noirs', 'beiges et blancs', 'bruns', 'jaunes', 'oranges', 'rouges', 'roses', 'violets', 'bleus', 'verts'];
@@ -23,17 +26,58 @@ function eventail(familles) {
     svg('circle', { cx: AXE.x, cy: AXE.y, r: 8, fill: '#3a3a3a' }));
 }
 
+/** Niveau, série et palier en cours, en trois chiffres. Avant la première partie, une promesse. */
+function situation({ progression, nuances }, jour) {
+  if (progression.joues.length === 0) return el('p', { class: 'chapeau' }, 'Vert olive, vert canard ou vert forêt ? Bientôt, vous ne les confondrez plus.');
+  const { rang, titre } = niveauDuJoueur(progression.points);
+  const { jours } = serieDeJours(progression.joues, jour);
+  const palier = badges(progression, nuances).find((b) => b.genre === 'palier' && b.nom === paliersOuverts(progression, nuances));
+  const chiffre = (fort, petit) => el('span', {}, el('strong', {}, fort), el('small', {}, petit));
+  return el('a', { class: 'situation', href: '#/progres' },
+    chiffre(titre, `niveau ${rang}`),
+    chiffre(compter(jours, 'jour'), 'de suite'),
+    chiffre(`${palier.fait} sur ${palier.total}`, `palier ${palier.nom}`));
+}
+
+const decrireLeProgramme = ({ aRevoir, confusions, nouvelles }) =>
+  [aRevoir && `${aRevoir} à revoir`, confusions && compter(confusions, 'confusion'), nouvelles && compter(nouvelles, 'nouvelle nuance', 'nouvelles nuances')].filter(Boolean).join(', ');
+
+/** Quand aura lieu la prochaine séance, et que contiendra-t-elle ? */
+function annoncerLaProchaine(contexte, jour) {
+  for (let dans = 1; dans <= REVISION.delais.at(-1); dans++) {
+    const etapes = programme(contexte, jour + dans);
+    if (etapes.length > 0) return dans === 1 ? `Demain : ${decrireLeProgramme(compterLesEtapes(etapes))}.` : `Prochaine séance dans ${dans} jours.`;
+  }
+  return 'Vous avez fait le tour des 120 nuances.';
+}
+
 export function accueil(contexte) {
-  const options = optionsGardees(contexte);
+  const jour = contexte.aujourdhui();
+  const enPause = seanceEnPause(contexte);
+  const faite = contexte.progression.seance === jour;
+  const etapes = enPause || faite ? [] : programme(contexte, jour);
+  const grand = (texte, detail, action) => el('button', { type: 'button', class: 'bouton grand', onclick: action }, texte, el('small', {}, detail));
+
+  const actions = () => {
+    if (enPause) return [grand('Reprendre la séance', enPause, () => contexte.aller('/seance'))];
+    if (etapes.length > 0) return [grand('Séance du jour', decrireLeProgramme(compterLesEtapes(etapes)), () => nouvelleSeance(contexte))];
+    const options = optionsGardees(contexte);
+    return [
+      el('p', { class: 'seance-faite' }, faite && icone('coche'), el('span', {}, el('strong', {}, faite ? 'Séance du jour terminée.' : 'Rien à revoir aujourd\'hui.'), ` ${annoncerLaProchaine(contexte, jour)}`)),
+      grand('Jouer', decrireOptions(options), () => nouvellePartie(contexte, options))
+    ];
+  };
+
   return {
     onglet: 'accueil',
     contenu: el('div', { class: 'page accueil' },
-      el('a', { class: 'bouton-rond a-droite', href: '#/a-propos', 'aria-label': 'À propos' }, icone('info')),
+      el('div', { class: 'coin' },
+        el('a', { class: 'bouton-rond', href: '#/reglages', 'aria-label': 'Réglages' }, icone('reglages')),
+        el('a', { class: 'bouton-rond', href: '#/a-propos', 'aria-label': 'À propos' }, icone('info'))),
       eventail(contexte.familles),
       el('h1', {}, 'Nuancier'),
-      el('p', { class: 'chapeau' }, 'Vert olive, vert canard ou vert forêt ? Bientôt, vous ne les confondrez plus.'),
-      reprise(contexte),
-      el('button', { type: 'button', class: 'bouton grand', onclick: () => nouvellePartie(contexte, options) }, 'Jouer', el('small', {}, decrireOptions(options))),
-      el('a', { class: 'bouton discret', href: '#/jeu' }, 'Choisir ma partie'))
+      situation(contexte, jour),
+      ...actions(),
+      reprise(contexte) ?? el('a', { class: 'bouton discret', href: '#/jeu' }, 'Jeu libre'))
   };
 }

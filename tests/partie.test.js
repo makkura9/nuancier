@@ -1,47 +1,20 @@
-// Des parties entières, de la première question au bilan, sans navigateur : une page réduite au strict nécessaire suffit.
+// Des parties libres entières, de la première question au bilan.
 
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { decrireOptions, optionsGardees } from '../js/ecrans/jeu-libre.js';
 import { nouvellePartie, partie, reprise } from '../js/ecrans/partie.js';
 import { EXERCICES } from '../js/exercices/tous.js';
 import { garder } from '../js/memoire.js';
 import { creerGenerateur, EXERCICES as MOTEUR } from '../js/moteur/questions.js';
+import { progressionVide } from '../js/moteur/sauvegarde.js';
 import { CATALOGUE, NIVEAUX, PARTIE } from '../js/reglages.js';
+import { boutonDit, cliquer, deClasse, hasardDe, nuances, parId, stockage, texte, tous } from './page-factice.js';
 
-const nuances = JSON.parse(await readFile(new URL('../donnees/nuances.json', import.meta.url), 'utf8'));
-const parId = new Map(nuances.map((n) => [n.id, n]));
-
-// --- Une page factice -------------------------------------------------------------------------------------------
-
-class Element {
-  constructor(balise) {
-    Object.assign(this, { balise, attributs: {}, enfants: [], ecouteurs: {}, dataset: {}, style: { setProperty() {} }, classList: { toggle() {} } });
-  }
-  get value() { return this.attributs.value; }
-  setAttribute(cle, valeur) { this.attributs[cle] = String(valeur); }
-  toggleAttribute(cle, mis) { mis ? (this.attributs[cle] = '') : delete this.attributs[cle]; }
-  addEventListener(type, f) { this.ecouteurs[type] = f; }
-  append(...enfants) { this.enfants.push(...enfants); }
-}
-globalThis.document = { createElement: (balise) => new Element(balise), createElementNS: (_, balise) => new Element(balise) };
-
-const stockage = new Map();
-Object.defineProperty(globalThis, 'localStorage', { value: { getItem: (cle) => stockage.get(cle) ?? null, setItem: (cle, valeur) => stockage.set(cle, valeur) } });
-
-const tous = (e) => (e instanceof Element ? [e, ...e.enfants.flatMap(tous)] : []);
-const texte = (e) => (e instanceof Element ? e.enfants.map(texte).join(' ') : e).replace(/\s+/g, ' ').trim();
-const deClasse = (e, classe) => tous(e).filter((x) => x.attributs.class?.split(' ').includes(classe));
-const cliquer = (e) => e.ecouteurs.click({ detail: 0 });
-const boutonDit = (e, mots) => tous(e).find((x) => x.balise === 'button' && mots.test(texte(x)));
-
-/** Hasard reproductible : les mêmes parties à chaque lancement. */
-function hasardDe(graine) {
-  return () => (graine = (graine * 48271) % 2147483647) / 2147483647;
-}
-
-const nouveauContexte = (graine) => ({ nuances, parId, generateur: creerGenerateur(nuances, hasardDe(graine)), partie: null, aller() {}, redessiner() {} });
+const nouveauContexte = (graine) => ({
+  nuances, parId, generateur: creerGenerateur(nuances, hasardDe(graine)), progression: progressionVide(), partie: null, seance: null,
+  aujourdhui: () => 20_000, sauver() {}, aller() {}, redessiner() {}
+});
 const PAR_DEFAUT = { exercice: 'melange', niveau: 'facile', cibleVisible: false, famille: null, paliers: 1 };
 
 // --- Jouer ------------------------------------------------------------------------------------------------------
@@ -92,7 +65,7 @@ function controlerLaCorrection(ecran, resultat) {
   const affiche = texte(ecran);
   assert.doesNotMatch(affiche, /undefined|null|NaN/, contexte);
   const [verdict] = deClasse(ecran, 'verdict');
-  assert.match(texte(verdict), question.exercice === 'recreer' ? (juste ? /^Réussi/ : /^Manqué/) : juste ? /^Juste$/ : /^Faux$/, contexte);
+  assert.match(texte(verdict), question.exercice === 'recreer' ? (juste ? /^Réussi/ : /^Manqué/) : juste ? /^Juste \+ (10|15|20) points$/ : /^Faux$/, contexte);
   if (question.exercice === 'recreer') assert.ok(texte(verdict).includes(`${score} sur 100`), contexte);
   // Les couleurs côte à côte, une explication et un repère : après chaque réponse, juste ou fausse
   const visibles = new Set(tous(ecran).map((x) => x.style.backgroundColor).filter(Boolean));
@@ -171,6 +144,7 @@ test('chaque exercice du moteur a son écran', () => {
 });
 
 test('des parties entières, dans tous les réglages : questions, corrections et bilan', () => {
+  garder('tout-debloquer', true);
   let parties = 0;
   const verdicts = { true: 0, false: 0 };
   for (const [i, exercice] of ['melange', ...Object.keys(EXERCICES)].entries()) {
@@ -226,8 +200,7 @@ test('sortir puis revenir : la même question, avec la réponse en cours', () =>
       deClasse(premier, 'bande')[0].ecouteurs.keydown({ key: 'ArrowDown', preventDefault() {} });
     } else {
       const [curseur] = tous(premier).filter((x) => x.balise === 'input');
-      curseur.setAttribute('value', 60);
-      Object.defineProperty(curseur, 'value', { value: '60' });
+      curseur.value = 60;
       curseur.ecouteurs.input();
     }
     assert.match(texte(reprise(contexte)), /^Reprendre à la question 1$/);
@@ -320,6 +293,7 @@ test('là où le doigt déplace quelque chose, le navigateur ne doit pas croire 
 
 test('un choix gardé par une version précédente, ou abîmé, reste jouable', () => {
   const contexte = nouveauContexte(500);
+  garder('tout-debloquer', false);
   for (const abime of [{ exercice: 'duel', niveau: 'moyen', famille: null, paliers: 2 }, { exercice: 'scene' }, { paliers: 99, famille: 'turquoises' }, 'n\'importe quoi', null, []]) {
     garder('jeu-libre', abime);
     const options = optionsGardees(contexte);
@@ -327,8 +301,12 @@ test('un choix gardé par une version précédente, ou abîmé, reste jouable', 
     assert.doesNotMatch(decrireOptions(options), /undefined|null/);
     assert.equal(jouer(contexte, options).length, PARTIE.questions);
   }
-  garder('jeu-libre', { exercice: 'duel', niveau: 'moyen', famille: null, paliers: 2 });
-  assert.deepEqual(optionsGardees(contexte), { exercice: 'duel', niveau: 'moyen', cibleVisible: false, famille: null, paliers: 2 });
+  // Le palier 2 reste fermé tant qu'il n'est pas ouvert en séance, ou débloqué dans les réglages.
+  const choix = { exercice: 'duel', niveau: 'moyen', cibleVisible: false, famille: null, paliers: 2 };
+  garder('jeu-libre', choix);
+  assert.deepEqual(optionsGardees(contexte), { ...choix, paliers: 1 });
+  garder('tout-debloquer', true);
+  assert.deepEqual(optionsGardees(contexte), choix);
   // D'autres sites partagent ce stockage : tout ce que garde l'appli porte son préfixe.
-  assert.deepEqual([...stockage.keys()], ['nuancier.jeu-libre']);
+  for (const cle of stockage.keys()) assert.match(cle, /^nuancier\./);
 });

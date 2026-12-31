@@ -76,6 +76,14 @@ h1 {
   overflow-wrap: anywhere;
 }
 
+/* Le début d'un titre, en petit : « Laquelle est », « Niveau 3 »... */
+h1 small {
+  display: block;
+  margin-bottom: 0.2rem;
+  font: 500 1.125rem/1.3 var(--police);
+  letter-spacing: 0;
+}
+
 h2 {
   margin: 2rem 0 0.75rem;
   font-size: 1.3125rem;
@@ -242,10 +250,6 @@ body[data-ambiance='gris'] #onglets {
   cursor: pointer;
 }
 
-.bouton-rond.a-droite {
-  margin: 0 -0.5rem 0 auto;
-}
-
 .bouton {
   display: flex;
   align-items: center;
@@ -287,6 +291,11 @@ body[data-ambiance='gris'] #onglets {
   box-shadow: inset 0 0 0 1.5px var(--encre);
 }
 
+.bouton:has(input:focus-visible) {
+  outline: 3px solid var(--encre);
+  outline-offset: 3px;
+}
+
 .bouton:active,
 .couleur:active,
 .carte:active {
@@ -325,6 +334,41 @@ body[data-onglets] .pied {
 .accueil h1 {
   font-size: min(3rem, 16vw);
   letter-spacing: -0.03em;
+}
+
+.coin {
+  display: flex;
+  gap: 0.75rem;
+  margin: 0 -0.5rem 0 auto;
+}
+
+/* Trois chiffres côte à côte : niveau, série, palier */
+.situation {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+  padding-block: 0.6rem;
+  border-block: 1px solid var(--trait);
+  line-height: 1.25;
+  text-decoration: none;
+}
+
+.situation > * {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.situation small {
+  color: var(--encre-2);
+  font-size: 0.9375rem;
+}
+
+.seance-faite {
+  display: flex;
+  gap: 0.6rem;
+  margin-bottom: 0.5rem;
 }
 
 .chapeau {
@@ -525,13 +569,6 @@ body[data-onglets] .pied {
 
 .question.avec-noms {
   grid-template-rows: auto 1fr auto;
-}
-
-.question small {
-  display: block;
-  margin-bottom: 0.2rem;
-  font: 500 1.125rem/1.3 var(--police);
-  letter-spacing: 0;
 }
 
 .couleurs {
@@ -775,6 +812,39 @@ body[data-onglets] .pied {
   z-index: 2;
 }
 
+/* --- Présentation d'une nouvelle nuance -------------------------------------------------------------------------- */
+
+.presentation {
+  display: grid;
+  grid-template: auto 1fr auto auto auto / minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.la-plus-proche {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--trait);
+  line-height: 1.35;
+}
+
+.la-plus-proche .bandeau {
+  flex: none;
+  width: min(6rem, 25vw);
+  height: 4.5rem;
+}
+
+.la-plus-proche p {
+  min-width: 0;
+}
+
+.la-plus-proche small {
+  display: block;
+  color: var(--encre-2);
+  font-size: 0.9375rem;
+}
+
 /* --- Correction ---------------------------------------------------------------------------------------------- */
 
 .correction {
@@ -1003,7 +1073,58 @@ figcaption span {
   stroke-width: 3;
 }
 
-.a-revoir a {
+.recompenses {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.recompenses li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--rayon);
+  background: var(--blanc);
+  line-height: 1.3;
+}
+
+.recompenses small {
+  display: block;
+  color: var(--encre-2);
+  font-size: 0.9375rem;
+}
+
+.recompenses li > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.recompenses .badge {
+  flex: none;
+  width: min(4.5rem, 20vw);
+  margin: 0;
+}
+
+.recompenses .bandeau {
+  flex: none;
+  width: min(4.5rem, 20vw);
+  height: 3rem;
+}
+
+.rang {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: min(4.5rem, 20vw);
+  height: 3rem;
+  border-radius: 1.5rem;
+  background: var(--encre);
+  color: var(--blanc);
+  font: 700 1.625rem/1 var(--titres);
+}
+
+/* Des lignes à toucher : un dessin, un texte sur deux niveaux, une flèche */
+.lignes a {
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -1012,21 +1133,172 @@ figcaption span {
   text-decoration: none;
 }
 
-.a-revoir a > span:nth-child(2) {
+.lignes a > span:nth-child(2) {
   flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
   display: grid;
   line-height: 1.3;
 }
 
-.a-revoir small {
+.lignes small {
   color: var(--encre-2);
   font-size: 0.9375rem;
 }
 
-.a-revoir .bandeau {
+.lignes .bandeau {
   flex: none;
-  width: 4.5rem;
+  width: min(4.5rem, 20vw);
   height: 2.5rem;
+}
+
+/* --- Progrès et réglages ---------------------------------------------------------------------------------------- */
+
+.jauge-niveau {
+  height: 0.75rem;
+  margin: 1rem 0 0.5rem;
+  overflow: hidden;
+  border-radius: 0.375rem;
+  background: var(--trait);
+}
+
+.jauge-niveau i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--encre);
+}
+
+.semaine {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  justify-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.semaine li {
+  display: grid;
+  place-items: center;
+  width: min(2.25rem, 92%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--trait);
+  color: var(--encre-2);
+  font-weight: 650;
+}
+
+.semaine .aujourdhui {
+  background: none;
+  box-shadow: inset 0 0 0 2px var(--encre);
+}
+
+.semaine .joue {
+  background: var(--encre);
+  color: var(--blanc);
+}
+
+.progres .lignes {
+  margin-top: 1.5rem;
+  border-bottom: 1px solid var(--trait);
+}
+
+.badges {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr));
+  gap: 1.25rem 0.75rem;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.badges li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.3;
+}
+
+.badges small {
+  color: var(--encre-2);
+  font-size: 0.9375rem;
+}
+
+.badge {
+  display: block;
+  width: 6rem;
+  max-width: 100%;
+  margin-bottom: 0.35rem;
+  forced-color-adjust: none;
+}
+
+.badges + .aide {
+  margin-top: 1.5rem;
+}
+
+.bascule {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding-block: 0.75rem;
+  border-top: 1px solid var(--trait);
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.bascule > span {
+  display: grid;
+}
+
+.bascule small {
+  color: var(--encre-2);
+  font-size: 0.9375rem;
+}
+
+.bascule input {
+  flex: none;
+  position: relative;
+  width: 3.5rem;
+  height: 2rem;
+  margin: 0;
+  border-radius: 1rem;
+  background: #8a8a8a;
+  appearance: none;
+  cursor: pointer;
+}
+
+.bascule input::before {
+  content: '';
+  position: absolute;
+  top: 0.25rem;
+  left: 0.25rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--blanc);
+  transition: left 0.15s;
+}
+
+.bascule input:checked {
+  background: var(--encre);
+}
+
+.bascule input:checked::before {
+  left: 1.75rem;
+}
+
+.mes-reglages .lignes {
+  border-bottom: 1px solid var(--trait);
+}
+
+.mes-reglages .actions {
+  margin-top: 1.25rem;
+}
+
+.annonce {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
 }
 
 /* --- Nuancier ------------------------------------------------------------------------------------------------- */
@@ -1143,6 +1415,10 @@ figcaption span {
   margin: 0.35rem 0 1rem;
 }
 
+.fiche .aide span {
+  display: block;
+}
+
 .fiche .repere {
   font-size: 1.1875rem;
   line-height: 1.4;
@@ -1150,7 +1426,7 @@ figcaption span {
 
 .proches {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
   gap: 0.6rem;
   margin-bottom: 1.25rem;
 }
@@ -1285,7 +1561,14 @@ figcaption span {
   cursor: pointer;
 }
 
-/* --- Grands écrans et préférences --------------------------------------------------------------------------------- */
+/* --- Petits et grands écrans, préférences ----------------------------------------------------------------------------- */
+
+/* Six paliers côte à côte sur 320 px : moins d'espace entre eux, pour des zones tactiles d'au moins 44 px */
+@media (max-width: 22rem) {
+  .options {
+    gap: 0.25rem;
+  }
+}
 
 @media (min-width: 48rem) {
   .partie {

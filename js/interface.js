@@ -29,19 +29,29 @@ function garnir(e, attributs, enfants) {
 // Dessins de 24 × 24, au trait.
 const ICONES = {
   accueil: 'M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z',
+  cadenas: 'M6 11h12v9H6zM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11',
   comparer: 'M4 5h7v14H4zM13 5h7v14h-7z',
   croix: 'M6 6l12 12M18 6 6 18',
   coche: 'M4.5 12.5 10 18 19.5 7',
   info: 'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zM12 11v5.5M12 7.5v.01',
+  intrus: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 20a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
   jeu: 'M4 8h10v12H4zM8.5 8V4H20v12h-6',
   loupe: 'M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14zM20.5 20.5 16 16',
   nuancier: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
+  progres: 'M5 20v-6M12 20V4M19 20V9',
+  quiz: 'M8.5 9a3.5 3.5 0 1 1 5.2 3.1c-1.2.7-1.7 1.3-1.7 2.9M12 19v.01',
+  recreer: 'M6 4v16M12 4v16M18 4v16M4 9h4M10 15h4M16 7h4',
+  reglages: 'M4 7h8M18 7h2M15 4.5v5M4 17h2M12 17h8M9 14.5v5',
   repere: 'M7 4h10v16l-5-4-5 4z',
   retour: 'M15 5l-7 7 7 7',
-  suite: 'M9 5l7 7-7 7'
+  suite: 'M9 5l7 7-7 7',
+  trier: 'M4 6h16M4 12h11M4 18h6'
 };
 
 export const icone = (nom) => svg('svg', { viewBox: '0 0 24 24', class: 'icone', 'aria-hidden': 'true' }, svg('path', { d: ICONES[nom] }));
+
+/** Le tracé d'une icône, à placer dans un autre dessin. */
+export const trace = (nom, attributs) => svg('path', { d: ICONES[nom], fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...attributs });
 
 /** Barre du haut : un bouton à gauche, un titre ou un avancement, et parfois une action à droite. */
 export const barreDuHaut = (gauche, milieu = '', droite = '') => el('header', { class: 'barre-haut' }, gauche, el('div', { class: 'barre-milieu' }, milieu), droite);
@@ -80,6 +90,9 @@ export const bandeau = (couleurs) => el('span', { class: 'bandeau' }, ...couleur
 export const pastilleDeFamille = ({ parId }, famille) => el('span', { class: 'pastille', fond: parId.get(EMBLEMES[famille]).hex });
 
 export const nombre = (x) => x.toLocaleString('fr-FR', { maximumFractionDigits: 1 });
+
+/** « 1 nuance », « 3 nuances ». Seul le premier mot du groupe s'accorde, sauf si l'on donne le pluriel. */
+export const compter = (n, mot, pluriel = `${mot}s`) => `${nombre(n)} ${n > 1 ? pluriel : mot}`;
 
 /** « beiges et blancs » devient « beiges-et-blancs » dans une adresse. */
 export const enAdresse = (famille) => famille.replaceAll(' ', '-');

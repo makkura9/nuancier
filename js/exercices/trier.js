@@ -6,7 +6,7 @@ import { boutsDuTri, consigneDuTri, expliquerTri } from '../moteur/explication.j
 const TREMBLEMENT = 6; // en pixels : en dessous, le doigt a touché la bande sans vouloir la déplacer
 const MEME_GESTE = 500; // en ms : un clic qui suit un geste de si près en fait partie, il ne compte pas deux fois
 
-function poser(question, { parId, partie }, repondre) {
+function poser(question, partie, { parId }, repondre) {
   const ordre = (partie.brouillon ??= [...question.presentation]);
   const bandes = new Map(question.presentation.map((id) => [id, el('button', { type: 'button', class: 'aplat bande', fond: parId.get(id).hex })]));
   let choisie = null; // touchée une fois, elle attend celle avec qui changer de place
