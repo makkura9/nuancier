@@ -766,7 +766,7 @@ body[data-onglets] .pied {
   border-radius: 0.75rem;
 }
 
-.bande.prise:active {
+.bande.en-main {
   transition: none;
   cursor: grabbing;
 }

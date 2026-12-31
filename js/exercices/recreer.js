@@ -1,6 +1,6 @@
 // Recréer la couleur : un nom, et trois curseurs qui partent d'un gris.
 
-import { el, faceAFace } from '../interface.js';
+import { el, faceAFace, sansElan } from '../interface.js';
 import { tslVersHex } from '../moteur/couleur.js';
 import { decrireEssai } from '../moteur/explication.js';
 import { RECREER } from '../reglages.js';
@@ -29,6 +29,7 @@ function curseur({ cle, nom, maximum, bouts, mots }, valeurs, changer) {
   };
   const zone = el('div', {
     class: `curseur ${cle}`,
+    ontouchstart: sansElan,
     onpointerdown: (e) => {
       if (e.button !== 0 || pointeur !== null) return;
       pointeur = e.pointerId;

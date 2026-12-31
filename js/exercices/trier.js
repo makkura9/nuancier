@@ -1,22 +1,25 @@
 // Trier : cinq bandes à remettre dans l'ordre, en les faisant glisser ou en les échangeant deux par deux.
 
-import { el } from '../interface.js';
+import { el, sansElan } from '../interface.js';
 import { boutsDuTri, consigneDuTri, expliquerTri } from '../moteur/explication.js';
 
 const TREMBLEMENT = 6; // en pixels : en dessous, le doigt a touché la bande sans vouloir la déplacer
+const MEME_GESTE = 500; // en ms : un clic qui suit un geste de si près en fait partie, il ne compte pas deux fois
 
 function poser(question, { parId, partie }, repondre) {
   const ordre = (partie.brouillon ??= [...question.presentation]);
   const bandes = new Map(question.presentation.map((id) => [id, el('button', { type: 'button', class: 'aplat bande', fond: parId.get(id).hex })]));
-  let choisie = null; //         touchée une fois, elle attend celle avec qui changer de place
-  let geste = null; //           la bande sous le doigt, et d'où elle part
-  let vientDeGlisser = false; // le navigateur termine un glissement par un clic : il ne compte pas
+  let choisie = null; // touchée une fois, elle attend celle avec qui changer de place
+  let geste = null; //   la bande sous le doigt, et d'où elle part
+  let finDuGeste = -Infinity;
 
   const placer = () => ordre.forEach((id, rang) => {
     const bande = bandes.get(id);
     bande.dataset.rang = rang;
     bande.style.setProperty('--rang', rang);
-    bande.classList.toggle('prise', id === choisie || (geste?.glisse === true && geste.id === id));
+    const enMain = geste?.glisse === true && geste.id === id;
+    bande.classList.toggle('prise', id === choisie || enMain);
+    bande.classList.toggle('en-main', enMain);
     bande.setAttribute('aria-pressed', String(id === choisie));
     bande.setAttribute('aria-label', `Bande ${rang + 1} sur ${ordre.length}`);
   });
@@ -30,7 +33,6 @@ function poser(question, { parId, partie }, repondre) {
     const bande = bandes.get(id);
     bande.setPointerCapture(e.pointerId);
     geste = { id, pointeur: e.pointerId, y: e.clientY, haut: bande.offsetTop, glisse: false };
-    vientDeGlisser = false;
   };
   const glisser = (id) => (e) => {
     if (geste?.pointeur !== e.pointerId) return;
@@ -44,16 +46,22 @@ function poser(question, { parId, partie }, repondre) {
     deplacer(id, Math.round(haut / bande.offsetHeight));
     placer();
   };
-  const lacher = (id) => () => {
+  const lever = (id) => (e) => {
+    if (geste?.pointeur === e.pointerId && !geste.glisse) toucher(id);
+  };
+  const lacher = (id) => (e) => {
     if (geste?.id !== id) return;
     bandes.get(id).style.top = '';
-    vientDeGlisser = geste.glisse;
     geste = null;
+    finDuGeste = e.timeStamp;
     placer();
   };
+  /** Le clavier et les lecteurs d'écran cliquent sans faire de geste. */
+  const cliquer = (id) => (e) => {
+    if (e.timeStamp - finDuGeste > MEME_GESTE) toucher(id);
+  };
   /** Un premier appui choisit une bande, le second échange les deux. */
-  const toucher = (id) => (e) => {
-    if (vientDeGlisser && e.detail > 0) return;
+  const toucher = (id) => {
     if (choisie !== null && choisie !== id) {
       const [i, j] = [ordre.indexOf(choisie), ordre.indexOf(id)];
       [ordre[i], ordre[j]] = [ordre[j], ordre[i]];
@@ -70,10 +78,12 @@ function poser(question, { parId, partie }, repondre) {
     placer();
   };
   for (const [id, bande] of bandes) {
+    bande.addEventListener('touchstart', sansElan);
     bande.addEventListener('pointerdown', saisir(id));
     bande.addEventListener('pointermove', glisser(id));
+    bande.addEventListener('pointerup', lever(id));
     bande.addEventListener('lostpointercapture', lacher(id));
-    bande.addEventListener('click', toucher(id));
+    bande.addEventListener('click', cliquer(id));
     bande.addEventListener('keydown', auClavier(id));
   }
   placer();

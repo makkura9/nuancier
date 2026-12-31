@@ -244,6 +244,80 @@ test('sortir puis revenir : la même question, avec la réponse en cours', () =>
   }
 });
 
+test('trier : un geste compte une fois, et une seule, au doigt, à la souris ou au clavier', () => {
+  let heure = 0;
+  let empeches = 0;
+  const e = (plus) => ({ button: 0, pointerId: 1, clientY: 0, timeStamp: (heure += 10), preventDefault: () => (empeches += 1), ...plus });
+  const HAUTEUR = 80;
+  const GESTES = {
+    doigt: (bande, chemin = 0) => {
+      bande.ecouteurs.pointerdown(e());
+      bande.ecouteurs.touchstart(e());
+      if (chemin) for (const part of [0.5, 1]) bande.ecouteurs.pointermove(e({ clientY: part * chemin }));
+      bande.ecouteurs.pointerup(e());
+      bande.ecouteurs.lostpointercapture(e());
+      // Défilement empêché : le navigateur n'ajoute pas de clic
+    },
+    // La souris, elle, termine chaque geste par un clic, même un glissement
+    souris: (bande, chemin = 0) => {
+      bande.ecouteurs.pointerdown(e());
+      if (chemin) bande.ecouteurs.pointermove(e({ clientY: chemin }));
+      bande.ecouteurs.pointerup(e());
+      bande.ecouteurs.lostpointercapture(e());
+      bande.ecouteurs.click(e({ detail: 1 }));
+    },
+    clavier: (bande) => bande.ecouteurs.click(e({ detail: 0 }))
+  };
+  for (const [nom, geste] of Object.entries(GESTES)) {
+    const contexte = nouveauContexte(600);
+    nouvellePartie(contexte, { ...PAR_DEFAUT, exercice: 'trier' });
+    const { presentation } = contexte.partie.question;
+    const ecran = partie(contexte).contenu;
+    const bandes = deClasse(ecran, 'bande');
+    for (const bande of bandes) {
+      Object.defineProperties(bande, { offsetHeight: { value: HAUTEUR }, offsetTop: { get: () => bande.dataset.rang * HAUTEUR } });
+      bande.setPointerCapture = () => {};
+    }
+    const [a, b, c, d, f] = presentation;
+    const ordre = () => contexte.partie.brouillon;
+    geste(bandes[0]);
+    assert.deepEqual(ordre(), presentation, `${nom} : un seul appui ne déplace rien`);
+    heure += 1000;
+    geste(bandes[3]);
+    assert.deepEqual(ordre(), [d, b, c, a, f], `${nom} : le second échange les deux`);
+    heure += 1000;
+    geste(bandes[1]);
+    geste(bandes[1]);
+    geste(bandes[2]);
+    assert.deepEqual(ordre(), [d, b, c, a, f], `${nom} : toucher deux fois la même bande la repose`);
+    geste(bandes[2]);
+    if (nom !== 'clavier') {
+      geste(bandes[4], -4 * HAUTEUR);
+      assert.deepEqual(ordre(), [f, d, b, c, a], `${nom} : glisser la dernière bande tout en haut`);
+      heure += 1000;
+      geste(bandes[4]);
+      geste(bandes[0]);
+      assert.deepEqual(ordre(), [a, d, b, c, f], `${nom} : après un glissement, les appuis comptent encore`);
+    }
+  }
+  assert.ok(empeches > 0);
+});
+
+test('là où le doigt déplace quelque chose, le navigateur ne doit pas croire à un défilement', () => {
+  // Sans cela, l'appui qui suit un geste vif ne fait qu'arrêter ce défilement : « Valider » semble ne pas répondre.
+  for (const [exercice, classe, nombre] of [['trier', 'bande', 5], ['recreer', 'curseur', 3]]) {
+    const contexte = nouveauContexte(700);
+    nouvellePartie(contexte, { ...PAR_DEFAUT, exercice });
+    const zones = deClasse(partie(contexte).contenu, classe);
+    assert.equal(zones.length, nombre);
+    for (const zone of zones) {
+      let empeche = false;
+      zone.ecouteurs.touchstart({ preventDefault: () => (empeche = true) });
+      assert.ok(empeche, classe);
+    }
+  }
+});
+
 test('un choix gardé par une version précédente, ou abîmé, reste jouable', () => {
   const contexte = nouveauContexte(500);
   for (const abime of [{ exercice: 'duel', niveau: 'moyen', famille: null, paliers: 2 }, { exercice: 'scene' }, { paliers: 99, famille: 'turquoises' }, 'n\'importe quoi', null, []]) {

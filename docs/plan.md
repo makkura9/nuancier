@@ -306,6 +306,8 @@ Phase validée le 31 décembre 2026.
 
 **Une erreur de la phase 2, corrigée.** Huit comparaisons entre Anthracite et un orange ou un brun disaient que ce gris « tire vers le violet ». Il est bleuté. Le calcul cherchait la prochaine teinte du cercle et, faute d'en trouver une devant, prenait la plus lointaine.
 
-**Ce qui a été contrôlé.** Plus de 200 questions jouées automatiquement dans le navigateur. Gestes au doigt simulés dans Chrome et Firefox : glisser, toucher, sortir du cadre, deux doigts à la fois. Clavier, écrans de 390 × 844, 390 × 664, 320 × 568 et 1280 × 800 px, texte agrandi à 200 %, processeur ralenti six fois. 42 erreurs volontaires : trois avaient échappé aux tests, qui ont été complétés et les détectent maintenant toutes.
+**Un appui perdu, corrigé dans la version 0.4.1.** Après un geste vif sur un curseur ou une bande, le premier appui sur « Valider » pouvait rester sans effet : Chrome croyait à un défilement lancé avec élan, et l'appui suivant ne faisait que l'arrêter. L'appli lui signale maintenant que ces gestes ne sont pas des défilements.
+
+**Ce qui a été contrôlé.** Plus de 200 questions jouées automatiquement dans le navigateur. Gestes au doigt simulés dans Chrome et Firefox : glisser, toucher, sortir du cadre, deux doigts à la fois. Clavier, écrans de 390 × 844, 390 × 664, 320 × 568 et 1280 × 800 px, texte agrandi à 200 %, processeur ralenti six fois. Mise à jour de la version précédente essayée sur le vrai site. 47 erreurs volontaires : trois avaient échappé aux tests, qui ont été complétés et les détectent maintenant toutes.
 
 **Ce qui ne l'a pas été.** Safari et l'iPhone, et le confort des curseurs et des bandes sous un vrai doigt.

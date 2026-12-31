@@ -6,7 +6,7 @@ Appli web pour apprendre à nommer et à reconnaître les nuances de couleurs. U
 - Référence : `docs/cahier-des-charges.md`. S'il contredit ce fichier, c'est lui qui l'emporte.
 - Plan validé le 31 décembre 2026 : `docs/plan.md`. Ses points 1 à 22 s'appliquent ; les sections 8 à 11 disent ce que chaque phase a changé ou fixé.
 
-**Avancement : phase 4/8 faite, en ligne depuis le 31 décembre 2026 (version 0.4.0), en attente de validation. Prochaine étape : la phase 5.** (À mettre à jour à chaque fin de phase.)
+**Avancement : phase 4/8 faite, en ligne depuis le 31 décembre 2026 (version 0.4.1), en attente de validation. Prochaine étape : la phase 5.** (À mettre à jour à chaque fin de phase.)
 
 ## Façon de travailler
 
@@ -33,6 +33,7 @@ Appli web pour apprendre à nommer et à reconnaître les nuances de couleurs. U
 - Les autres sites du compte partagent le même stockage : toujours passer par `js/memoire.js`, qui ajoute le préfixe `nuancier.`, et ne jamais tout effacer.
 - `js/moteur/` ne connaît ni écran ni navigateur. `questions.js` fabrique et corrige les questions (de simples objets, avec des identifiants de nuances), `explication.js` écrit les phrases, `couleur.js` calcule. Les tests recontrôlent 10 000 questions par exercice.
 - `tests/partie.test.js` joue des parties entières dans une page factice : à compléter quand un écran de la partie change. Les gestes au doigt, eux, s'essaient dans un vrai navigateur.
+- Là où le doigt déplace quelque chose : `touch-action: none` dans la feuille de style et `sansElan` (`js/interface.js`) sur `touchstart`, sinon l'appui suivant peut se perdre.
 - Après un changement dans les règles des questions, regarder aussi des exemples : une question peut respecter toutes les règles et n'avoir aucun intérêt.
 - Après toute modification du catalogue : `node outils/construire.js`, qui recalcule statuts, sources et voisines, et refait la planche.
 - Git : auteur anonyme et accès à GitHub (par `gh`) réglés dans ce dossier seulement. Ne pas les changer.

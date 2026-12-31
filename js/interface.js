@@ -52,6 +52,12 @@ export function boutonRetour({ remplacer }, repli) {
   return el('button', { type: 'button', class: 'bouton-rond', 'aria-label': 'Retour', onclick: retour }, icone('retour'));
 }
 
+/**
+ * À poser sur « touchstart » là où le doigt déplace quelque chose. Sinon, un geste vif passe pour un défilement lancé
+ * avec élan : le navigateur prend l'appui suivant pour « arrête le défilement », et le bouton touché ne répond pas.
+ */
+export const sansElan = (e) => e.preventDefault();
+
 /** Une nuance en petite carte : son aplat, puis son nom. */
 export const carte = (nuance, adresse) =>
   el('a', { class: 'carte', href: `#${adresse}` }, el('span', { class: 'aplat', fond: nuance.hex }), el('span', { class: 'carte-nom' }, nuance.nom));
