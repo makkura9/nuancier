@@ -10,10 +10,10 @@ Les points réglés sont numérotés de 1 à 22, chacun avec la solution retenue
 |---|---|---|
 | git | Installé (2.50.1). Auteur anonyme, réglé pour ce dossier en phase 1 | phase 1 |
 | Node.js | Installé en phase 1 : 26.15.1 LTS | phase 1 |
-| Compte GitHub | `makkura9` existe, le nom `nuancier` est libre | phase 3 |
+| Compte GitHub | `makkura9`. Dépôt public `nuancier` créé en phase 3 | phase 3 |
 | GitHub CLI (`gh`) | Installé en phase 3 : 2.108.0 | phase 3 |
 
-Pour relier ce PC à GitHub, vous validez un code dans votre navigateur : je vous guide.
+Ce PC est relié à GitHub depuis la phase 3, par un code que vous avez validé.
 
 ## 2. Ce que j'ai contrôlé
 
@@ -163,6 +163,7 @@ nuancier/
 │   ├── construire.js        calcule les voisines, fabrique la planche     phase 1
 │   ├── planche-modele.html  mise en page de la planche                    phase 1
 │   ├── planche.html         planche de contrôle, s'ouvre au double-clic   phase 1
+│   ├── en-ligne.js          compare l'appli en ligne à celle du PC        phase 3
 │   ├── serveur.js           essai de l'appli sur ce PC                    phase 3
 │   └── version.js           à lancer avant chaque mise en ligne           phase 3
 ├── tests/                   un fichier par sujet                          phase 1
@@ -279,7 +280,7 @@ Avec la règle du point 6, le niveau difficile dispose de 70 nuances et de 42 pa
 
 **Fond des exercices.** Le gris `#b4b4b4`. La nuance la plus proche, gris souris, en est à 6,4 : aucune ne s'y confond. Hors des nuances, toute l'appli est en gris neutres, et un test le vérifie.
 
-**Mises à jour.** L'appli compare son numéro à celui de `version.json`, qu'elle relit à chaque ouverture. S'il a changé, elle propose de tout recharger d'un coup, pour ne pas mélanger anciens et nouveaux fichiers.
+**Mises à jour.** GitHub demande aux navigateurs de garder chaque fichier dix minutes. L'appli compare donc son numéro à celui de `version.json`, qu'elle relit à chaque ouverture sans passer par cette réserve. S'il a changé, elle propose de tout recharger d'un coup, pour ne pas mélanger anciens et nouveaux fichiers.
 
 **Si le navigateur refuse le stockage**, l'appli marche quand même, sans rien retenir d'une visite à l'autre.
 
