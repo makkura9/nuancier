@@ -3,9 +3,9 @@
 Appli web pour apprendre à nommer et à reconnaître les nuances de couleurs. Un seul utilisateur, surtout sur téléphone.
 
 - Référence : `docs/cahier-des-charges.md`. S'il contredit ce fichier, c'est lui qui l'emporte.
-- Plan validé le 31 décembre 2026 : `docs/plan.md`. Ses points 1 à 22 s'appliquent ; la section 8 dit ce que la phase 1 a changé.
+- Plan validé le 31 décembre 2026 : `docs/plan.md`. Ses points 1 à 22 s'appliquent ; les sections 8 à 10 disent ce que chaque phase a changé ou fixé.
 
-**Avancement : phase 2/8 faite (questions, explications et tests), en attente de validation. Prochaine étape : la phase 3.** (À mettre à jour à chaque fin de phase.)
+**Avancement : phase 3/8, appli construite et essayée sur ce PC (version 0.3.0). Reste la première mise en ligne, avec l'accord de l'utilisateur.** (À mettre à jour à chaque fin de phase.)
 
 ## Façon de travailler
 
@@ -23,7 +23,10 @@ Appli web pour apprendre à nommer et à reconnaître les nuances de couleurs. U
 - HTML, CSS et JavaScript simples : ni framework, ni compilation, ni dépendance, ni ressource externe.
 - Chemins relatifs : l'appli est servie dans le sous-dossier `/nuancier/`.
 - Aucune donnée personnelle dans le dépôt, qui sera public. Page en `noindex`.
-- Tests : `node --test`.
+- Tests : `node --test`. Essai sur ce PC : `node outils/serveur.js`, puis `http://localhost:8080/nuancier/`.
+- Avant chaque mise en ligne : `node outils/version.js 0.<phase>.<correction>`, qui inscrit le numéro et la liste des fichiers. Sans nouveau numéro, l'appli déjà ouverte ne propose pas la mise à jour.
+- `js/app.js` associe chaque adresse (`#/jeu`) à un écran, c'est-à-dire une fonction qui rend `{ titre, contenu, ambiance, onglet }`. Un exercice de plus : un fichier dans `js/exercices/`, puis son nom dans `js/ecrans/partie.js` et `js/ecrans/jeu-libre.js`.
+- Les autres sites du compte partagent le même stockage : toujours passer par `js/memoire.js`, qui ajoute le préfixe `nuancier.`, et ne jamais tout effacer.
 - `js/moteur/` ne connaît ni écran ni navigateur. `questions.js` fabrique et corrige les questions (de simples objets, avec des identifiants de nuances), `explication.js` écrit les phrases, `couleur.js` calcule. Les tests recontrôlent 10 000 questions par exercice.
 - Après un changement dans les règles des questions, regarder aussi des exemples : une question peut respecter toutes les règles et n'avoir aucun intérêt.
 - Après toute modification du catalogue : `node outils/construire.js`, qui recalcule statuts, sources et voisines, et refait la planche.

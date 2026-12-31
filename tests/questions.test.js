@@ -288,6 +288,17 @@ test('toutes les nuances sortent, et une même cible donne des questions variée
   assert.ok(variantes.size >= 30, `${variantes.size} variantes pour vert canard`);
 });
 
+test('une nuance déjà demandée ne revient pas tant qu\'il en reste d\'autres', () => {
+  const generateur = creerGenerateur(nuances, hasardDe(15));
+  for (const exercice of ['quiz', 'duel', 'recreer']) {
+    const vues = [];
+    for (let i = 0; i < 20; i++) vues.push(generateur[exercice]({ paliers: 1, niveau: 'facile', eviter: vues }).cible);
+    assert.equal(new Set(vues).size, 20, exercice);
+    // Toutes ont été vues : on en redonne une plutôt que de s'arrêter.
+    assert.ok(generateur[exercice]({ paliers: 1, niveau: 'facile', eviter: vues }));
+  }
+});
+
 test('duel imposé entre deux nuances souvent confondues', () => {
   const generateur = creerGenerateur(nuances, hasardDe(9));
   const q = generateur.duel({ cible: 'vert-canard', adversaire: 'bleu-petrole' });

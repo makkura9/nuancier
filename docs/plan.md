@@ -2,18 +2,18 @@
 
 Écrit en phase 0. **Validé en entier le 31 décembre 2026.**
 
-Les points réglés sont numérotés de 1 à 22, chacun avec la solution retenue (→). La section 8 dit ce que la phase 1 a changé.
+Les points réglés sont numérotés de 1 à 22, chacun avec la solution retenue (→). Les sections 8 à 10 disent ce que chaque phase a changé ou fixé.
 
 ## 1. Les outils
 
 | Outil | État sur ce PC | Nécessaire à partir de |
 |---|---|---|
-| git | Installé (2.50.1), mais sans nom ni adresse d'auteur | phase 1 |
+| git | Installé (2.50.1). Auteur anonyme, réglé pour ce dossier en phase 1 | phase 1 |
 | Node.js | Installé en phase 1 : 26.15.1 LTS | phase 1 |
 | Compte GitHub | `makkura9` existe, le nom `nuancier` est libre | phase 3 |
-| GitHub CLI (`gh`) | **Absent**, et aucun accès à GitHub n'est enregistré sur ce PC. À installer : 2.108.0, 15,7 Mo, depuis github.com | phase 3 |
+| GitHub CLI (`gh`) | Installé en phase 3 : 2.108.0 | phase 3 |
 
-Je lance l'installation de GitHub CLI en phase 3. Windows vous demandera sans doute de la confirmer. Vous devrez aussi valider un code dans votre navigateur pour relier ce PC à GitHub : je vous guiderai.
+Pour relier ce PC à GitHub, vous validez un code dans votre navigateur : je vous guide.
 
 ## 2. Ce que j'ai contrôlé
 
@@ -132,14 +132,21 @@ nuancier/
 ├── index.html               l'appli, en une seule page                    phase 3
 ├── manifest.webmanifest     installation sur l'écran d'accueil            phase 8
 ├── sw.js                    hors ligne et mises à jour                    phase 8
+├── version.json             numéro de version et liste des fichiers       phase 3
 ├── css/style.css                                                          phase 3
 ├── js/
 │   ├── app.js               démarrage, passage d'un écran à l'autre       phase 3
 │   ├── reglages.js          tous les seuils, à un seul endroit            phase 1
+│   ├── interface.js         boutons, aplats, icônes, communs aux écrans   phase 3
+│   ├── memoire.js           petites préférences gardées                   phase 3
+│   ├── mise-a-jour.js       propose la nouvelle version                   phase 3
+│   ├── sources.js           noms des sources affichés dans les fiches     phase 3
+│   ├── version.js           la version qui tourne                         phase 3
 │   ├── moteur/              calculs, testés sans navigateur
 │   │   ├── couleur.js       conversions et CIEDE2000                      phase 1
 │   │   ├── explication.js   « plus sombre, tire vers le bleu »            phase 2
 │   │   ├── questions.js     générateur de questions                       phase 2
+│   │   ├── recherche.js     recherche dans le Nuancier                    phase 3
 │   │   ├── revision.js      boîtes, séance du jour, confusions            phase 5
 │   │   ├── jeu.js           points, niveaux, badges, paliers, série       phase 5
 │   │   └── sauvegarde.js    lecture, écriture, export, import             phase 5
@@ -150,14 +157,15 @@ nuancier/
 │   └── scenes.json          objets et nuances plausibles                  phase 6
 ├── images/
 │   ├── scenes/              dessins SVG                                   phase 6
-│   └── icones/              icônes de l'appli                             phase 8
+│   └── icones/              icônes de l'appli                             phases 3 et 8
 ├── outils/                  sert à fabriquer, pas à jouer
 │   ├── candidats.json       valeurs relevées dans chaque source           phase 1
 │   ├── construire.js        calcule les voisines, fabrique la planche     phase 1
 │   ├── planche-modele.html  mise en page de la planche                    phase 1
 │   ├── planche.html         planche de contrôle, s'ouvre au double-clic   phase 1
-│   └── serveur.js           essai de l'appli sur ce PC                    phase 3
-├── tests/                   couleur, catalogue, questions, révision       phase 1
+│   ├── serveur.js           essai de l'appli sur ce PC                    phase 3
+│   └── version.js           à lancer avant chaque mise en ligne           phase 3
+├── tests/                   un fichier par sujet                          phase 1
 ├── docs/
 │   ├── cahier-des-charges.md                                              fait
 │   └── plan.md              ce document                                   fait
@@ -260,3 +268,21 @@ Avec la règle du point 6, le niveau difficile dispose de 70 nuances et de 42 pa
 **Bleus** (section 8). Aucune règle n'est faussée, mais quelques questions sur les bleus vifs sont annoncées plus difficiles qu'elles ne le paraissent.
 
 **Fiabilité des tests.** J'ai introduit 13 erreurs volontaires dans des copies du projet : les tests les ont toutes détectées.
+
+## 10. Ce que la phase 3 a fixé
+
+**Accueil.** « Jouer » lance tout de suite 10 questions, avec les derniers réglages choisis en jeu libre. La séance du jour prendra cette place en phase 5, et l'onglet Progrès arrivera avec son contenu.
+
+**Paliers.** Rien n'est verrouillé tant que la progression n'existe pas : le jeu libre propose les six paliers.
+
+**Une partie** ne redemande pas une nuance tant qu'il en reste d'autres. Un geste « retour » ne la perd pas : l'accueil propose de la reprendre. Fermer la page l'efface.
+
+**Fond des exercices.** Le gris `#b4b4b4`. La nuance la plus proche, gris souris, en est à 6,4 : aucune ne s'y confond. Hors des nuances, toute l'appli est en gris neutres, et un test le vérifie.
+
+**Mises à jour.** L'appli compare son numéro à celui de `version.json`, qu'elle relit à chaque ouverture. S'il a changé, elle propose de tout recharger d'un coup, pour ne pas mélanger anciens et nouveaux fichiers.
+
+**Si le navigateur refuse le stockage**, l'appli marche quand même, sans rien retenir d'une visite à l'autre.
+
+**Ce qui a été contrôlé.** 50 questions jouées automatiquement, avec vérification de chaque couleur, de chaque verdict et du score. Écrans de 390 × 844, 390 × 664, 320 × 568 et 1280 × 800 px, texte agrandi à 200 %, clavier, catalogue absent, nouvelle version disponible. 22 erreurs volontaires de plus, toutes détectées par les nouveaux tests.
+
+**Ce qui ne l'a pas été.** Je n'ai essayé que le moteur de Chrome. Safari et l'iPhone restent à vérifier sur votre téléphone, comme le mode sombre automatique (point 22).

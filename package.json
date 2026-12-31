@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "catalogue": "node outils/construire.js"
+    "catalogue": "node outils/construire.js",
+    "serveur": "node outils/serveur.js"
   }
 }

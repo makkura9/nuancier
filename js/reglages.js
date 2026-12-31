@@ -33,6 +33,22 @@ export const CATALOGUE = {
   ]
 };
 
+// La nuance qui représente chaque famille dans les menus.
+export const EMBLEMES = {
+  rouges: 'rouge-cerise',
+  roses: 'rose-bonbon',
+  oranges: 'mandarine',
+  jaunes: 'bouton-d-or',
+  verts: 'vert-gazon',
+  bleus: 'azur',
+  violets: 'mauve',
+  bruns: 'chocolat',
+  'beiges et blancs': 'vanille',
+  'gris et noirs': 'gris-souris'
+};
+
+export const PARTIE = { questions: 10 };
+
 // En dessous de ce nombre de questions différentes, l'appli grise le choix.
 export const VARIETE_MINIMALE = 4;
 

@@ -1,0 +1,33 @@
+{
+  "version": "0.3.0",
+  "date": "2026-12-31",
+  "fichiers": [
+    "index.html",
+    "css/style.css",
+    "donnees/nuances.json",
+    "images/icones/icone.svg",
+    "js/app.js",
+    "js/ecrans/a-propos.js",
+    "js/ecrans/accueil.js",
+    "js/ecrans/bilan.js",
+    "js/ecrans/comparaison.js",
+    "js/ecrans/conseil.js",
+    "js/ecrans/fiche.js",
+    "js/ecrans/jeu-libre.js",
+    "js/ecrans/nuancier.js",
+    "js/ecrans/partie.js",
+    "js/exercices/correction.js",
+    "js/exercices/duel.js",
+    "js/exercices/quiz.js",
+    "js/interface.js",
+    "js/memoire.js",
+    "js/mise-a-jour.js",
+    "js/moteur/couleur.js",
+    "js/moteur/explication.js",
+    "js/moteur/questions.js",
+    "js/moteur/recherche.js",
+    "js/reglages.js",
+    "js/sources.js",
+    "js/version.js"
+  ]
+}

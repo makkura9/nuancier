@@ -1,0 +1,136 @@
+// Point de départ : charge le catalogue, puis affiche l'écran qui correspond à l'adresse.
+
+import { aPropos } from './ecrans/a-propos.js';
+import { accueil } from './ecrans/accueil.js';
+import { comparaison } from './ecrans/comparaison.js';
+import { conseil } from './ecrans/conseil.js';
+import { fiche } from './ecrans/fiche.js';
+import { jeuLibre } from './ecrans/jeu-libre.js';
+import { nuancier } from './ecrans/nuancier.js';
+import { partie } from './ecrans/partie.js';
+import { el, icone } from './interface.js';
+import { lire } from './memoire.js';
+import { surveillerLaVersion } from './mise-a-jour.js';
+import { hexVersOklch } from './moteur/couleur.js';
+import { creerGenerateur } from './moteur/questions.js';
+import { CATALOGUE } from './reglages.js';
+
+const ECRANS = [
+  [/^\/$/, accueil],
+  [/^\/conseil$/, conseil],
+  [/^\/jeu$/, jeuLibre],
+  [/^\/partie$/, partie],
+  [/^\/nuancier$/, nuancier],
+  [/^\/famille\/([a-z-]+)$/, nuancier],
+  [/^\/nuancier\/([a-z0-9-]+)$/, fiche],
+  [/^\/comparer\/([a-z0-9-]+)(?:\/([a-z0-9-]+))?$/, comparaison],
+  [/^\/a-propos$/, aPropos]
+];
+
+const ONGLETS = [
+  ['/', 'Accueil', 'accueil'],
+  ['/jeu', 'Jeu libre', 'jeu'],
+  ['/nuancier', 'Nuancier', 'nuancier']
+];
+
+// Couleur de la barre du navigateur, accordée au fond de l'écran : toujours un gris neutre.
+const FONDS = { clair: '#f2f2f2', gris: '#b4b4b4' };
+
+const zone = document.getElementById('ecran');
+const barre = document.getElementById('onglets');
+const couleurDuNavigateur = document.querySelector('meta[name="theme-color"]');
+
+let contexte;
+let adresseAffichee = null;
+let placeDansLeNuancier = 0;
+
+const adresseDemandee = () => location.hash.slice(1) || '/';
+
+function trouverEcran(adresse) {
+  for (const [forme, fabriquer] of ECRANS) {
+    const trouve = adresse.match(forme);
+    if (trouve) return () => fabriquer(contexte, ...trouve.slice(1));
+  }
+  return null;
+}
+
+/**
+ * Un écran rend { titre, contenu, ambiance, onglet }, ou { redirection } s'il n'a rien à montrer.
+ * « gris » : l'écran sert à juger une couleur. Sans onglet, la barre du bas disparaît.
+ */
+function afficher() {
+  const adresse = adresseDemandee();
+  const premiereVisite = adresse === '/' && !lire('conseil-vu', false);
+  const ecran = (premiereVisite ? () => conseil(contexte) : trouverEcran(adresse))?.() ?? { redirection: '/' };
+  if (ecran.redirection) {
+    remplacer(ecran.redirection);
+    return;
+  }
+  const { titre = '', contenu, ambiance = 'clair', onglet = null, place = null } = ecran;
+  if (adresseAffichee === '/nuancier') placeDansLeNuancier = window.scrollY;
+  adresseAffichee = adresse;
+
+  document.title = titre ? `${titre} · Nuancier` : 'Nuancier';
+  document.body.dataset.ambiance = ambiance;
+  couleurDuNavigateur.content = FONDS[ambiance];
+  barre.hidden = onglet === null;
+  document.body.toggleAttribute('data-onglets', onglet !== null);
+  for (const lien of barre.children) {
+    if (lien.dataset.onglet === onglet) lien.setAttribute('aria-current', 'page');
+    else lien.removeAttribute('aria-current');
+  }
+  zone.replaceChildren(contenu);
+  window.scrollTo(0, adresse === '/nuancier' ? placeDansLeNuancier : 0);
+  place?.scrollIntoView();
+  zone.focus({ preventScroll: true });
+}
+
+/** Change d'écran sans ajouter d'étape à l'historique. */
+function remplacer(adresse) {
+  history.replaceState(history.state, '', `#${adresse}`);
+  afficher();
+}
+
+function preparer(nuances) {
+  const clarte = new Map(nuances.map((n) => [n.id, hexVersOklch(n.hex).l]));
+  return {
+    nuances,
+    parId: new Map(nuances.map((n) => [n.id, n])),
+    // Chaque famille, de la nuance la plus claire à la plus sombre
+    familles: new Map(CATALOGUE.familles.map((f) => [f, nuances.filter((n) => n.famille === f).sort((a, b) => clarte.get(b.id) - clarte.get(a.id))])),
+    generateur: creerGenerateur(nuances),
+    partie: null,
+    recherche: '',
+    aller: (adresse) => (adresse === adresseDemandee() ? afficher() : (location.hash = adresse)),
+    remplacer,
+    redessiner: afficher
+  };
+}
+
+async function demarrer() {
+  try {
+    const reponse = await fetch('donnees/nuances.json');
+    if (!reponse.ok) throw new Error(`Réponse ${reponse.status}`);
+    contexte = preparer(await reponse.json());
+  } catch (erreur) {
+    console.error(erreur);
+    zone.replaceChildren(
+      el('div', { class: 'message' },
+        el('h1', {}, 'Le catalogue ne répond pas'),
+        el('p', {}, 'Vérifiez votre connexion, puis réessayez.'),
+        el('button', { type: 'button', class: 'bouton', onclick: () => location.reload() }, 'Réessayer'))
+    );
+    return;
+  }
+  barre.replaceChildren(...ONGLETS.map(([adresse, nom, dessin]) => el('a', { href: `#${adresse}`, 'data-onglet': dessin }, icone(dessin), nom)));
+  history.scrollRestoration = 'manual';
+  window.addEventListener('hashchange', () => {
+    // Repère qu'on est arrivé ici depuis un autre écran : le bouton Retour peut alors y revenir.
+    if (!history.state?.interne) history.replaceState({ interne: true }, '');
+    afficher();
+  });
+  afficher();
+  surveillerLaVersion();
+}
+
+demarrer();

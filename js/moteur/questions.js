@@ -90,19 +90,22 @@ export function creerGenerateur(nuances, hasard = Math.random) {
 
   // --- Nuances disponibles ------------------------------------------------------------------------------------
 
-  function verifier({ paliers = CATALOGUE.paliers, niveau = 'facile', famille = null, cible = null } = {}) {
+  function verifier({ paliers = CATALOGUE.paliers, niveau = 'facile', famille = null, cible = null, eviter = [] } = {}) {
     if (!Number.isInteger(paliers) || paliers < 1 || paliers > CATALOGUE.paliers) throw new Error(`Nombre de paliers invalide : ${paliers}`);
     if (!NIVEAUX.includes(niveau)) throw new Error(`Niveau inconnu : ${niveau}`);
     if (famille !== null && !CATALOGUE.familles.includes(famille)) throw new Error(`Famille inconnue : ${famille}`);
     if (cible !== null && !parId.has(cible)) throw new Error(`Nuance inconnue : ${cible}`);
-    return { paliers, niveau, famille, cible };
+    return { paliers, niveau, famille, cible, eviter };
   }
 
   const ouvertes = (paliers, niveau) =>
     fiches.filter((f) => f.palier <= paliers && (niveau !== 'difficile' || admiseAuDifficile(f)));
 
-  const ciblesPossibles = (groupe, famille, cible) =>
-    melanger(groupe.filter((f) => (cible === null || f.id === cible) && (famille === null || f.famille === famille)));
+  /** Les nuances à faire trouver, dans un ordre au hasard. Celles « à éviter », déjà demandées, passent en dernier. */
+  function ciblesPossibles(groupe, { famille, cible, eviter }) {
+    const cibles = melanger(groupe.filter((f) => (cible === null || f.id === cible) && (famille === null || f.famille === famille)));
+    return [...cibles.filter((f) => !eviter.includes(f.id)), ...cibles.filter((f) => eviter.includes(f.id))];
+  }
 
   // --- Quiz ---------------------------------------------------------------------------------------------------
 
@@ -141,9 +144,10 @@ export function creerGenerateur(nuances, hasard = Math.random) {
 
   /** Un nom et 4 couleurs (sens 'nom'), ou une couleur et 4 noms (sens 'couleur'). */
   function quiz({ sens = null, ...options } = {}) {
-    const { paliers, niveau, famille, cible } = verifier(options);
+    const demande = verifier(options);
+    const { paliers, niveau, famille } = demande;
     const groupe = ouvertes(paliers, niveau);
-    for (const c of ciblesPossibles(groupe, famille, cible)) {
+    for (const c of ciblesPossibles(groupe, demande)) {
       const autres = mauvaisesReponses(c, groupe, niveau, famille);
       if (autres) {
         const choix = melanger([c, ...autres]).map((f) => f.id);
@@ -165,7 +169,8 @@ export function creerGenerateur(nuances, hasard = Math.random) {
 
   /** Deux nuances et un seul nom. On peut imposer l'adversaire, par exemple une nuance souvent confondue. */
   function duel({ adversaire = null, ...options } = {}) {
-    const { paliers, niveau, famille, cible } = verifier(options);
+    const demande = verifier(options);
+    const { paliers, niveau, cible } = demande;
     if (adversaire !== null) {
       const [c, a] = [parId.get(cible), parId.get(adversaire)];
       if (!c || !a) throw new Error('Un duel imposé demande une cible et un adversaire connus');
@@ -174,7 +179,7 @@ export function creerGenerateur(nuances, hasard = Math.random) {
       return niveauReel && admis ? { exercice: 'duel', niveau: niveauReel, cible, choix: melanger([cible, adversaire]) } : null;
     }
     const groupe = ouvertes(paliers, niveau);
-    for (const c of ciblesPossibles(groupe, famille, cible)) {
+    for (const c of ciblesPossibles(groupe, demande)) {
       const rivales = rivalesDe(c, groupe, niveau);
       if (rivales.length === 0) continue;
       const rivale = tirerSelonPoids(rivales, (f) => (f.famille === c.famille ? PIEGES.parente : 1) * attrait(distance(c, f)));
@@ -187,8 +192,8 @@ export function creerGenerateur(nuances, hasard = Math.random) {
 
   /** Un nom, trois curseurs qui partent d'un gris. La variante d'initiation montre la cible. */
   function recreer({ cibleVisible = false, ...options } = {}) {
-    const { paliers, famille, cible } = verifier(options);
-    const [c] = ciblesPossibles(ouvertes(paliers), famille, cible);
+    const demande = verifier(options);
+    const [c] = ciblesPossibles(ouvertes(demande.paliers), demande);
     if (!c) return null;
     const { luminosite } = tirer(GRIS_DE_DEPART.filter((g) => ecartLab(g.lab, c.lab) >= RECREER.ecartDepart));
     // Sur un gris, la teinte ne se voit pas. On la place loin de la bonne, pour ne pas aider sans le dire.
