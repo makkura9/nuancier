@@ -210,7 +210,7 @@ Le Nuancier montre les 120 nuances dès le début : les paliers ne limitent que 
 | 1 | Ajout du module de couleur et de ses tests (point 7). Historique git sur ce PC seulement |
 | 2 | Générateur de questions et tests, sauf les scènes, qui attendent leurs dessins en phase 6 |
 | 5 | Ajout de l'export et de l'import (point 10) |
-| 8 | Sans l'export et l'import, déjà faits |
+| 8 | Sans l'export et l'import, déjà faits. Choix d'une licence pour le dépôt : une partie des valeurs vient du Wiktionnaire (CC BY-SA 4.0), qui demande un partage aux mêmes conditions |
 
 Rien n'est publié avant la phase 3, et pas sans votre accord.
 

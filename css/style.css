@@ -259,6 +259,7 @@ body[data-ambiance='gris'] #onglets {
   font-weight: 400;
   font-size: 0.9375rem;
   color: #d6d6d6;
+  text-wrap: balance;
 }
 
 .bouton.grand {
