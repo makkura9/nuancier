@@ -1,6 +1,7 @@
-// Bilan d'une partie : le score, les nuances rencontrées, et celles à revoir.
+// Bilan d'une partie : le score, les nuances rencontrées, et ce qui est à revoir.
 
-import { el, icone } from '../interface.js';
+import { EXERCICES } from '../exercices/tous.js';
+import { bandeau, el, icone } from '../interface.js';
 import { nouvellePartie } from './partie.js';
 
 const mention = (justes, total) => {
@@ -12,9 +13,9 @@ const mention = (justes, total) => {
 
 export function bilan(contexte) {
   const { resultats, options } = contexte.partie;
-  const nuance = (id) => contexte.parId.get(id);
-  const justes = resultats.filter((r) => r.juste).length;
-  const erreurs = resultats.filter((r) => !r.juste);
+  const lignes = resultats.map((r) => ({ juste: r.juste, ...EXERCICES[r.question.exercice].resumer(r, contexte) }));
+  const justes = lignes.filter((l) => l.juste).length;
+  const erreurs = lignes.filter((l) => !l.juste);
 
   return {
     titre: 'Bilan',
@@ -22,20 +23,16 @@ export function bilan(contexte) {
     contenu: el('div', { class: 'page bilan' },
       el('p', { class: 'note' }, el('strong', {}, String(justes)), ` sur ${resultats.length}`),
       el('h1', {}, mention(justes, resultats.length)),
-      el('ul', { class: 'palette' }, ...resultats.map((r) => {
-        const n = nuance(r.question.cible);
-        return el('li', {}, el('a', { href: `#/nuancier/${n.id}` },
-          el('span', { class: 'aplat', fond: n.hex }),
-          el('span', { class: 'palette-nom' }, icone(r.juste ? 'coche' : 'croix'), el('span', { class: 'hors-champ' }, r.juste ? 'Juste :' : 'Faux :'), n.nom)));
-      })),
-      erreurs.length > 0 && el('h2', {}, erreurs.length > 1 ? 'Vos confusions' : 'Votre confusion'),
-      erreurs.length > 0 && el('ul', { class: 'confusions' }, ...erreurs.map((r) => {
-        const [bonne, choisie] = [nuance(r.question.cible), nuance(r.comparee)];
-        return el('li', {}, el('a', { href: `#/comparer/${bonne.id}/${choisie.id}` },
-          el('span', { class: 'duo' }, el('span', { class: 'aplat', fond: bonne.hex }), el('span', { class: 'aplat', fond: choisie.hex })),
-          el('span', {}, el('strong', {}, bonne.nom), el('small', {}, `votre réponse : ${choisie.nom}`)),
-          icone('suite')));
-      })),
+      el('ul', { class: 'palette' }, ...lignes.map(({ juste, couleurs, nom, note, adresse }) =>
+        el('li', {}, el('a', { href: `#${adresse}` },
+          bandeau(couleurs),
+          el('span', { class: 'palette-nom' }, icone(juste ? 'coche' : 'croix'), el('span', { class: 'hors-champ' }, juste ? 'Juste :' : 'Faux :'), el('span', {}, nom, note && el('small', {}, note))))))),
+      erreurs.length > 0 && el('h2', {}, 'À revoir'),
+      erreurs.length > 0 && el('ul', { class: 'a-revoir' }, ...erreurs.map(({ nom, erreur }) =>
+        el('li', {}, el('a', { href: `#${erreur.adresse}` },
+          bandeau(erreur.couleurs),
+          el('span', {}, el('strong', {}, erreur.nom ?? nom), el('small', {}, erreur.detail)),
+          icone('suite'))))),
       el('div', { class: 'actions' },
         el('button', { type: 'button', class: 'bouton', onclick: () => nouvellePartie(contexte, options) }, 'Rejouer'),
         el('a', { class: 'bouton discret', href: '#/jeu' }, 'Changer de partie')))

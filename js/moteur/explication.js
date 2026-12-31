@@ -51,7 +51,7 @@ function nomDuRepere(repere, clarte, sens) {
 /**
  * Vers quelle teinte penche une couleur par rapport à une autre, de teinte hAutre ?
  * On avance de l'autre vers elle (sens 1 ou −1) et on nomme le prochain repère du cercle,
- * à condition qu'elle en soit vraiment plus proche que l'autre.
+ * à condition qu'elle en soit vraiment plus proche que l'autre. S'il n'y en a plus devant, le dernier dépassé.
  */
 function versQuelleTeinte({ l, h }, hAutre, sens) {
   const plusProche = (repere) => Math.abs(tour(repere - h)) < Math.abs(tour(repere - hAutre));
@@ -59,7 +59,7 @@ function versQuelleTeinte({ l, h }, hAutre, sens) {
     // En reculant vers le rouge, l'orange dépassé ne dit plus rien d'utile.
     const tolerance = repere === ORANGE && sens < 0 ? 0 : (TOLERANCE[repere] ?? TOLERANCE_COURANTE);
     const distance = (((repere - h) * sens + tolerance) % 360 + 360) % 360;
-    return { repere, distance };
+    return { repere, distance: distance < 180 ? distance : 540 - distance }; // d'abord ceux de devant, puis les dépassés
   });
   const { repere } = chemins.reduce((a, b) => (b.distance < a.distance ? b : a));
   return nomDuRepere(repere, l, sens);
@@ -156,6 +156,48 @@ export function expliquer(a, b) {
   return ecarts[0].axe === 'reflet'
     ? `${a.nom} : une nuance qui ${penchant}, alors ${que(b.nom)} est neutre.${suite}`
     : `${a.nom} : une nuance qui ${penchant} ${que(b.nom)}.${suite}`;
+}
+
+/** « du rouge », mais « de l'orange ». */
+const ARTICLES = { du: ['du ', 'de l\''], au: ['au ', 'à l\''], le: ['le ', 'l\''] };
+function avecArticle(article, famille) {
+  const mot = famille.slice(0, -1);
+  return `${ARTICLES[article][/^[aeiouy]/.test(mot) ? 1 : 0]}${mot}`;
+}
+
+/** Les deux bouts d'un tri : « la plus claire » et « la plus sombre », « le rouge » et « le vert ». */
+export const boutsDuTri = ({ critere, sens }) =>
+  [sens.de, sens.vers].map((x) => (critere === 'clarte' ? `la plus ${x}` : avecArticle('le', x)));
+
+/** La consigne d'un tri : « de la plus claire à la plus sombre », « du rouge au vert, en passant par le jaune ». */
+export function consigneDuTri({ critere, sens }) {
+  if (critere === 'clarte') return `de la plus ${sens.de} à la plus ${sens.vers}`;
+  const etape = sens.par ? `, en\u00a0passant par ${avecArticle('le', sens.par)}` : '';
+  return `${avecArticle('du', sens.de)} ${avecArticle('au', sens.vers)}${etape}`;
+}
+
+/** Pourquoi une nuance vient avant une autre dans un tri : celles que le joueur a inversées ou, s'il a tout juste, les plus difficiles. */
+export function expliquerTri({ critere }, avant, apres, juste) {
+  const [a, b] = [hexVersOklch(avant.hex), hexVersOklch(apres.hex)];
+  const debut = juste ? `Le plus difficile était de placer ${avant.nom} avant ${apres.nom} :` : `${avant.nom} vient avant ${apres.nom} :`;
+  if (critere === 'clarte') return `${debut} une nuance ${PLUS[force(a.l - b.l)]} ${a.l > b.l ? 'claire' : 'sombre'}.`;
+  const rotation = tour(a.h - b.h);
+  const [famA, famB] = [nomDeFamille(avant), nomDeFamille(apres)];
+  if (Math.abs(rotation) > R.rotationMaximale && famA !== famB) return `${debut} c'est un ${famA}, l'autre un ${famB}.`;
+  return `${debut} une nuance qui tire davantage vers ${versQuelleTeinte(a, b.h, Math.sign(rotation))}.`;
+}
+
+/** Pourquoi cette nuance est l'intrus : sa famille, celle des trois autres, et ce qui la distingue de l'une d'elles. */
+export function expliquerIntrus(intrus, autres, comparee) {
+  const familles = autres.map(nomDeFamille);
+  const groupes = [...new Set(familles)].map((f) => {
+    const seule = familles.filter((x) => x === f).length === 1;
+    return seule ? `un ${f}` : `des ${f.endsWith('s') ? f : `${f}s`}`;
+  });
+  const parFamille = `${intrus.nom} est un ${nomDeFamille(intrus)}, les trois autres sont ${enumerer(groupes)}.`;
+  const detail = expliquer(intrus, comparee);
+  // Quand les teintes s'opposent, le détail ne ferait que répéter les familles.
+  return detail.includes(' est un ') ? parFamille : `${parFamille} ${detail}`;
 }
 
 /** Dit au joueur en quoi la couleur qu'il a fabriquée s'éloigne de la nuance demandée. */

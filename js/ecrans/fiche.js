@@ -1,6 +1,6 @@
 // Fiche d'une nuance : son aplat, son repère, ses plus proches, et d'où vient sa valeur.
 
-import { barreDuHaut, boutonRetour, el, icone, nombre } from '../interface.js';
+import { bandeau, barreDuHaut, boutonRetour, el, icone, nombre } from '../interface.js';
 import { ecart } from '../moteur/couleur.js';
 import { nomDeFamille } from '../moteur/explication.js';
 import { nomDeLaSource } from '../sources.js';
@@ -42,7 +42,7 @@ export function fiche(contexte, id) {
       el('ul', { class: 'proches' },
         ...plusProches(contexte.nuances, nuance).slice(0, PROCHES).map((p) =>
           el('li', {}, el('a', { href: `#/comparer/${nuance.id}/${p.nuance.id}` },
-            el('span', { class: 'duo' }, el('span', { class: 'aplat', fond: nuance.hex }), el('span', { class: 'aplat', fond: p.nuance.hex })),
+            bandeau([nuance.hex, p.nuance.hex]),
             el('strong', {}, p.nuance.nom),
             el('small', {}, `écart ${nombre(p.ecart)}`))))),
       el('a', { class: 'bouton discret', href: `#/comparer/${nuance.id}` }, icone('comparer'), 'Comparer avec une autre'),

@@ -3,7 +3,7 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { ecart, hexVersLab, hexVersOklch, hexVersTsl, tslVersHex } from '../js/moteur/couleur.js';
 import { creerGenerateur, EXERCICES, scoreDeLEcart } from '../js/moteur/questions.js';
-import { CATALOGUE, ECARTS, INTRUS, NIVEAUX, RECREER, SOURCES, TRIER, VARIETE_MINIMALE } from '../js/reglages.js';
+import { CATALOGUE, ECARTS, FOND, INTRUS, NIVEAUX, PARTIE, RECREER, SOURCES, TRIER, VARIETE_MINIMALE } from '../js/reglages.js';
 
 // Les contrôles recalculent tout à partir du catalogue, sans rien demander au générateur.
 const nuances = JSON.parse(await readFile(new URL('../donnees/nuances.json', import.meta.url), 'utf8'));
@@ -21,6 +21,9 @@ const dansLaBande = (e, niveau) => e >= BANDES[niveau][0] && e < BANDES[niveau][
 const admise = (n) => n.statut === 'arbitré' || (n.ecartSources !== null && n.ecartSources < SOURCES.accordDifficile);
 const ouvertes = ({ paliers, niveau }) => nuances.filter((n) => n.palier <= paliers && (niveau !== 'difficile' || admise(n)));
 const paires = (ids) => ids.flatMap((a, i) => ids.slice(i + 1).map((b) => [a, b]));
+const membresDe = new Map(CATALOGUE.familles.map((f) => [f, nuances.filter((n) => n.famille === f).map((n) => n.id)]));
+/** Une nuance ressemble à une famille si elle est proche d'une seule de ses nuances. */
+const ressembleA = (id, famille) => membresDe.get(famille).some((x) => distance(x, id) < INTRUS.ecartFamille);
 
 /** Hasard reproductible : une même graine redonne les mêmes questions. */
 function hasardDe(graine) {
@@ -124,12 +127,14 @@ test('recréer la couleur : 10 000 questions', () => {
     const depart = tslVersHex(question.depart);
     assert.match(depart, /^#(..)\1\1$/, contexte);
     assert.equal(generateur.corriger(question, depart).score, 0, contexte);
+    // et il se détache du gris de l'écran
+    assert.ok(ecart(depart, FOND) >= RECREER.ecartFond, contexte);
     // La teinte de départ, invisible, ne trahit pas la bonne
     const { teinte, saturation } = hexVersTsl(cible.hex);
     const detour = Math.abs(teinte - question.depart.teinte) % 360;
     if (saturation > 0) assert.ok(Math.min(detour, 360 - detour) >= RECREER.ecartTeinte - 1, contexte);
     // La cible exacte vaut 100
-    assert.deepEqual(generateur.corriger(question, cible.hex), { juste: true, score: 100, ecart: 0 });
+    assert.deepEqual(generateur.corriger(question, cible.hex), { juste: true, score: 100, comparee: null });
   }
 });
 
@@ -137,6 +142,7 @@ test('trier : 10 000 questions, un seul ordre accepté sur les 120 possibles', (
   const permutations = (l) => (l.length < 2 ? [l] : l.flatMap((x, i) => permutations(l.toSpliced(i, 1)).map((r) => [x, ...r])));
   const ordres = permutations([0, 1, 2, 3, 4]);
   assert.equal(ordres.length, 120);
+  assert.ok(TRIER.arcTeinte <= 180, 'au-delà d\'un demi-tour, l\'ordre inverse serait le plus court');
   const { generateur, questions } = fabriquer('trier', 4);
   const compte = { clarte: 0, teinte: 0 };
   const mesures = new Map(nuances.map((n) => {
@@ -170,10 +176,14 @@ test('trier : 10 000 questions, un seul ordre accepté sur les 120 possibles', (
       assert.notEqual(sens.de, sens.vers, contexte);
       assert.equal(sens.de, parId.get(ordre[0]).famille, contexte);
       assert.equal(sens.vers, parId.get(ordre[4]).famille, contexte);
-      // Dans un sens ou dans l'autre, on tourne toujours du même côté, et de moins de 200° au total.
+      // Dans un sens ou dans l'autre, on tourne toujours du même côté, et d'un demi-tour au plus.
       const tours = [m, m.toReversed()].map((l) => l.slice(1).map((x, i) => (x.h - l[i].h + 360) % 360));
       pas = tours.find((t) => t.reduce((s, x) => s + x, 0) <= TRIER.arcTeinte);
       assert.ok(pas, contexte);
+      // La teinte mesurée autrement (CIELAB) tourne dans le même sens, sans hésiter
+      const memeSens = tours.indexOf(pas) === 0 ? m : m.toReversed();
+      const pasLab = memeSens.slice(1).map((x, i) => (x.teinteLab - memeSens[i].teinteLab + 360) % 360);
+      assert.ok(pasLab.every((p) => p >= seuils[options.niveau] / 2 - 1e-9 && p < 180), `${pasLab} : ${contexte}`);
     }
     assert.ok(Math.min(...pas) >= seuils[options.niveau] - 1e-9, `${Math.min(...pas)} : ${contexte}`);
   }
@@ -199,10 +209,9 @@ test('l\'intrus : 10 000 questions, un seul intrus défendable', () => {
     for (const id of trio) {
       assert.ok(isolement(question.cible, question.choix) >= INTRUS.marge * isolement(id, trio) - 1e-9, contexte);
     }
-    // Et il ne ressemble à aucune nuance de la famille des trois autres, même absente de la question.
-    for (const n of nuances) {
-      if (n.famille === question.famille) assert.ok(distance(n.id, question.cible) >= INTRUS.ecartFamille, `${n.id} : ${contexte}`);
-    }
+    // Il ne ressemble à aucune nuance de la famille des trois autres, même absente de la question ; et aucune des trois à la sienne.
+    assert.ok(!ressembleA(question.cible, question.famille), contexte);
+    for (const id of trio) assert.ok(!ressembleA(id, parId.get(question.cible).famille), `${id} : ${contexte}`);
   }
 });
 
@@ -237,23 +246,91 @@ test('le compte des questions est exact : quiz et duel', () => {
   assert.ok(vides > 0, 'le contrôle doit aussi rencontrer des choix sans question');
 });
 
-test('le compte des questions est exact : trier par clarté, au palier 1', () => {
-  // Toutes les combinaisons de 5 nuances parmi 20, vérifiées une à une.
+test('le compte des questions est exact : trier', () => {
   const generateur = creerGenerateur(nuances, hasardDe(13));
-  const l = ouvertes({ paliers: 1, niveau: 'facile' }).map((n) => ({ id: n.id, famille: n.famille, l: hexVersOklch(n.hex).l, lab: hexVersLab(n.hex)[0] })).sort((a, b) => b.l - a.l);
-  const convient = (suite, seuil) =>
-    suite.every((x, i) => i === 0 || (suite[i - 1].l - x.l >= seuil && suite[i - 1].lab - x.lab >= 60 * seuil && distance(x.id, suite[i - 1].id) >= ECARTS.voisines));
-  let attendu = 0;
-  let combinaisons = 0;
-  for (let a = 0; a < 20; a++) for (let b = a + 1; b < 20; b++) for (let c = b + 1; c < 20; c++) for (let d = c + 1; d < 20; d++) for (let e = d + 1; e < 20; e++) {
-    const suite = [l[a], l[b], l[c], l[d], l[e]];
-    combinaisons += 1;
-    if (convient(suite, TRIER.clarteMixte.facile)) attendu += 1;
-    if (new Set(suite.map((x) => x.famille)).size === 1 && convient(suite, TRIER.clarte.facile)) attendu += 1;
+  const mesures = nuances.map((n) => {
+    const [l, a, b] = hexVersLab(n.hex);
+    return { id: n.id, famille: n.famille, palier: n.palier, ...hexVersOklch(n.hex), clarteLab: l, teinteLab: ((Math.atan2(b, a) * 180) / Math.PI + 360) % 360 };
+  });
+  const tour = (de, vers) => (vers - de + 360) % 360;
+  const enClarte = (seuil) => (a, b) => a.l - b.l >= seuil && a.clarteLab - b.clarteLab >= 60 * seuil && distance(a.id, b.id) >= ECARTS.voisines;
+  const enTeinte = (seuil) => (a, b) => {
+    const lab = tour(a.teinteLab, b.teinteLab);
+    return tour(a.h, b.h) >= seuil && tour(a.h, b.h) < 180 && lab >= seuil / 2 && lab < 180 && distance(a.id, b.id) >= ECARTS.voisines;
+  };
+  // Les suites de 5 nuances, écrites une à une : chacune peut suivre la précédente, et la suite entière convient.
+  function* suites(liste, suit, convient, debut = []) {
+    if (debut.length === TRIER.nuances) {
+      if (convient(debut)) yield debut;
+      return;
+    }
+    for (const n of liste) if (debut.length === 0 || suit(debut.at(-1), n)) yield* suites(liste, suit, convient, [...debut, n]);
   }
-  assert.equal(combinaisons, 15504);
-  assert.equal(generateur.combien('trier', { paliers: 1, niveau: 'facile', critere: 'clarte' }), attendu);
-  assert.ok(attendu > 0);
+  /** Un ordre où chaque pas suffit aussi au niveau plus facile appartient à ce niveau-là. */
+  function compter(liste, suivre, seuils, niveau, convient = () => true) {
+    if (!seuils[niveau] || liste.length < TRIER.nuances) return 0;
+    const plusFacile = seuils[NIVEAUX[NIVEAUX.indexOf(niveau) - 1]];
+    let n = 0;
+    for (const s of suites(liste, suivre(seuils[niveau]), convient)) {
+      if (!plusFacile || !s.every((x, i) => i === 0 || suivre(plusFacile)(s[i - 1], x))) n += 1;
+    }
+    return n;
+  }
+  const vus = [];
+  for (const [paliers, niveau] of [[1, 'facile'], [1, 'moyen'], [2, 'facile'], [2, 'moyen'], [6, 'difficile']]) {
+    const ids = new Set(ouvertes({ paliers, niveau }).map((n) => n.id));
+    const groupe = mesures.filter((n) => ids.has(n.id));
+    const parFamille = Object.fromEntries(CATALOGUE.familles.map((f) => [f, compter(groupe.filter((n) => n.famille === f), enClarte, TRIER.clarte, niveau)]));
+    const clarte = compter(groupe, enClarte, TRIER.clarteMixte, niveau) + Object.values(parFamille).reduce((s, n) => s + n, 0);
+    const colorees = groupe.filter((n) => TRIER.familles.includes(n.famille) && n.c >= TRIER.chromaTeinte);
+    const unDemiTourAuPlus = (s) => s.slice(1).reduce((t, x, i) => t + tour(s[i].h, x.h), 0) <= TRIER.arcTeinte && s[0].famille !== s.at(-1).famille;
+    const teinte = compter(colorees, enTeinte, TRIER.teinte, niveau, unDemiTourAuPlus);
+    const cas = `palier ${paliers}, ${niveau}`;
+    assert.equal(generateur.combien('trier', { paliers, niveau, critere: 'clarte' }), clarte, `clarté, ${cas}`);
+    assert.equal(generateur.combien('trier', { paliers, niveau, critere: 'teinte' }), teinte, `teinte, ${cas}`);
+    assert.equal(generateur.combien('trier', { paliers, niveau }), clarte + teinte, cas);
+    for (const [famille, n] of Object.entries(parFamille)) assert.equal(generateur.combien('trier', { paliers, niveau, famille }), n, `${famille}, ${cas}`);
+    vus.push([clarte, teinte]);
+  }
+  assert.ok(vus.some(([c]) => c > 100) && vus.some(([, t]) => t > 100), JSON.stringify(vus));
+});
+
+test('le compte des questions est exact : l\'intrus', () => {
+  const generateur = creerGenerateur(nuances, hasardDe(17));
+  for (const { paliers, niveau } of [{ paliers: 1, niveau: 'facile' }, { paliers: 2, niveau: 'facile' }, { paliers: 3, niveau: 'moyen' }]) {
+    // Toutes les façons d'associer trois nuances d'une famille à une étrangère, vérifiées une à une.
+    const groupe = ouvertes({ paliers, niveau }).map((n) => n.id);
+    let attendu = 0;
+    for (const [famille, membres] of membresDe) {
+      const presents = membres.filter((id) => groupe.includes(id));
+      for (const [i, a] of presents.entries()) for (const [j, b] of presents.entries()) for (const c of presents.slice(j + 1)) {
+        if (i >= j) continue;
+        const trio = [a, b, c];
+        for (const seul of groupe) {
+          const sienne = parId.get(seul).famille;
+          if (sienne === famille || paires([...trio, seul]).some(([x, y]) => distance(x, y) < ECARTS.voisines)) continue;
+          const isolement = Math.min(...trio.map((x) => distance(x, seul)));
+          const dansLeTrio = Math.max(...trio.map((x) => Math.min(...trio.filter((y) => y !== x).map((y) => distance(x, y)))));
+          if (dansLaBande(isolement, niveau) && isolement >= INTRUS.marge * dansLeTrio && !ressembleA(seul, famille) && !trio.some((x) => ressembleA(x, sienne))) attendu += 1;
+        }
+      }
+    }
+    assert.ok(attendu > 0);
+    assert.equal(generateur.combien('intrus', { paliers, niveau }), attendu, `palier ${paliers}, ${niveau}`);
+  }
+});
+
+test('compter jusqu\'à « assez » donne la même réponse que tout compter', () => {
+  const [presse, complet] = [creerGenerateur(nuances, hasardDe(18)), creerGenerateur(nuances, hasardDe(18))];
+  const vus = { assez: 0, insuffisant: 0 };
+  for (const exercice of EXERCICES) for (const niveau of NIVEAUX) for (const famille of [null, ...CATALOGUE.familles]) for (const paliers of [1, 2, 3, 6]) {
+    const options = { paliers, niveau, famille };
+    const total = complet.combien(exercice, options);
+    const suffit = presse.combien(exercice, { ...options, assez: VARIETE_MINIMALE }) >= VARIETE_MINIMALE;
+    assert.equal(suffit, total >= VARIETE_MINIMALE, `${exercice} ${JSON.stringify(options)} : ${total}`);
+    vus[suffit ? 'assez' : 'insuffisant'] += 1;
+  }
+  assert.ok(vus.assez > 100 && vus.insuffisant > 100, JSON.stringify(vus));
 });
 
 test('chaque exercice a assez de questions dès le palier 1, et n\'en perd jamais ensuite', () => {
@@ -291,11 +368,47 @@ test('toutes les nuances sortent, et une même cible donne des questions variée
 test('une nuance déjà demandée ne revient pas tant qu\'il en reste d\'autres', () => {
   const generateur = creerGenerateur(nuances, hasardDe(15));
   for (const exercice of ['quiz', 'duel', 'recreer']) {
-    const vues = [];
-    for (let i = 0; i < 20; i++) vues.push(generateur[exercice]({ paliers: 1, niveau: 'facile', eviter: vues }).cible);
-    assert.equal(new Set(vues).size, 20, exercice);
+    const posees = [];
+    for (let i = 0; i < 20; i++) posees.push(generateur[exercice]({ paliers: 1, niveau: 'facile', posees }));
+    assert.equal(new Set(posees.map((q) => q.cible)).size, 20, exercice);
     // Toutes ont été vues : on en redonne une plutôt que de s'arrêter.
-    assert.ok(generateur[exercice]({ paliers: 1, niveau: 'facile', eviter: vues }));
+    assert.ok(generateur[exercice]({ paliers: 1, niveau: 'facile', posees }));
+  }
+});
+
+test('une partie ne pose jamais deux fois la même question dès qu\'il y en a assez', () => {
+  const generateur = creerGenerateur(nuances, hasardDe(19));
+  const nuancesDe = (q) => q.ordre ?? (q.exercice === 'intrus' ? q.choix : [q.cible]);
+  let reglages = 0;
+  for (const exercice of EXERCICES) for (const paliers of [1, 3, 6]) for (const niveau of NIVEAUX) {
+    // Pour un quiz, un duel ou « recréer », ce sont les nuances à trouver qui doivent suffire.
+    const offre = generateur.combien(['trier', 'intrus'].includes(exercice) ? exercice : 'quiz', { paliers, niveau });
+    if (offre < PARTIE.questions) continue;
+    reglages += 1;
+    for (let partie = 0; partie < 25; partie++) {
+      const posees = [];
+      while (posees.length < PARTIE.questions) posees.push(generateur[exercice]({ paliers, niveau, posees }));
+      const differentes = new Set(posees.map((q) => [...nuancesDe(q)].sort().join()));
+      assert.equal(differentes.size, PARTIE.questions, `${exercice} palier ${paliers} ${niveau}`);
+    }
+  }
+  assert.ok(reglages >= 25, `${reglages} réglages`);
+});
+
+test('au fil d\'une partie, « trier » et « l\'intrus » vont chercher les nuances les moins vues', () => {
+  const generateur = creerGenerateur(nuances, hasardDe(20));
+  const variete = (exercice, avecMemoire) => {
+    let somme = 0;
+    for (let partie = 0; partie < 60; partie++) {
+      const posees = [];
+      while (posees.length < PARTIE.questions) posees.push(generateur[exercice]({ paliers: 6, niveau: 'facile', posees: avecMemoire ? posees : [] }));
+      somme += new Set(posees.flatMap((q) => q.ordre ?? q.choix)).size;
+    }
+    return somme / 60;
+  };
+  for (const exercice of ['trier', 'intrus']) {
+    const [avec, sans] = [variete(exercice, true), variete(exercice, false)];
+    assert.ok(avec > sans + 2, `${exercice} : ${avec.toFixed(1)} nuances différentes par partie, contre ${sans.toFixed(1)}`);
   }
 });
 
@@ -313,13 +426,76 @@ test('correction : la nuance à montrer à côté de la bonne', () => {
   const quiz = { exercice: 'quiz', cible: 'vert-canard', choix: ['vert-olive', 'vert-canard', 'bleu-petrole', 'fuchsia'] };
   assert.deepEqual(generateur.corriger(quiz, 'fuchsia'), { juste: false, comparee: 'fuchsia' });
   assert.deepEqual(generateur.corriger(quiz, 'vert-canard'), { juste: true, comparee: 'bleu-petrole' });
-  const tri = { exercice: 'trier', ordre: ['ivoire', 'saumon', 'vert-olive', 'vert-foret', 'bleu-marine'] };
-  assert.deepEqual(generateur.corriger(tri, tri.ordre), { juste: true, bienPlacees: 5, inversion: null });
+  const tri = { exercice: 'trier', critere: 'clarte', ordre: ['ivoire', 'saumon', 'vert-olive', 'vert-foret', 'bleu-marine'] };
+  // Tout est juste : on montre les deux nuances les plus difficiles à départager.
+  assert.deepEqual(generateur.corriger(tri, tri.ordre), { juste: true, bienPlacees: 5, comparees: ['vert-olive', 'vert-foret'] });
   assert.deepEqual(generateur.corriger(tri, ['ivoire', 'vert-olive', 'saumon', 'vert-foret', 'bleu-marine']), {
     juste: false,
     bienPlacees: 3,
-    inversion: ['saumon', 'vert-olive']
+    comparees: ['saumon', 'vert-olive']
   });
+});
+
+test('correction d\'un tri : les deux nuances expliquées sont toujours données dans le bon ordre', () => {
+  const hasard = hasardDe(21);
+  const generateur = creerGenerateur(nuances, hasard);
+  const clarte = new Map(nuances.map((n) => [n.id, hexVersOklch(n.hex)]));
+  for (let i = 0; i < 2000; i++) {
+    const question = generateur.trier({ paliers: 1 + (i % CATALOGUE.paliers), niveau: i % 2 ? 'facile' : 'moyen' });
+    const contexte = JSON.stringify(question);
+    const place = (id) => question.ordre.indexOf(id);
+    // Une réponse au hasard : les deux nuances se suivent dans la réponse, à l'envers.
+    const reponse = question.ordre.map((id) => ({ id, cle: hasard() })).sort((a, b) => a.cle - b.cle).map((x) => x.id);
+    const { juste, bienPlacees, comparees: [avant, apres] } = generateur.corriger(question, reponse);
+    assert.equal(bienPlacees, reponse.filter((id, k) => place(id) === k).length);
+    assert.equal(juste, bienPlacees === TRIER.nuances, contexte);
+    assert.ok(place(avant) < place(apres), contexte);
+    if (!juste) assert.equal(reponse.indexOf(avant), reponse.indexOf(apres) + 1, contexte);
+    // La bonne réponse : ce sont les deux voisines les plus proches selon le critère du tri.
+    const marche = (a, b) => {
+      const [x, y] = [clarte.get(a), clarte.get(b)];
+      const tour = Math.abs(x.h - y.h);
+      return question.critere === 'clarte' ? Math.abs(x.l - y.l) : Math.min(tour, 360 - tour);
+    };
+    const [a, b] = generateur.corriger(question, question.ordre).comparees;
+    assert.equal(place(b), place(a) + 1, contexte);
+    const marches = question.ordre.slice(1).map((id, k) => marche(question.ordre[k], id));
+    assert.ok(marche(a, b) <= Math.min(...marches) + 1e-9, contexte);
+  }
+});
+
+test('recréer : si l\'essai imite une autre nuance en jeu, la correction la nomme', () => {
+  const hasard = hasardDe(22);
+  const generateur = creerGenerateur(nuances, hasard);
+  const corriger = (cible, hex, paliers) => generateur.corriger({ exercice: 'recreer', cible, paliers }, hex);
+  assert.equal(corriger('vert-canard', parId.get('bleu-petrole').hex, 6).comparee, 'bleu-petrole');
+  // Une nuance d'un palier fermé n'est pas nommée : le joueur ne la connaît pas encore.
+  assert.ok(parId.get('bleu-petrole').palier > 1);
+  assert.notEqual(corriger('fuchsia', parId.get('bleu-petrole').hex, 1).comparee, 'bleu-petrole');
+  let nommees = 0;
+  for (let i = 0; i < 6000; i++) {
+    const paliers = 1 + (i % CATALOGUE.paliers);
+    const enJeu = nuances.filter((n) => n.palier <= paliers);
+    const cible = enJeu[Math.floor(hasard() * enJeu.length)];
+    const hex = tslVersHex({ teinte: Math.floor(hasard() * 361), saturation: Math.floor(hasard() * 101), luminosite: Math.floor(hasard() * 101) });
+    const { juste, score, comparee } = corriger(cible.id, hex, paliers);
+    const ecarts = enJeu.map((n) => ({ id: n.id, e: ecart(n.hex, hex) })).sort((a, b) => a.e - b.e);
+    const attendue = ecarts[0].id !== cible.id && ecarts[0].e < RECREER.ecartSosie ? ecarts[0].id : null;
+    assert.equal(comparee, attendue, `${cible.id} ${hex}`);
+    assert.equal(score, scoreDeLEcart(ecart(cible.hex, hex)));
+    assert.equal(juste, score >= RECREER.reussite);
+    nommees += comparee ? 1 : 0;
+  }
+  assert.ok(nommees > 300, `${nommees} essais ressemblaient à une autre nuance`);
+});
+
+test('recréer : les mots du curseur de teinte tombent là où sont les nuances de ces familles', () => {
+  for (const [mot, degres] of Object.entries(RECREER.teintes)) {
+    // Écart entre le mot et chaque nuance de la famille, de −180 à 180 : le mot doit être entre les deux extrêmes.
+    const ecarts = nuances.filter((n) => n.famille === `${mot}s`).map((n) => ((hexVersTsl(n.hex).teinte - degres + 540) % 360) - 180);
+    assert.ok(ecarts.length > 0, mot);
+    assert.ok(Math.min(...ecarts) <= 0 && Math.max(...ecarts) >= 0, `${mot} à ${degres}° : ${ecarts.map(Math.round)}`);
+  }
 });
 
 test('score de « recréer » : 100 moins 4 points par unité d\'écart, jamais négatif', () => {

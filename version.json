@@ -1,5 +1,5 @@
 {
-  "version": "0.3.0",
+  "version": "0.4.0",
   "date": "2026-12-31",
   "fichiers": [
     "index.html",
@@ -18,7 +18,11 @@
     "js/ecrans/partie.js",
     "js/exercices/correction.js",
     "js/exercices/duel.js",
+    "js/exercices/intrus.js",
     "js/exercices/quiz.js",
+    "js/exercices/recreer.js",
+    "js/exercices/tous.js",
+    "js/exercices/trier.js",
     "js/interface.js",
     "js/memoire.js",
     "js/mise-a-jour.js",

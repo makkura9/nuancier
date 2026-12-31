@@ -1,8 +1,9 @@
 // Quiz : un nom et 4 couleurs, ou une couleur et 4 noms.
 
 import { couleursAToucher, el } from '../interface.js';
+import { corrigerUnChoix, resumerUnChoix } from './correction.js';
 
-export function poserQuiz(question, { parId }, repondre) {
+function poser(question, { parId }, repondre) {
   const cible = parId.get(question.cible);
   const choix = question.choix.map((id) => parId.get(id));
   if (question.sens === 'nom') {
@@ -13,3 +14,5 @@ export function poserQuiz(question, { parId }, repondre) {
     el('div', { class: 'aplat sujet', fond: cible.hex }),
     el('div', { class: 'noms' }, ...choix.map((n) => el('button', { type: 'button', class: 'bouton nom', onclick: () => repondre(n.id) }, n.nom))));
 }
+
+export const quiz = { nom: 'Quiz', poser, corriger: corrigerUnChoix, resumer: resumerUnChoix };

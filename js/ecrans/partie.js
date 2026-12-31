@@ -1,25 +1,39 @@
 // Une partie : dix questions, chacune suivie de sa correction, puis un bilan.
 
 import { montrerCorrection } from '../exercices/correction.js';
-import { poserDuel } from '../exercices/duel.js';
-import { poserQuiz } from '../exercices/quiz.js';
+import { EXERCICES } from '../exercices/tous.js';
 import { barreDuHaut, el, icone } from '../interface.js';
-import { PARTIE } from '../reglages.js';
+import { PARTIE, VARIETE_MINIMALE } from '../reglages.js';
 import { bilan } from './bilan.js';
 
-const EXERCICES = { quiz: poserQuiz, duel: poserDuel };
-const MELANGE = ['quiz', 'duel'];
+// Le mélange alterne exercices rapides et exercices plus longs.
+const MELANGE = ['quiz', 'trier', 'duel', 'recreer', 'intrus'];
+
+const memoire = new Map();
+/** Cet exercice a-t-il assez de questions différentes avec ces options ? */
+export function assezDeQuestions({ generateur }, exercice, { niveau, famille, paliers }) {
+  const cle = [exercice, niveau, famille, paliers].join('|');
+  if (!memoire.has(cle)) memoire.set(cle, generateur.combien(exercice, { niveau, famille, paliers, assez: VARIETE_MINIMALE }) >= VARIETE_MINIMALE);
+  return memoire.get(cle);
+}
+
+/** Les exercices d'une partie. Un mélange laisse de côté ceux qui manquent de questions. */
+export const exercicesDe = (contexte, { exercice, ...options }) =>
+  (exercice === 'melange' ? MELANGE : [exercice]).filter((e) => assezDeQuestions(contexte, e, options));
 
 export function nouvellePartie(contexte, options) {
-  contexte.partie = { options, resultats: [], question: null, correction: null };
+  contexte.partie = { options, exercices: exercicesDe(contexte, options), resultats: [], question: null, brouillon: null, correction: null };
   poserLaSuivante(contexte);
   contexte.aller('/partie');
 }
 
 function poserLaSuivante({ partie, generateur }) {
-  const { exercice, ...options } = partie.options;
-  const suivant = exercice === 'melange' ? MELANGE[partie.resultats.length % MELANGE.length] : exercice;
-  partie.question = generateur[suivant]({ ...options, eviter: partie.resultats.map((r) => r.question.cible) });
+  const { options, exercices, resultats } = partie;
+  const exercice = exercices[resultats.length % exercices.length];
+  // Le modèle visible est une initiation : il ne vaut que pour une partie entière de « Recréer ».
+  const cibleVisible = options.exercice === 'recreer' && options.cibleVisible;
+  partie.question = generateur[exercice]({ ...options, cibleVisible, posees: resultats.map((r) => r.question) });
+  partie.brouillon = null; // la réponse en cours, gardée si le joueur sort puis revient
   partie.correction = null;
 }
 
@@ -39,9 +53,10 @@ export function partie(contexte) {
   if (!p) return { redirection: '/jeu' };
   if (!p.question) return bilan(contexte);
 
+  const exercice = EXERCICES[p.question.exercice];
   const repondre = (reponse) => {
-    p.correction = generateur.corriger(p.question, reponse);
-    p.resultats.push({ question: p.question, ...p.correction });
+    p.correction = { question: p.question, reponse, ...generateur.corriger(p.question, reponse) };
+    p.resultats.push(p.correction);
     contexte.redessiner();
   };
   const continuer = () => {
@@ -61,7 +76,7 @@ export function partie(contexte) {
     contenu: el('div', { class: 'partie' },
       barreDuHaut(el('button', { type: 'button', class: 'bouton-rond', 'aria-label': 'Quitter la partie', onclick: quitter }, icone('croix')), avancement(numero)),
       p.correction
-        ? montrerCorrection(p.question, p.correction, contexte, { continuer, derniere: numero === PARTIE.questions })
-        : EXERCICES[p.question.exercice](p.question, contexte, repondre))
+        ? montrerCorrection({ juste: p.correction.juste, ...exercice.corriger(p.question, p.correction, contexte) }, { continuer, derniere: numero === PARTIE.questions })
+        : exercice.poser(p.question, contexte, repondre))
   };
 }

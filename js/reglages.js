@@ -47,7 +47,13 @@ export const EMBLEMES = {
   'gris et noirs': 'gris-souris'
 };
 
-export const PARTIE = { questions: 10 };
+// Le gris neutre de tous les écrans où l'on juge une couleur. Aucune nuance ne s'y confond.
+export const FOND = '#b4b4b4';
+
+export const PARTIE = {
+  questions: 10,
+  tirages: 20 // pour trier et l'intrus : on tire jusqu'à 20 questions, et on garde la plus neuve
+};
 
 // En dessous de ce nombre de questions différentes, l'appli grise le choix.
 export const VARIETE_MINIMALE = 4;
@@ -66,7 +72,11 @@ export const RECREER = {
   penalite: 4, //      points perdus par unité d'écart : score = 100 − 4 × écart
   reussite: 60, //     score à partir duquel la nuance compte comme réussie (écart de 10)
   ecartDepart: 25, //  le gris de départ est au moins à cette distance : valider sans rien toucher rapporte 0
-  ecartTeinte: 60 //   la teinte de départ, invisible sur un gris, est à 60° au moins de la bonne
+  ecartFond: 10, //    et il se détache du gris de l'écran
+  ecartTeinte: 60, //  la teinte de départ, invisible sur un gris, est à 60° au moins de la bonne
+  ecartSosie: 10, //   un essai plus proche d'une autre nuance lui « ressemble » en dessous de cet écart
+  // Où écrire ces mots le long du curseur de teinte, en degrés : là où se trouvent les familles du catalogue
+  teintes: { rouge: 0, jaune: 55, vert: 115, bleu: 210, violet: 280, rose: 330 }
 };
 
 // Trier : différence minimale entre deux nuances qui se suivent dans l'ordre attendu.
@@ -76,7 +86,7 @@ export const TRIER = {
   teinte: { facile: 30, moyen: 20 }, //                     teinte OKLCH, en degrés ; plus serré, l'ordre se discute
   clarteMixte: { facile: 0.15 }, // entre familles, une couleur vive paraît plus claire qu'elle n'est : écart plus grand
   chromaTeinte: 0.09, //   en dessous, la teinte se voit mal
-  arcTeinte: 200, //       au-delà, on ne sait plus par où passer
+  arcTeinte: 180, //       au-delà d'un demi-tour, l'autre chemin serait plus court
   familles: ['rouges', 'roses', 'oranges', 'jaunes', 'verts', 'bleus', 'violets'] // pour le tri par teinte
 };
 

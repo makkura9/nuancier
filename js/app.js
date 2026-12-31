@@ -13,7 +13,7 @@ import { lire } from './memoire.js';
 import { surveillerLaVersion } from './mise-a-jour.js';
 import { hexVersOklch } from './moteur/couleur.js';
 import { creerGenerateur } from './moteur/questions.js';
-import { CATALOGUE } from './reglages.js';
+import { CATALOGUE, FOND } from './reglages.js';
 
 const ECRANS = [
   [/^\/$/, accueil],
@@ -34,7 +34,7 @@ const ONGLETS = [
 ];
 
 // Couleur de la barre du navigateur, accordée au fond de l'écran : toujours un gris neutre.
-const FONDS = { clair: '#f2f2f2', gris: '#b4b4b4' };
+const FONDS = { clair: '#f2f2f2', gris: FOND };
 
 const zone = document.getElementById('ecran');
 const barre = document.getElementById('onglets');

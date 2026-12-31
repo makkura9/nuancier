@@ -60,11 +60,15 @@ export const carte = (nuance, adresse) =>
 export const couleursAToucher = (nuances, repondre) =>
   el('div', { class: 'couleurs' }, ...nuances.map((n, i) => el('button', { type: 'button', class: 'couleur', fond: n.hex, 'aria-label': `Couleur ${i + 1} sur ${nuances.length}`, onclick: () => repondre(n.id) })));
 
+/** Un aplat, son nom et une légende. */
+export const figure = (nuance, legende = '', classe = null) =>
+  el('figure', { class: classe }, el('div', { class: 'aplat', fond: nuance.hex }), el('figcaption', {}, el('strong', {}, nuance.nom), legende && el('span', {}, legende)));
+
 /** Deux aplats qui se touchent : le plus simple pour voir ce qui les distingue. */
-export function faceAFace(a, b, legendes) {
-  const cote = (nuance, legende) => el('figure', {}, el('div', { class: 'aplat', fond: nuance.hex }), el('figcaption', {}, el('strong', {}, nuance.nom), el('span', {}, legende)));
-  return el('div', { class: 'face-a-face' }, cote(a, legendes[0]), cote(b, legendes[1]));
-}
+export const faceAFace = (a, b, legendes) => el('div', { class: 'face-a-face' }, figure(a, legendes[0]), figure(b, legendes[1]));
+
+/** Des couleurs qui se touchent, dans un petit rectangle. */
+export const bandeau = (couleurs) => el('span', { class: 'bandeau' }, ...couleurs.map((c) => el('span', { class: 'aplat', fond: c })));
 
 /** La pastille d'une famille dans les menus. */
 export const pastilleDeFamille = ({ parId }, famille) => el('span', { class: 'pastille', fond: parId.get(EMBLEMES[famille]).hex });

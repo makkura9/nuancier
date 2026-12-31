@@ -3,8 +3,8 @@
 // Aucun affichage ici : une question est un petit objet, où les nuances sont désignées par leur identifiant.
 // Chaque fonction rend une question, ou null si les nuances ouvertes ne le permettent pas.
 
-import { CATALOGUE, ECARTS, INTRUS, NIVEAUX, PIEGES, QUIZ, RECREER, SOURCES, TRIER } from '../reglages.js';
-import { ecart, ecartLab, hexVersLab, hexVersOklch, hexVersTsl, tslVersHex } from './couleur.js';
+import { CATALOGUE, ECARTS, FOND, INTRUS, NIVEAUX, PARTIE, PIEGES, QUIZ, RECREER, SOURCES, TRIER } from '../reglages.js';
+import { ecartLab, hexVersLab, hexVersOklch, hexVersTsl, tslVersHex } from './couleur.js';
 
 export const EXERCICES = ['quiz', 'duel', 'recreer', 'trier', 'intrus'];
 
@@ -25,10 +25,13 @@ export const admiseAuDifficile = ({ statut, ecartSources }) =>
 /** Score de « Recréer la couleur », de 0 à 100. */
 export const scoreDeLEcart = (e) => Math.max(0, Math.round(100 - RECREER.penalite * e));
 
+/** Les nuances qu'une question a fait travailler. */
+const sujetsDe = ({ exercice, cible, choix, ordre }) => ordre ?? (exercice === 'intrus' ? choix : [cible]);
+
 const GRIS_DE_DEPART = Array.from({ length: 81 }, (_, i) => {
   const luminosite = 10 + i;
   return { luminosite, lab: hexVersLab(tslVersHex({ teinte: 0, saturation: 0, luminosite })) };
-});
+}).filter(({ lab }) => ecartLab(lab, hexVersLab(FOND)) >= RECREER.ecartFond);
 
 /** Plus une nuance est proche de la bonne réponse, plus elle trompe. */
 const attrait = (e) => (ECARTS.moyen / e) ** PIEGES.proximite;
@@ -45,7 +48,11 @@ function compterSuites({ liste, debuts = liste.length, peutFinir = () => true },
   // nombre[k][i] : combien de suites de k nuances commencent par liste[i]
   const nombre = [[], liste.map((f) => (peutFinir(f) ? 1 : 0))];
   for (let k = 2; k <= TRIER.nuances; k++) {
-    nombre[k] = liste.map((a, i) => liste.reduce((n, b, j) => (j > i && peutSuivre(a, b) ? n + nombre[k - 1][j] : n), 0));
+    nombre[k] = liste.map((a, i) => {
+      let n = 0;
+      for (let j = i + 1; j < liste.length; j++) if (nombre[k - 1][j] > 0 && peutSuivre(a, liste[j])) n += nombre[k - 1][j];
+      return n;
+    });
   }
   const parDebut = nombre[TRIER.nuances].slice(0, debuts);
   return { liste, nombre, parDebut, peutSuivre, total: parDebut.reduce((s, n) => s + n, 0) };
@@ -54,7 +61,10 @@ function compterSuites({ liste, debuts = liste.length, peutFinir = () => true },
 const sommeDes = (paquets) => paquets.reduce((s, p) => s + p.total, 0);
 
 export function creerGenerateur(nuances, hasard = Math.random) {
-  const fiches = nuances.map((n, rang) => ({ ...n, rang, lab: hexVersLab(n.hex), oklch: hexVersOklch(n.hex) }));
+  const fiches = nuances.map((n, rang) => {
+    const lab = hexVersLab(n.hex);
+    return { ...n, rang, lab, teinteLab: teinteLab(lab), oklch: hexVersOklch(n.hex) };
+  });
   const parId = new Map(fiches.map((f) => [f.id, f]));
   const ecarts = fiches.map((a) => fiches.map((b) => ecartLab(a.lab, b.lab)));
   const distance = (a, b) => ecarts[a.rang][b.rang];
@@ -90,21 +100,46 @@ export function creerGenerateur(nuances, hasard = Math.random) {
 
   // --- Nuances disponibles ------------------------------------------------------------------------------------
 
-  function verifier({ paliers = CATALOGUE.paliers, niveau = 'facile', famille = null, cible = null, eviter = [] } = {}) {
+  /** « posees » : les questions déjà posées dans cette partie, pour ne pas les refaire. */
+  function verifier({ paliers = CATALOGUE.paliers, niveau = 'facile', famille = null, cible = null, posees = [] } = {}) {
     if (!Number.isInteger(paliers) || paliers < 1 || paliers > CATALOGUE.paliers) throw new Error(`Nombre de paliers invalide : ${paliers}`);
     if (!NIVEAUX.includes(niveau)) throw new Error(`Niveau inconnu : ${niveau}`);
     if (famille !== null && !CATALOGUE.familles.includes(famille)) throw new Error(`Famille inconnue : ${famille}`);
     if (cible !== null && !parId.has(cible)) throw new Error(`Nuance inconnue : ${cible}`);
-    return { paliers, niveau, famille, cible, eviter };
+    return { paliers, niveau, famille, cible, posees };
   }
 
   const ouvertes = (paliers, niveau) =>
     fiches.filter((f) => f.palier <= paliers && (niveau !== 'difficile' || admiseAuDifficile(f)));
 
-  /** Les nuances à faire trouver, dans un ordre au hasard. Celles « à éviter », déjà demandées, passent en dernier. */
-  function ciblesPossibles(groupe, { famille, cible, eviter }) {
-    const cibles = melanger(groupe.filter((f) => (cible === null || f.id === cible) && (famille === null || f.famille === famille)));
-    return [...cibles.filter((f) => !eviter.includes(f.id)), ...cibles.filter((f) => eviter.includes(f.id))];
+  /** Combien de fois chaque nuance a-t-elle déjà travaillé ? */
+  function compterLesVues(posees) {
+    const vues = new Map();
+    for (const id of posees.flatMap(sujetsDe)) vues.set(id, (vues.get(id) ?? 0) + 1);
+    return (id) => vues.get(id) ?? 0;
+  }
+
+  /** Les nuances à faire trouver : les moins vues d'abord, et au hasard entre elles. */
+  function ciblesPossibles(groupe, { famille, cible, posees }) {
+    const vues = compterLesVues(posees);
+    const cibles = groupe.filter((f) => (cible === null || f.id === cible) && (famille === null || f.famille === famille));
+    return melanger(cibles).sort((a, b) => vues(a.id) - vues(b.id));
+  }
+
+  /** Tire plusieurs questions et garde la plus neuve : jamais posée si possible, et avec les nuances les moins vues. */
+  function laPlusNeuve(tirerUne, posees) {
+    const vues = compterLesVues(posees);
+    const cle = (q) => [...sujetsDe(q)].sort().join();
+    const dejaPosees = new Set(posees.map(cle));
+    let meilleure = null;
+    let usure = Infinity;
+    for (let i = 0; i < PARTIE.tirages && usure > 0; i++) {
+      const q = tirerUne();
+      if (q === null) return null;
+      const u = sujetsDe(q).reduce((s, id) => s + vues(id), 0) + (dejaPosees.has(cle(q)) ? 1000 : 0);
+      if (u < usure) [meilleure, usure] = [q, u];
+    }
+    return meilleure;
   }
 
   // --- Quiz ---------------------------------------------------------------------------------------------------
@@ -199,7 +234,7 @@ export function creerGenerateur(nuances, hasard = Math.random) {
     // Sur un gris, la teinte ne se voit pas. On la place loin de la bonne, pour ne pas aider sans le dire.
     const detour = RECREER.ecartTeinte + hasard() * (360 - 2 * RECREER.ecartTeinte);
     const teinte = Math.round(hexVersTsl(c.hex).teinte + detour) % 360;
-    return { exercice: 'recreer', cible: c.id, cibleVisible, depart: { teinte, saturation: 0, luminosite } };
+    return { exercice: 'recreer', paliers: demande.paliers, cible: c.id, cibleVisible, depart: { teinte, saturation: 0, luminosite } };
   }
 
   // --- Trier --------------------------------------------------------------------------------------------------
@@ -215,8 +250,9 @@ export function creerGenerateur(nuances, hasard = Math.random) {
     a.oklch.l - b.oklch.l >= seuil && a.lab[0] - b.lab[0] >= 60 * seuil && opposables(a, b);
 
   const suitEnTeinte = (seuil) => (a, b) => {
-    const contreMesure = avance(teinteLab(a.lab), teinteLab(b.lab));
-    return avance(a.oklch.h, b.oklch.h) >= seuil && contreMesure >= seuil / 2 && contreMesure < 180 && opposables(a, b);
+    if (avance(a.oklch.h, b.oklch.h) < seuil) return false;
+    const contreMesure = avance(a.teinteLab, b.teinteLab);
+    return contreMesure >= seuil / 2 && contreMesure < 180 && opposables(a, b);
   };
 
   /** De la plus claire à la plus sombre. */
@@ -245,19 +281,27 @@ export function creerGenerateur(nuances, hasard = Math.random) {
     return nombre > 0 ? { critere, famille, paquets, tropFacile, nombre } : null;
   }
 
-  function gisementsDeTri(paliers, niveau, famille, critere) {
-    return memoriser(['trier', paliers, niveau, famille, critere].join('|'), () => {
-      const groupe = ouvertes(paliers, niveau);
-      const liste = [];
-      if (critere !== 'teinte') {
-        for (const f of famille ? [famille] : CATALOGUE.familles) {
-          liste.push(gisement('clarte', f, groupe.filter((x) => x.famille === f), niveau, TRIER.clarte));
-        }
-        if (!famille) liste.push(gisement('clarte', null, groupe, niveau, TRIER.clarteMixte));
-      }
-      if (critere !== 'clarte' && !famille) liste.push(gisement('teinte', null, groupe, niveau, TRIER.teinte));
-      return liste.filter((g) => g !== null);
-    });
+  /**
+   * Les ensembles où puiser, pour chaque critère, sous forme de fonctions : fouiller tout le catalogue prend du temps
+   * sur un téléphone, on ne le fait que pour ceux dont on a besoin.
+   */
+  function gisementsDeTri(paliers, niveau, famille) {
+    const fouiller = (critere, f, seuils) => () =>
+      memoriser(['trier', paliers, niveau, critere, f].join('|'), () =>
+        gisement(critere, f, ouvertes(paliers, niveau).filter((x) => f === null || x.famille === f), niveau, seuils));
+    const parFamille = (famille ? [famille] : CATALOGUE.familles).map((f) => fouiller('clarte', f, TRIER.clarte));
+    return famille
+      ? { clarte: parFamille, teinte: [] }
+      : { clarte: [...parFamille, fouiller('clarte', null, TRIER.clarteMixte)], teinte: [fouiller('teinte', null, TRIER.teinte)] };
+  }
+
+  /** Le premier résultat qui n'est pas null. */
+  function premier(fonctions) {
+    for (const f of fonctions) {
+      const resultat = f();
+      if (resultat !== null) return resultat;
+    }
+    return null;
   }
 
   /** Tire une suite au hasard, toutes ayant la même chance. */
@@ -273,12 +317,17 @@ export function creerGenerateur(nuances, hasard = Math.random) {
 
   /** Remettre 5 nuances dans l'ordre, par clarté ou par teinte. */
   function trier({ critere = null, ...options } = {}) {
-    const { paliers, niveau, famille } = verifier(options);
-    const possibles = gisementsDeTri(paliers, niveau, famille, critere);
-    if (possibles.length === 0) return null;
+    const { paliers, niveau, famille, posees } = verifier(options);
+    return laPlusNeuve(() => unTri(paliers, niveau, famille, critere), posees);
+  }
+
+  function unTri(paliers, niveau, famille, critere) {
+    const gisements = gisementsDeTri(paliers, niveau, famille);
     // D'abord le critère, puis l'ensemble : sinon la clarté, qui en a jusqu'à 11, écraserait la teinte.
-    const criterePris = tirer([...new Set(possibles.map((g) => g.critere))]);
-    const g = tirer(possibles.filter((x) => x.critere === criterePris));
+    const criteres = critere ? [critere] : melanger(['clarte', 'teinte']);
+    const g = premier(criteres.map((c) => () => premier(melanger(gisements[c]))));
+    if (g === null) return null;
+    const criterePris = g.critere;
     let suite;
     do suite = tirerSuite(g.paquets);
     while (g.tropFacile && suite.every((f, i) => i === 0 || g.tropFacile(suite[i - 1], f)));
@@ -307,63 +356,72 @@ export function creerGenerateur(nuances, hasard = Math.random) {
   /** Distance entre une nuance et la plus proche des autres. */
   const isolement = (f, autres) => Math.min(...autres.map((x) => distance(f, x)));
 
-  /** Pour chaque famille, les trios possibles et les intrus qui se détachent nettement de chacun. */
-  function triosAvecIntrus(paliers, niveau) {
-    return memoriser(`intrus|${paliers}|${niveau}`, () => {
-      const groupe = ouvertes(paliers, niveau);
-      const resultat = new Map();
-      for (const famille of CATALOGUE.familles) {
-        const membres = groupe.filter((f) => f.famille === famille);
-        const etrangeres = groupe.filter((f) => f.famille !== famille && !ressembleA(f, famille));
-        const trios = [];
-        for (let i = 0; i < membres.length; i++) {
-          for (let j = i + 1; j < membres.length; j++) {
-            for (let k = j + 1; k < membres.length; k++) {
-              const trio = [membres[i], membres[j], membres[k]];
-              const isolements = trio.map((t) => isolement(t, trio.filter((x) => x !== t)));
-              if (Math.min(...isolements) < ECARTS.voisines) continue;
-              const exige = INTRUS.marge * Math.max(...isolements);
-              const intrus = etrangeres
-                .map((f) => ({ f, plusProche: isolement(f, trio) }))
-                .filter(({ f, plusProche }) => plusProche >= exige && niveauDeLEcart(plusProche) === niveau && !trio.some((t) => ressembleA(t, f.famille)));
-              if (intrus.length > 0) trios.push({ trio, intrus });
-            }
-          }
+  /** Les trios d'une famille, un par un, avec les intrus qui se détachent nettement de chacun. */
+  function* chercherLesTrios(paliers, niveau, famille) {
+    const groupe = ouvertes(paliers, niveau);
+    const membres = groupe.filter((f) => f.famille === famille);
+    const etrangeres = groupe.filter((f) => f.famille !== famille && !ressembleA(f, famille));
+    for (let i = 0; i < membres.length; i++) {
+      for (let j = i + 1; j < membres.length; j++) {
+        for (let k = j + 1; k < membres.length; k++) {
+          const trio = [membres[i], membres[j], membres[k]];
+          const isolements = trio.map((t) => isolement(t, trio.filter((x) => x !== t)));
+          if (Math.min(...isolements) < ECARTS.voisines) continue;
+          const exige = INTRUS.marge * Math.max(...isolements);
+          const intrus = etrangeres
+            .map((f) => ({ f, plusProche: isolement(f, trio) }))
+            .filter(({ f, plusProche }) => plusProche >= exige && niveauDeLEcart(plusProche) === niveau && !trio.some((t) => ressembleA(t, f.famille)));
+          if (intrus.length > 0) yield { trio, intrus };
         }
-        if (trios.length > 0) resultat.set(famille, trios);
       }
-      return resultat;
-    });
+    }
   }
 
   /** Quatre couleurs, dont une d'une autre famille. */
   function intrus(options = {}) {
-    const { paliers, niveau, famille } = verifier(options);
-    const possibles = triosAvecIntrus(paliers, niveau);
-    const f = famille ?? tirer([...possibles.keys()]);
-    if (!possibles.has(f)) return null;
-    const { trio, intrus: candidates } = tirer(possibles.get(f));
-    const seul = tirerSelonPoids(candidates, (x) => attrait(x.plusProche)).f;
-    return { exercice: 'intrus', niveau, famille: f, cible: seul.id, choix: melanger([seul, ...trio]).map((x) => x.id) };
+    const { paliers, niveau, famille, posees } = verifier(options);
+    return laPlusNeuve(() => unIntrus(paliers, niveau, famille), posees);
+  }
+
+  function unIntrus(paliers, niveau, famille) {
+    for (const f of famille ? [famille] : melanger(CATALOGUE.familles)) {
+      const trios = memoriser(['intrus', paliers, niveau, f].join('|'), () => [...chercherLesTrios(paliers, niveau, f)]);
+      if (trios.length === 0) continue;
+      const { trio, intrus: candidates } = tirer(trios);
+      const seul = tirerSelonPoids(candidates, (x) => attrait(x.plusProche)).f;
+      return { exercice: 'intrus', niveau, famille: f, cible: seul.id, choix: melanger([seul, ...trio]).map((x) => x.id) };
+    }
+    return null;
   }
 
   // --- Correction ---------------------------------------------------------------------------------------------
 
   /**
    * Corrige une réponse. Quiz, duel et intrus : un identifiant. Trier : les identifiants dans l'ordre proposé.
-   * Recréer : un code couleur. « comparee » est la nuance à montrer à côté de la bonne.
+   * Recréer : un code couleur. « comparee » est la nuance à montrer à côté de la bonne ; pour Recréer, celle que
+   * l'essai imite sans le vouloir, ou null.
+   * « comparees », pour un tri : deux nuances à expliquer, dans le bon ordre. Celles que le joueur a inversées,
+   * ou bien, s'il a tout juste, les deux plus difficiles à départager.
    */
   function corriger(question, reponse) {
     if (question.exercice === 'recreer') {
-      const e = ecart(parId.get(question.cible).hex, reponse);
-      const score = scoreDeLEcart(e);
-      return { juste: score >= RECREER.reussite, score, ecart: e };
+      const essai = hexVersLab(reponse);
+      const ecartDe = (f) => ecartLab(essai, f.lab);
+      const enJeu = fiches.filter((f) => f.palier <= question.paliers);
+      const sosie = enJeu.reduce((a, b) => (ecartDe(b) < ecartDe(a) ? b : a));
+      const imite = sosie.id !== question.cible && ecartDe(sosie) < RECREER.ecartSosie;
+      const score = scoreDeLEcart(ecartDe(parId.get(question.cible)));
+      return { juste: score >= RECREER.reussite, score, comparee: imite ? sosie.id : null };
     }
     if (question.exercice === 'trier') {
-      const bienPlacees = question.ordre.filter((id, i) => reponse[i] === id).length;
-      const rang = (id) => question.ordre.indexOf(id);
-      const i = reponse.findIndex((id, k) => k > 0 && rang(id) < rang(reponse[k - 1]));
-      return { juste: bienPlacees === question.ordre.length, bienPlacees, inversion: i > 0 ? [reponse[i], reponse[i - 1]] : null };
+      const { ordre, critere } = question;
+      const bienPlacees = ordre.filter((id, i) => reponse[i] === id).length;
+      const i = reponse.findIndex((id, k) => k > 0 && ordre.indexOf(id) < ordre.indexOf(reponse[k - 1]));
+      if (i > 0) return { juste: false, bienPlacees, comparees: [reponse[i], reponse[i - 1]] };
+      const marche = ([a, b]) => (critere === 'clarte' ? Math.abs(a.oklch.l - b.oklch.l) : Math.min(avance(a.oklch.h, b.oklch.h), avance(b.oklch.h, a.oklch.h)));
+      const marches = ordre.slice(1).map((id, k) => [parId.get(ordre[k]), parId.get(id)]);
+      const laPlusPetite = marches.reduce((x, y) => (marche(y) < marche(x) ? y : x));
+      return { juste: true, bienPlacees, comparees: laPlusPetite.map((f) => f.id) };
     }
     const cible = parId.get(question.cible);
     const autres = question.choix.filter((id) => id !== question.cible).map((id) => parId.get(id));
@@ -377,8 +435,9 @@ export function creerGenerateur(nuances, hasard = Math.random) {
   /**
    * Combien de questions différentes ce choix offre-t-il ? Quiz et recréer : le nombre de nuances à trouver.
    * Duel : le nombre de face-à-face. Trier et intrus : le nombre d'ensembles.
+   * « assez » : on s'arrête de compter dès ce nombre atteint.
    */
-  function combien(exercice, { critere = null, ...options } = {}) {
+  function combien(exercice, { critere = null, assez = Infinity, ...options } = {}) {
     const { paliers, niveau, famille } = verifier(options);
     const groupe = ouvertes(paliers, exercice === 'recreer' ? undefined : niveau);
     const cibles = groupe.filter((f) => famille === null || f.famille === famille);
@@ -386,11 +445,24 @@ export function creerGenerateur(nuances, hasard = Math.random) {
       quiz: () => cibles.filter((c) => mauvaisesReponses(c, groupe, niveau, famille, (liste) => liste)).length,
       duel: () => cibles.reduce((n, c) => n + rivalesDe(c, groupe, niveau).length, 0),
       recreer: () => cibles.length,
-      trier: () => gisementsDeTri(paliers, niveau, famille, critere).reduce((n, g) => n + g.nombre, 0),
+      trier: () => {
+        const gisements = gisementsDeTri(paliers, niveau, famille);
+        let n = 0;
+        for (const fouiller of critere ? gisements[critere] : [...gisements.clarte, ...gisements.teinte]) {
+          if (n < assez) n += fouiller()?.nombre ?? 0;
+        }
+        return n;
+      },
       intrus: () => {
-        const parFamille = triosAvecIntrus(paliers, niveau);
-        const trios = famille ? (parFamille.get(famille) ?? []) : [...parFamille.values()].flat();
-        return trios.reduce((n, t) => n + t.intrus.length, 0);
+        let n = 0;
+        for (const f of famille ? [famille] : CATALOGUE.familles) {
+          if (n >= assez) break;
+          for (const { intrus: candidates } of chercherLesTrios(paliers, niveau, f)) {
+            n += candidates.length;
+            if (n >= assez) break;
+          }
+        }
+        return n;
       }
     };
     return compter[exercice]();

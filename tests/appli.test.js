@@ -6,7 +6,7 @@ import { posix } from 'node:path';
 import test from 'node:test';
 import { insecables } from '../js/interface.js';
 import { ecart } from '../js/moteur/couleur.js';
-import { CATALOGUE, ECARTS, EMBLEMES } from '../js/reglages.js';
+import { CATALOGUE, ECARTS, EMBLEMES, FOND } from '../js/reglages.js';
 import { DATE, VERSION } from '../js/version.js';
 import { fichiersDeLAppli } from '../outils/version.js';
 
@@ -75,15 +75,17 @@ test('nuances en aplats : ni dégradé, ni filtre, ni mélange', () => {
   assert.doesNotMatch(style, /gradient\(|filter\s*:|blend-mode|mask/);
   const regles = [...style.matchAll(/([^{}]+)\{([^{}]*)\}/g)];
   for (const [, selecteur, corps] of regles) {
-    if (!/\.(aplat|couleur|sujet)\b/.test(selecteur) || /:hover/.test(selecteur)) continue;
-    assert.doesNotMatch(corps, /opacity|shadow|border(?!-radius|: 0;)|outline/, selecteur.trim());
+    if (!/\.(aplat|couleur|sujet|bande|prise)\b/.test(selecteur) || /:hover/.test(selecteur)) continue;
+    // D'une bordure, on ne garde que l'arrondi des coins.
+    assert.doesNotMatch(corps, /opacity|shadow|border(?!(?:-[a-z]+)*-radius|: 0;)|outline/, selecteur.trim());
   }
 });
 
 test('aucune nuance ne se confond avec le fond des exercices', async () => {
-  const [, fond] = style.match(/--gris: (#[0-9a-f]{6});/);
-  assert.match(await lire('js/app.js'), new RegExp(`gris: '${fond}'`));
-  for (const n of nuances) assert.ok(ecart(n.hex, fond) >= ECARTS.voisines, `${n.nom} : ${ecart(n.hex, fond)}`);
+  // Le même gris dans les réglages, dans la feuille de style et dans la barre du navigateur
+  assert.equal(style.match(/--gris: (#[0-9a-f]{6});/)[1], FOND);
+  assert.match(await lire('js/app.js'), /gris: FOND\b/);
+  for (const n of nuances) assert.ok(ecart(n.hex, FOND) >= ECARTS.voisines, `${n.nom} : ${ecart(n.hex, FOND)}`);
 });
 
 test('chaque famille a son emblème', () => {

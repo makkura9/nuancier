@@ -128,6 +128,17 @@ main:focus {
   border-radius: 50%;
 }
 
+/* Des couleurs qui se touchent, dans un petit rectangle. */
+.bandeau {
+  display: flex;
+  overflow: hidden;
+  border-radius: 0.6rem;
+}
+
+.bandeau .aplat {
+  flex: 1;
+}
+
 .icone {
   flex: none;
   width: 1.5rem;
@@ -292,14 +303,15 @@ body[data-ambiance='gris'] #onglets {
 .pied {
   position: sticky;
   bottom: 0;
-  margin-top: auto;
-  padding-block: 0.75rem calc(1rem + env(safe-area-inset-bottom));
+  margin: auto calc(-1 * var(--marge)) 0;
+  padding: 0.75rem var(--marge) calc(1rem + env(safe-area-inset-bottom));
   background: var(--fond);
 }
 
+/* La barre des onglets mesure 3,8 rem : le pied passe un peu dessous, pour ne rien laisser voir entre les deux. */
 body[data-onglets] .pied {
-  bottom: calc(4rem + env(safe-area-inset-bottom));
-  padding-bottom: 0.75rem;
+  bottom: calc(3.7rem + env(safe-area-inset-bottom));
+  padding-bottom: 1rem;
 }
 
 /* --- Accueil et conseils ------------------------------------------------------------------------------------- */
@@ -408,6 +420,10 @@ body[data-onglets] .pied {
 
 .familles .option {
   flex: 0 1 auto;
+}
+
+.exercices .option {
+  flex-basis: 30%;
 }
 
 .option input {
@@ -557,6 +573,208 @@ body[data-onglets] .pied {
   }
 }
 
+/* --- Recréer la couleur ---------------------------------------------------------------------------------------- */
+
+.recreer {
+  grid-template-rows: auto 1fr auto auto;
+  gap: 1rem;
+  padding-bottom: 0;
+}
+
+.essai {
+  display: grid;
+}
+
+.essai .aplat {
+  min-height: min(8rem, 16dvh);
+  border-radius: var(--rayon);
+}
+
+.essai.a-cote {
+  grid-template: auto 1fr / 1fr 1fr;
+  row-gap: 0.25rem;
+  font-size: 0.9375rem;
+}
+
+.a-cote .aplat:nth-child(3) {
+  border-radius: var(--rayon) 0 0 var(--rayon);
+}
+
+.a-cote .aplat:nth-child(4) {
+  border-radius: 0 var(--rayon) var(--rayon) 0;
+}
+
+/* En retrait des bords de l'écran : là, un doigt qui glisse déclenche le geste « retour » du téléphone. */
+.curseurs {
+  padding-inline: 1rem;
+}
+
+/* Taille de texte limitée par la largeur : agrandis, les trois mots d'un curseur ne tiendraient plus sur une ligne. */
+.curseur {
+  padding-block: 0.3rem;
+  font-size: min(0.9375rem, 4.6vw);
+  line-height: 1.3;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: pointer;
+}
+
+.curseur-noms {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+}
+
+.curseur-noms span:last-child {
+  text-align: right;
+}
+
+/* Le conseil et les mots occupent la même place : passer de l'un à l'autre ne déplace rien sous le doigt. */
+.curseur-mots {
+  display: grid;
+  text-align: center;
+}
+
+.curseur-mots > * {
+  grid-area: 1 / 1;
+}
+
+.recreer[data-gris] .mots,
+.recreer:not([data-gris]) .conseil-teinte {
+  visibility: hidden;
+}
+
+.mots {
+  position: relative;
+  margin-inline: 1rem;
+  font-size: min(0.8125rem, 3.4vw); /* sur un écran étroit, « rouge » et « jaune » se toucheraient */
+}
+
+.mots span {
+  position: absolute;
+  left: calc(var(--place) * 100%);
+  transform: translateX(-50%);
+}
+
+.curseur input {
+  display: block;
+  width: 100%;
+  height: 2rem;
+  margin: 0;
+  background: none;
+  outline: none;
+  appearance: none;
+  pointer-events: none;
+}
+
+.curseur input::-webkit-slider-runnable-track {
+  height: 0.25rem;
+  border-radius: 0.125rem;
+  background: #5f5f5f;
+}
+
+.curseur input::-moz-range-track {
+  height: 0.25rem;
+  border-radius: 0.125rem;
+  background: #5f5f5f;
+}
+
+.curseur input::-webkit-slider-thumb {
+  width: 2rem;
+  height: 2rem;
+  margin-top: -0.875rem;
+  border-radius: 50%;
+  background: var(--encre);
+  appearance: none;
+}
+
+.curseur input::-moz-range-thumb {
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--encre);
+}
+
+.curseur input:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid var(--encre);
+  outline-offset: 3px;
+}
+
+.curseur input:focus-visible::-moz-range-thumb {
+  outline: 3px solid var(--encre);
+  outline-offset: 3px;
+}
+
+/* --- Trier ------------------------------------------------------------------------------------------------------ */
+
+.trier {
+  grid-template-rows: auto minmax(17.5rem, 1fr) auto auto; /* des bandes de 44 px au moins */
+  gap: 0.75rem;
+  padding-bottom: 0;
+}
+
+.trier h1 {
+  font-size: min(1.625rem, 8vw);
+}
+
+.trier .aide {
+  text-align: center;
+}
+
+.rangement {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.35rem;
+  color: var(--encre-2);
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+.bandes {
+  position: relative;
+}
+
+.bande {
+  position: absolute;
+  top: calc(var(--rang) * 20%);
+  left: 0.75rem;
+  width: calc(100% - 1.5rem);
+  height: 20%;
+  padding: 0;
+  border: 0;
+  transition: top 0.18s;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  cursor: grab;
+}
+
+.bande[data-rang='0'] {
+  border-radius: var(--rayon) var(--rayon) 0 0;
+}
+
+.bande[data-rang='4'] {
+  border-radius: 0 0 var(--rayon) var(--rayon);
+}
+
+/* Prise en main, une bande dépasse des autres : ni ombre ni contour, qui changeraient sa couleur à l'œil. */
+.bande.prise {
+  z-index: 1;
+  left: 0;
+  width: 100%;
+  border-radius: 0.75rem;
+}
+
+.bande.prise:active {
+  transition: none;
+  cursor: grabbing;
+}
+
+.bande:focus-visible {
+  z-index: 2;
+}
+
 /* --- Correction ---------------------------------------------------------------------------------------------- */
 
 .correction {
@@ -577,6 +795,17 @@ body[data-onglets] .pied {
   stroke-width: 3;
 }
 
+.note-obtenue {
+  margin-left: auto;
+  font-weight: 500;
+  font-size: 1.125rem;
+  letter-spacing: 0;
+}
+
+.note-obtenue strong {
+  font-size: min(2.125rem, 11vw);
+}
+
 .face-a-face {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -594,18 +823,113 @@ body[data-onglets] .pied {
   border-radius: 0 var(--rayon) var(--rayon) 0;
 }
 
-.face-a-face figcaption {
+figcaption {
   padding: 0.5rem 0.5rem 0 0;
   line-height: 1.3;
 }
 
-.face-a-face figcaption > * {
+figcaption > * {
   display: block;
 }
 
-.face-a-face figcaption span {
+figcaption span {
   color: var(--encre-2);
   font-size: 0.9375rem;
+}
+
+/* L'intrus sur toute la largeur, et sa légende au-dessus : ses trois voisines le touchent. */
+.intrus-et-famille {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.intrus-et-famille figure:not(.a-part) {
+  font-size: min(1.0625rem, 4.4vw);
+  overflow-wrap: anywhere;
+}
+
+.intrus-et-famille .aplat {
+  height: clamp(5rem, 14dvh, 9rem);
+}
+
+.intrus-et-famille .a-part {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column-reverse;
+}
+
+.a-part figcaption {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0 0 0.4rem;
+}
+
+.a-part .aplat {
+  border-radius: var(--rayon) var(--rayon) 0 0;
+}
+
+.intrus-et-famille figure:nth-child(2) .aplat {
+  border-bottom-left-radius: var(--rayon);
+}
+
+.intrus-et-famille figure:last-child .aplat {
+  border-bottom-right-radius: var(--rayon);
+}
+
+.tri-corrige {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.6fr;
+  line-height: 1.25;
+}
+
+.tri-corrige > span:not(.aplat) {
+  align-self: end;
+  padding-bottom: 0.3rem;
+  color: var(--encre-2);
+  font-size: 0.9375rem;
+}
+
+.tri-corrige .aplat {
+  min-height: clamp(2.5rem, 6.5dvh, 4rem);
+}
+
+.tri-corrige strong {
+  align-self: center;
+  padding-left: 0.75rem;
+}
+
+.tri-corrige.juste {
+  grid-template-columns: 1fr 1fr;
+}
+
+/* Les coins du rectangle formé par les aplats */
+.tri-corrige .aplat:nth-child(4) {
+  border-top-left-radius: var(--rayon);
+}
+
+.tri-corrige .aplat:nth-child(5) {
+  border-top-right-radius: var(--rayon);
+}
+
+.tri-corrige .aplat:nth-child(16) {
+  border-bottom-left-radius: var(--rayon);
+}
+
+.tri-corrige .aplat:nth-child(17) {
+  border-bottom-right-radius: var(--rayon);
+}
+
+.tri-corrige.juste .aplat {
+  border-radius: 0;
+}
+
+.tri-corrige.juste .aplat:nth-child(1) {
+  border-radius: var(--rayon) var(--rayon) 0 0;
+}
+
+.tri-corrige.juste .aplat:nth-child(9) {
+  border-radius: 0 0 var(--rayon) var(--rayon);
 }
 
 .explication {
@@ -655,9 +979,8 @@ body[data-onglets] .pied {
   text-decoration: none;
 }
 
-.palette .aplat {
+.palette .bandeau {
   height: 4rem;
-  border-radius: 0.6rem;
 }
 
 .palette-nom {
@@ -668,13 +991,19 @@ body[data-onglets] .pied {
   line-height: 1.25;
 }
 
+.palette small {
+  display: block;
+  color: var(--encre-2);
+  font-size: inherit;
+}
+
 .palette .icone {
   width: 1.1rem;
   height: 1.1rem;
   stroke-width: 3;
 }
 
-.confusions a {
+.a-revoir a {
   display: flex;
   align-items: center;
   gap: 0.75rem;
@@ -683,37 +1012,21 @@ body[data-onglets] .pied {
   text-decoration: none;
 }
 
-.confusions a > span:nth-child(2) {
+.a-revoir a > span:nth-child(2) {
   flex: 1;
   display: grid;
   line-height: 1.3;
 }
 
-.confusions small {
+.a-revoir small {
   color: var(--encre-2);
   font-size: 0.9375rem;
 }
 
-.duo {
+.a-revoir .bandeau {
   flex: none;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-
-.confusions .duo {
   width: 4.5rem;
-}
-
-.confusions .aplat {
   height: 2.5rem;
-}
-
-.duo .aplat:first-child {
-  border-radius: 0.5rem 0 0 0.5rem;
-}
-
-.duo .aplat:last-child {
-  border-radius: 0 0.5rem 0.5rem 0;
 }
 
 /* --- Nuancier ------------------------------------------------------------------------------------------------- */
@@ -848,7 +1161,7 @@ body[data-onglets] .pied {
   text-decoration: none;
 }
 
-.proches .aplat {
+.proches .bandeau {
   height: 4.5rem;
 }
 

@@ -151,7 +151,7 @@ nuancier/
 │   │   ├── jeu.js           points, niveaux, badges, paliers, série       phase 5
 │   │   └── sauvegarde.js    lecture, écriture, export, import             phase 5
 │   ├── ecrans/              un fichier par écran                          phase 3
-│   └── exercices/           un fichier par exercice                       phase 3
+│   └── exercices/           un fichier par exercice, liste dans tous.js   phases 3 et 4
 ├── donnees/
 │   ├── nuances.json         le catalogue                                  phase 1
 │   └── scenes.json          objets et nuances plausibles                  phase 6
@@ -253,7 +253,7 @@ Avec la règle du point 6, le niveau difficile dispose de 70 nuances et de 42 pa
 |---|---|---|---|---|
 | Quiz | 20 / 14 / 0 | 40 / 39 / 0 | 60 / 60 / 4 | 120 / 120 / 48 |
 | Duel | 126 / 22 / 0 | 298 / 118 / 0 | 653 / 298 / 4 | 2 128 / 1 384 / 84 |
-| Trier | 97 / 166 / 0 | 1 512 / 3 483 / 0 | 7 733 / 26 687 / 2 | 180 352 / 661 647 / 525 |
+| Trier (recompté en phase 4) | 44 / 112 / 0 | 1 177 / 1 819 / 0 | 4 657 / 15 104 / 2 | 104 014 / 376 408 / 525 |
 | L'intrus | 30 / 0 / 0 | 1 234 / 0 / 0 | 7 218 / 15 / 0 | 182 169 / 686 / 0 |
 
 « Recréer la couleur » n'a pas de niveau : toutes les nuances ouvertes conviennent. L'appli grise un choix qui offre moins de 4 questions (point 9).
@@ -272,6 +272,8 @@ Avec la règle du point 6, le niveau difficile dispose de 70 nuances et de 42 pa
 
 ## 10. Ce que la phase 3 a fixé
 
+Phase validée le 31 décembre 2026.
+
 **Accueil.** « Jouer » lance tout de suite 10 questions, avec les derniers réglages choisis en jeu libre. La séance du jour prendra cette place en phase 5, et l'onglet Progrès arrivera avec son contenu.
 
 **Paliers.** Rien n'est verrouillé tant que la progression n'existe pas : le jeu libre propose les six paliers.
@@ -287,3 +289,23 @@ Avec la règle du point 6, le niveau difficile dispose de 70 nuances et de 42 pa
 **Ce qui a été contrôlé.** 50 questions jouées automatiquement, avec vérification de chaque couleur, de chaque verdict et du score. Écrans de 390 × 844, 390 × 664, 320 × 568 et 1280 × 800 px, texte agrandi à 200 %, clavier, catalogue absent, nouvelle version disponible. 22 erreurs volontaires de plus, toutes détectées par les nouveaux tests.
 
 **Ce qui ne l'a pas été.** Je n'ai essayé que le moteur de Chrome. Safari et l'iPhone restent à vérifier sur votre téléphone, comme le mode sombre automatique (point 22).
+
+## 11. Ce que la phase 4 a fixé
+
+**Recréer.** La saturation est le premier curseur. Tant que la couleur est grise, une phrase rappelle que la teinte ne se voit pas ; ensuite, des mots (rouge, jaune, vert…) jalonnent le curseur de teinte. Le gris de départ se détache aussi du fond de l'écran : près d'un départ sur six s'y confondait. Si l'essai imite une autre nuance des paliers ouverts, la correction la nomme. « Modèle visible » est un réglage du jeu libre ; il prend la place de la difficulté, et ne vaut pas dans un mélange.
+
+**Trier.** Cinq bandes qui se touchent. On en fait glisser une, ou on en touche deux pour les échanger. La bande prise dépasse des autres, sans ombre ni contour, qui changeraient sa couleur à l'œil. La correction met les deux ordres côte à côte et explique deux nuances : deux que vous avez inversées ou, si tout est juste, les deux plus difficiles à départager. Par teinte, l'ordre fait au plus un demi-tour du cercle : au-delà, l'autre chemin serait le plus court.
+
+**L'intrus.** La correction le montre au-dessus des trois autres, nomme sa famille, puis la leur.
+
+**Mélange.** Quiz, Trier, Duel, Recréer, L'intrus, en boucle. Un exercice qui manque de questions est laissé de côté ; il en faut au moins deux.
+
+**Pas de question répétée.** Au palier 1, plus de neuf parties sur dix de Trier ou de L'intrus reposaient une même question. L'appli en tire désormais jusqu'à 20 et garde la plus neuve : plus aucune répétition sur 150 parties simulées par réglage. Seuls le quiz et le duel difficiles au palier 3 se répètent, car il n'y existe que quatre questions.
+
+**Reprendre une partie** rend aussi la réponse en cours : curseurs réglés, bandes déjà rangées.
+
+**Une erreur de la phase 2, corrigée.** Huit comparaisons entre Anthracite et un orange ou un brun disaient que ce gris « tire vers le violet ». Il est bleuté. Le calcul cherchait la prochaine teinte du cercle et, faute d'en trouver une devant, prenait la plus lointaine.
+
+**Ce qui a été contrôlé.** Plus de 200 questions jouées automatiquement dans le navigateur. Gestes au doigt simulés dans Chrome et Firefox : glisser, toucher, sortir du cadre, deux doigts à la fois. Clavier, écrans de 390 × 844, 390 × 664, 320 × 568 et 1280 × 800 px, texte agrandi à 200 %, processeur ralenti six fois. 42 erreurs volontaires : trois avaient échappé aux tests, qui ont été complétés et les détectent maintenant toutes.
+
+**Ce qui ne l'a pas été.** Safari et l'iPhone, et le confort des curseurs et des bandes sous un vrai doigt.
