@@ -1,0 +1,10 @@
+# Original du cahier des charges : reste sur ce PC, hors du dépôt
+/prompt-nuancier.md
+
+# Fichiers du système et des éditeurs
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.claude/
+node_modules/

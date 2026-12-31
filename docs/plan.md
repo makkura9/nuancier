@@ -1,0 +1,233 @@
+# Plan du projet Nuancier
+
+Écrit en phase 0. **Validé en entier le 31 décembre 2026.**
+
+Les points réglés sont numérotés de 1 à 22, chacun avec la solution retenue (→). La section 8 dit ce que la phase 1 a changé.
+
+## 1. Les outils
+
+| Outil | État sur ce PC | Nécessaire à partir de |
+|---|---|---|
+| git | Installé (2.50.1), mais sans nom ni adresse d'auteur | phase 1 |
+| Node.js | Installé en phase 1 : 26.15.1 LTS | phase 1 |
+| Compte GitHub | `makkura9` existe, le nom `nuancier` est libre | phase 3 |
+| GitHub CLI (`gh`) | **Absent**, et aucun accès à GitHub n'est enregistré sur ce PC. À installer : 2.108.0, 15,7 Mo, depuis github.com | phase 3 |
+
+Je lance l'installation de GitHub CLI en phase 3. Windows vous demandera sans doute de la confirmer. Vous devrez aussi valider un code dans votre navigateur pour relier ce PC à GitHub : je vous guiderai.
+
+## 2. Ce que j'ai contrôlé
+
+- Les chiffres du cahier des charges sont exacts : 2473 noms, 405 et 336 entrées à garder, valeurs des pièges, quatre écarts entre quasi-doublons, trois valeurs de contrôle, absence de « vert forêt ».
+- 120 nuances distantes d'au moins 5 : faisable (au moins 196 noms dans le Wiktionnaire seul).
+- 20 nuances courantes toutes distantes d'au moins 20, pour un palier 1 entièrement facile : difficile. Sur 40 noms très courants, je n'en trouve que 17 à la fois. Le palier 1 aura donc sans doute quelques paires entre 10 et 20.
+
+## 3. Les points à régler
+
+### Les sources
+
+**1. La liste de deleze.name est la gamme de fils à broder DMC.** 450 de [ses 454 valeurs](https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php) sont identiques à celles d'une [table des fils DMC](https://github.com/seanockert/rgb-to-dmc) publiée par un tiers. C'est donc un nuancier commercial, comme les peintures que vous écartez. La page ne cite pas son origine et présente ses valeurs comme indicatives.
+
+→ Je la garde comme témoin, jamais comme seule source, et j'écarte ses noms de fantaisie (« Bleu Navajo », « Eau bleutée »).
+
+**2. Wikipédia et le Wiktionnaire ne sont pas indépendants.** 135 de leurs 140 noms communs ont exactement la même valeur, et le [Wiktionnaire](https://fr.wiktionary.org/wiki/Th%C3%A9saurus:couleur/fran%C3%A7ais) demande à ses contributeurs de rester cohérents avec [Wikipédia](https://fr.wikipedia.org/wiki/Liste_de_noms_de_couleur).
+
+→ Wikipédia ne compte pas comme deuxième source.
+
+**3. Il existe une source indépendante : le [thésaurus de couleurs de l'EPFL](https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/).** Il contient 560 noms français, estimés à partir d'images trouvées sur Google Images. Ses valeurs sont bien plus ternes que celles du Wiktionnaire, mais elles aident à départager : pour « Moutarde », il est à 6,7 de la liste DMC et à 25,5 du Wiktionnaire.
+
+→ Je m'en sers pour départager, pas pour fixer une valeur. Licence CC BY-NC-SA 3.0, à citer dans « À propos ». Autre piste à étudier en phase 1 : les noms RAL en français (« vert olive », « vert sapin »).
+
+**4. Vous aurez beaucoup de cas à trancher.** 184 noms figurent dans au moins deux de ces trois listes. Pour 64 seulement, soit un tiers, deux valeurs sont à moins de 10 l'une de l'autre.
+
+→ La planche propose déjà une valeur et sa raison : vous ne corrigez que celles qui ne vous conviennent pas. Un bouton copie vos choix, que vous me collez ensuite.
+
+**5. Vos trois verts posent tous problème.**
+
+| Nom | Valeurs trouvées | Difficulté |
+|---|---|---|
+| Vert olive | `#718e24` Wiktionnaire, `#94ab4f` DMC, `#909e61` EPFL | 10,2 entre les deux premières, juste au-dessus de votre seuil |
+| Vert canard | `#559392` DMC, rien d'autre | L'[Office québécois de la langue française](https://vitrinelinguistique.oqlf.gouv.qc.ca/fiche-gdt/fiche/17016876/vert-canard) le décrit comme un vert bleuté foncé ; cette valeur est de clarté moyenne |
+| Vert forêt | `#1c3f29` EPFL, `#228b22` [couleur web `forestgreen`](https://www.w3.org/TR/css-color-4/) | 28 d'écart : très sombre d'un côté, vert franc de l'autre |
+
+→ Je les mets en tête de la planche, et je les place au palier 1 si les valeurs retenues sont assez éloignées, car le palier 2 ne s'ouvre pas avant le 10e jour.
+
+### Les contradictions
+
+**6. « Confirmé » est plus large que le niveau difficile.** Deux sources sont dites d'accord à moins de 10, alors que le niveau difficile oppose des nuances distantes de 5 à 10. L'appli pourrait vous compter faux pour une différence plus fine que le désaccord entre ses sources.
+
+→ Au niveau difficile, seulement des nuances dont les sources concordent à moins de 5, ou dont vous avez fixé la valeur.
+
+**7. La phase 1 a besoin du calcul d'écart, prévu en phase 2.** Les statuts, les voisines et les paliers en dépendent.
+
+→ J'écris le module de couleur et ses tests au début de la phase 1. Le générateur de questions reste en phase 2.
+
+**8. Le fond gris neutre et les scènes s'opposent.** Un canapé rouge à côté du vert à reconnaître fausse la perception, et un feuillage de décor peut devenir une deuxième bonne réponse.
+
+→ Décor en gris neutres. Seuls les objets sur lesquels porte la question sont en couleur.
+
+**9. Le palier 1 convient mal à deux exercices.** Avec des couleurs bien séparées, il offre très peu de duels serrés, et rarement trois nuances d'une même famille pour L'intrus.
+
+→ L'appli grise les choix qui manquent de questions. Ils s'ouvrent avec les paliers suivants.
+
+**10. L'export arrive après la progression.** La progression commence en phase 5, l'export et l'installation en phase 8. Or, sur iPhone, une appli installée [ne partage pas son stockage avec Safari](https://bugs.webkit.org/show_bug.cgi?id=181849) : le jour de l'installation, votre progression semblerait perdue.
+
+→ J'avance l'export et l'import à la phase 5.
+
+**11. « Voisine » a trois sens** : écart inférieur à 5 (sections 3 et 4), nuance suivante dans un tri (section 5), nuance la plus proche (section 6).
+
+→ Trois termes distincts : « voisine », « suivante », « la plus proche ».
+
+### Les règles qui manquent
+
+**12. Que devient une nuance réussie en boîte 5 ?** Si elle revient tous les 16 jours, les révisions finissent par occuper les 12 questions. J'ai simulé 60 parcours de 400 jours avec 80 % de bonnes réponses : 5 seulement voient les 120 nuances.
+
+→ Une nuance réussie en boîte 5 quitte la séance du jour et reste en jeu libre. Avec cette règle, les 60 parcours vont au bout, vers le 96e jour.
+
+**13. La première séance a 12 questions pour 3 nuances.** C'est l'effet du maximum de 3 nouvelles nuances. La deuxième en a 6.
+
+→ Les nuances du jour reviennent dans plusieurs exercices, et seule la première réponse du jour change la boîte. Les mauvaises propositions peuvent être des nuances pas encore présentées.
+
+**14. Le nom peut donner la réponse.** Si un seul des quatre aplats est vert, « vert olive » se devine sans rien savoir.
+
+→ Chaque quiz contient au moins une mauvaise réponse de la même famille, dès que les paliers ouverts le permettent.
+
+**15. Qu'est-ce qu'une réussite ?** Recréer donne un score ; Trier et L'intrus ne demandent aucun nom.
+
+→ Recréer est réussi à partir de 60 points (écart de 10). Trier et L'intrus rapportent des points sans toucher aux boîtes. En jeu libre, les boîtes ne bougent pas : on y gagne des points, et les erreurs alimentent les confusions.
+
+**16. « Acquise » n'est pas défini**, alors que les anecdotes en dépendent.
+
+→ Boîte 3 atteinte au moins une fois. C'est aussi ce qui compte pour ouvrir le palier suivant.
+
+**17. Recréer part d'un gris.** Sans saturation, le curseur de teinte ne change rien à l'écran. Et pour une nuance grise, le départ est déjà presque la réponse.
+
+→ Saturation en premier curseur, avec un mot d'aide. Gris de départ toujours éloigné de la cible.
+
+**18. « Nettement plus proche » (mode terrain) n'est pas chiffré.**
+
+→ Au moins deux fois plus proche du bon nom que de tout autre.
+
+**19. Le format du catalogue est incomplet.** Aucun statut ne correspond à un cas que vous avez tranché, et des voisines écrites à la main seraient fausses dès qu'on change le seuil.
+
+→ Un statut de plus, `arbitré`. `voisines` est calculé par un outil. Deux champs de plus : `ecartSources` (pour le point 6) et `autresNoms` (chercher « Olive » mène à « Vert olive »).
+
+### La publication
+
+**20. Vos sites partagent le même stockage.** Pour le navigateur, Nuancier et vos cinq sites déjà publiés sous `makkura9.github.io` forment un seul espace. D'après leur code, aucun ne l'efface en entier.
+
+→ Les données de Nuancier portent toutes le préfixe `nuancier.`, et l'appli ne supprime que son propre cache.
+
+**21. Des données personnelles pourraient être publiées.** Git inscrit une adresse e-mail dans chaque version enregistrée, et la section 1 du cahier des charges contient une phrase qui vous présente.
+
+→ J'utilise l'adresse anonyme fournie par GitHub (`275635957+makkura9@users.noreply.github.com`). Avant le premier enregistrement git, je retire cette phrase de la copie dans `docs/`. `prompt-nuancier.md` reste intact et hors du dépôt.
+
+**22. Deux protections ont des limites.** `noindex` cache l'appli aux moteurs de recherche, mais pas le dépôt sur github.com. Le blocage du mode sombre automatique est [documenté pour Chrome](https://developer.chrome.com/blog/auto-dark-theme) ; je ne l'ai pas vérifié pour les autres navigateurs.
+
+→ Contrôle sur votre téléphone en phase 3.
+
+## 4. L'arborescence
+
+```text
+nuancier/
+├── index.html               l'appli, en une seule page                    phase 3
+├── manifest.webmanifest     installation sur l'écran d'accueil            phase 8
+├── sw.js                    hors ligne et mises à jour                    phase 8
+├── css/style.css                                                          phase 3
+├── js/
+│   ├── app.js               démarrage, passage d'un écran à l'autre       phase 3
+│   ├── reglages.js          tous les seuils, à un seul endroit            phase 1
+│   ├── moteur/              calculs, testés sans navigateur
+│   │   ├── couleur.js       conversions et CIEDE2000                      phase 1
+│   │   ├── explication.js   « plus sombre, tire vers le bleu »            phase 2
+│   │   ├── questions.js     générateur de questions                       phase 2
+│   │   ├── revision.js      boîtes, séance du jour, confusions            phase 5
+│   │   ├── jeu.js           points, niveaux, badges, paliers, série       phase 5
+│   │   └── sauvegarde.js    lecture, écriture, export, import             phase 5
+│   ├── ecrans/              un fichier par écran                          phase 3
+│   └── exercices/           un fichier par exercice                       phase 3
+├── donnees/
+│   ├── nuances.json         le catalogue                                  phase 1
+│   └── scenes.json          objets et nuances plausibles                  phase 6
+├── images/
+│   ├── scenes/              dessins SVG                                   phase 6
+│   └── icones/              icônes de l'appli                             phase 8
+├── outils/                  sert à fabriquer, pas à jouer
+│   ├── candidats.json       valeurs relevées dans chaque source           phase 1
+│   ├── construire.js        calcule les voisines, fabrique la planche     phase 1
+│   ├── planche-modele.html  mise en page de la planche                    phase 1
+│   ├── planche.html         planche de contrôle, s'ouvre au double-clic   phase 1
+│   └── serveur.js           essai de l'appli sur ce PC                    phase 3
+├── tests/                   couleur, catalogue, questions, révision       phase 1
+├── docs/
+│   ├── cahier-des-charges.md                                              fait
+│   └── plan.md              ce document                                   fait
+├── CLAUDE.md                règles de travail                             fait
+├── README.md                présentation du projet                        phase 8
+├── LICENCES.md              mention MIT du paquet, sources citées         phase 1
+├── package.json             aucune dépendance ; sert à lancer les tests   phase 1
+├── .gitignore, .gitattributes                                             phase 1
+├── .nojekyll                GitHub publie les fichiers tels quels         phase 3
+└── prompt-nuancier.md       votre original, hors du dépôt
+```
+
+L'appli est à la racine, car GitHub Pages publie [soit la racine, soit `docs/`](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site), et `docs/` contient la documentation. `outils/`, `tests/` et `docs/` seront donc visibles en ligne, comme tout le dépôt public.
+
+## 5. Les écrans
+
+Une barre en bas de l'écran, sous le pouce : **Accueil, Jeu libre, Nuancier, Progrès**. Elle disparaît pendant un exercice. Réglages et À propos s'ouvrent depuis l'accueil.
+
+| Écran | Contenu | Phase |
+|---|---|---|
+| Premier lancement | Conseil d'affichage : filtre de lumière bleue, luminosité, différences entre écrans | 3 |
+| Accueil | Bouton « Séance du jour », série, niveau, palier en cours | 3, complété en 5 |
+| Présentation d'une nuance | Aplat, nom, repère, nuance la plus proche | 5 |
+| Exercice | Une question à la fois. Six formes : Quiz, Duel, Recréer, Trier, L'intrus, Scène | 3, 4 et 6 |
+| Correction | Couleurs côte à côte, explication calculée, repère | 3 |
+| Bilan de séance | Points, nuances acquises, badge ou anecdote gagnés, palier ouvert | 5 |
+| Jeu libre | Choix de l'exercice, de la famille et de la difficulté | 3, complété à chaque phase |
+| Nuancier | Toutes les nuances par famille, recherche | 3 |
+| Fiche d'une nuance | Aplat, nom, repère, statut, sources, anecdote | 3, anecdotes en 7 |
+| Comparaison | Deux nuances au choix et ce qui les distingue | 3 |
+| Progrès | Niveau et titre, badges, paliers, série et joker | 5 |
+| Mes confusions | Nuances confondues, avec un bouton pour les opposer en duel | 5 |
+| Réglages | Tout débloquer, exporter, importer, revoir le conseil d'affichage | 5 |
+| À propos | Le catalogue est une convention, sources et licences, version de l'appli | 3 |
+
+Le Nuancier montre les 120 nuances dès le début : les paliers ne limitent que les exercices. Les écrans où l'on juge une couleur sont en gris neutre ; la fantaisie va dans Accueil, Bilan et Progrès.
+
+## 6. Ce qui change dans les phases
+
+| Phase | Changement proposé |
+|---|---|
+| 1 | Ajout du module de couleur et de ses tests (point 7). Historique git sur ce PC seulement |
+| 2 | Générateur de questions et tests, sauf les scènes, qui attendent leurs dessins en phase 6 |
+| 5 | Ajout de l'export et de l'import (point 10) |
+| 8 | Sans l'export et l'import, déjà faits |
+
+Rien n'est publié avant la phase 3, et pas sans votre accord.
+
+## 7. Limites de mes vérifications
+
+- Les simulations du point 12 supposent la même chance de réussite à chaque question. Elles montrent un ordre de grandeur, pas une prévision.
+- La table DMC du point 1 vient d'un projet public, pas de DMC.
+- La séparation du stockage sur iPhone (point 10) s'appuie sur une réponse d'un développeur de WebKit datant de 2022. À confirmer sur votre téléphone.
+- Pour les couleurs RAL, je n'avais pas trouvé de table officielle. C'était inexact : le site de RAL affiche une valeur par teinte.
+
+## 8. Ce que la phase 1 a changé
+
+**De meilleures sources.** Une [étude de l'université de Washington](https://github.com/uwdata/color-naming-in-different-languages) contient 6803 réponses de francophones qui ont nommé des couleurs à l'écran ; j'en utilise 6151. S'y ajoutent l'[enquête xkcd](https://xkcd.com/color/rgb/) pour les noms anglais équivalents, RAL, et des relevés du chimiste Chevreul (1861). Il reste 32 cas à arbitrer sur 120, au lieu des deux tiers annoncés au point 4.
+
+**L'EPFL ne compte plus** (points 3 et 4). Ses valeurs viennent d'images trouvées en ligne et sont parfois hors sujet : « taupe » y est vert. Elles restent affichées sur la planche, mais ne confirment ni ne contredisent rien.
+
+**Vert canard a trouvé ses sources** (point 5). Chevreul l'a relevé sur le canard lui-même, et un dictionnaire américain de 1930 s'accorde avec lui. D'après Wikipédia, chez le colvert, le vert canard est sur la tête et le bleu canard sur l'aile.
+
+**Règle du statut « confirmé ».** Une source indépendante au moins est à moins de 10 de la valeur retenue, et les contradictions franches (20 ou plus) ne sont pas plus nombreuses que les accords.
+
+**Choix des noms.** J'ai comparé leur fréquence dans les livres français depuis 2010. J'ai écarté :
+- les noms de famille (rouge, vert, beige) : « vert » serait aussi une bonne réponse face à un vert olive ;
+- les métaux (or, argent, bronze), dont l'éclat compte plus que la teinte. Le cuivre reste, comme brun orangé ;
+- les noms rares, ou trop proches d'un nom gardé (grenat, coquelicot, jaune canari).
+
+**Paliers.** Le palier 1 réunit des noms connus, tous distants d'au moins 15. L'écart à la nuance la plus proche diminue ensuite de palier en palier. Trois paires seulement sont voisines (moins de 5) : framboise et pourpre, carmin et rouge sang, blanc cassé et ivoire.
+
+**À surveiller en phase 2.** CIEDE2000 sous-estime certaines différences dans les bleus : azur `#1e7fcb` et l'un des bleus acier, `#4682b4`, n'y sont qu'à 3,3, alors qu'on les distingue bien. Une nuance retenue peut donc paraître plus éloignée que son écart ne le dit.

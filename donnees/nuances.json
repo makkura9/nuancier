@@ -1,0 +1,2209 @@
+[
+  {
+    "id": "bordeaux",
+    "nom": "Bordeaux",
+    "autresNoms": [
+      "Bourgogne"
+    ],
+    "hex": "#6d071a",
+    "famille": "rouges",
+    "palier": 1,
+    "statut": "confirmé",
+    "ecartSources": 6.7,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/bordeaux",
+      "https://xkcd.com/color/rgb/",
+      "https://github.com/uwdata/color-naming-in-different-languages"
+    ],
+    "voisines": [],
+    "repere": "Le fond d'un verre de vin rouge : un rouge très sombre.",
+    "anecdote": null
+  },
+  {
+    "id": "fuchsia",
+    "nom": "Fuchsia",
+    "autresNoms": [
+      "Rose fuchsia"
+    ],
+    "hex": "#d53eb1",
+    "famille": "roses",
+    "palier": 1,
+    "statut": "confirmé",
+    "ecartSources": 6.5,
+    "sources": [
+      "https://github.com/uwdata/color-naming-in-different-languages",
+      "https://xkcd.com/color/rgb/"
+    ],
+    "voisines": [],
+    "repere": "La fleur de fuchsia au balcon : un rose qui a presque viré au violet.",
+    "anecdote": null
+  },
+  {
+    "id": "saumon",
+    "nom": "Saumon",
+    "autresNoms": [
+      "Rose saumon"
+    ],
+    "hex": "#fa8072",
+    "famille": "roses",
+    "palier": 1,
+    "statut": "confirmé",
+    "ecartSources": 1.6,
+    "sources": [
+      "https://www.w3.org/TR/css-color-4/#named-colors",
+      "https://xkcd.com/color/rgb/",
+      "https://github.com/uwdata/color-naming-in-different-languages",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+    ],
+    "voisines": [],
+    "repere": "Un pavé de saumon frais : un rose qui tire sur l'orange.",
+    "anecdote": null
+  },
+  {
+    "id": "mandarine",
+    "nom": "Mandarine",
+    "autresNoms": [],
+    "hex": "#ff9408",
+    "famille": "oranges",
+    "palier": 1,
+    "statut": "confirmé",
+    "ecartSources": 4.1,
+    "sources": [
+      "https://xkcd.com/color/rgb/",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php",
+      "https://fr.wiktionary.org/wiki/mandarine"
+    ],
+    "voisines": [],
+    "repere": "La peau d'une mandarine : un orange lumineux, côté jaune.",
+    "anecdote": null
+  },
+  {
+    "id": "rouille",
+    "nom": "Rouille",
+    "autresNoms": [],
+    "hex": "#a83c09",
+    "famille": "oranges",
+    "palier": 1,
+    "statut": "à arbitrer",
+    "ecartSources": 10.8,
+    "sources": [
+      "https://xkcd.com/color/rgb/"
+    ],
+    "voisines": [],
+    "repere": "Un vieux portail en fer : un orange très foncé, presque brun.",
+    "anecdote": null
+  },
+  {
+    "id": "jaune-citron",
+    "nom": "Jaune citron",
+    "autresNoms": [
+      "Citron"
+    ],
+    "hex": "#f8fe3d",
+    "famille": "jaunes",
+    "palier": 1,
+    "statut": "confirmé",
+    "ecartSources": 1,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/jaune_citron",
+      "https://xkcd.com/color/rgb/",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+    ],
+    "voisines": [],
+    "repere": "Le zeste d'un citron : un jaune vif, presque vert.",
+    "anecdote": null
+  },
+  {
+    "id": "moutarde",
+    "nom": "Moutarde",
+    "autresNoms": [
+      "Jaune moutarde"
+    ],
+    "hex": "#d3b031",
+    "famille": "jaunes",
+    "palier": 1,
+    "statut": "confirmé",
+    "ecartSources": 3.6,
+    "sources": [
+      "https://github.com/uwdata/color-naming-in-different-languages",
+      "https://xkcd.com/color/rgb/",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+    ],
+    "voisines": [],
+    "repere": "Une cuillerée de moutarde : un jaune assombri, un peu brun.",
+    "anecdote": null
+  },
+  {
+    "id": "vert-olive",
+    "nom": "Vert olive",
+    "autresNoms": [
+      "Olive"
+    ],
+    "hex": "#718e24",
+    "famille": "verts",
+    "palier": 1,
+    "statut": "confirmé",
+    "ecartSources": 7.5,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/vert_olive",
+      "https://xkcd.com/color/rgb/",
+      "https://github.com/uwdata/color-naming-in-different-languages",
+      "https://www.w3.org/TR/css-color-4/#named-colors"
+    ],
+    "voisines": [],
+    "repere": "Une olive verte de l'apéritif : un vert jauni, un peu terne.",
+    "anecdote": null
+  },
+  {
+    "id": "vert-canard",
+    "nom": "Vert canard",
+    "autresNoms": [],
+    "hex": "#30625e",
+    "famille": "verts",
+    "palier": 1,
+    "statut": "confirmé",
+    "ecartSources": 8.3,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Bleu_canard",
+      "https://people.csail.mit.edu/jaffer/Color/M.htm"
+    ],
+    "voisines": [],
+    "repere": "La tête du canard colvert : un vert sombre qui tire sur le bleu.",
+    "anecdote": null
+  },
+  {
+    "id": "vert-foret",
+    "nom": "Vert forêt",
+    "autresNoms": [],
+    "hex": "#447747",
+    "famille": "verts",
+    "palier": 1,
+    "statut": "à arbitrer",
+    "ecartSources": 11.1,
+    "sources": [
+      "https://github.com/uwdata/color-naming-in-different-languages"
+    ],
+    "voisines": [],
+    "repere": "Un sous-bois en été : un vert moyen, ni jaune ni bleu.",
+    "anecdote": null
+  },
+  {
+    "id": "vert-pomme",
+    "nom": "Vert pomme",
+    "autresNoms": [],
+    "hex": "#76cd26",
+    "famille": "verts",
+    "palier": 1,
+    "statut": "confirmé",
+    "ecartSources": 5.7,
+    "sources": [
+      "https://xkcd.com/color/rgb/",
+      "https://fr.wiktionary.org/wiki/vert_pomme",
+      "https://github.com/uwdata/color-naming-in-different-languages",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+    ],
+    "voisines": [],
+    "repere": "Une pomme granny : un vert vif et gai, un peu jaune.",
+    "anecdote": null
+  },
+  {
+    "id": "bleu-marine",
+    "nom": "Bleu marine",
+    "autresNoms": [],
+    "hex": "#03224c",
+    "famille": "bleus",
+    "palier": 1,
+    "statut": "confirmé",
+    "ecartSources": 6.3,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/bleu_marine",
+      "https://xkcd.com/color/rgb/",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php",
+      "https://github.com/uwdata/color-naming-in-different-languages"
+    ],
+    "voisines": [],
+    "repere": "L'uniforme des marins : un bleu si foncé qu'on le prend pour du noir.",
+    "anecdote": null
+  },
+  {
+    "id": "bleu-ciel",
+    "nom": "Bleu ciel",
+    "autresNoms": [],
+    "hex": "#7ec8ee",
+    "famille": "bleus",
+    "palier": 1,
+    "statut": "confirmé",
+    "ecartSources": 3,
+    "sources": [
+      "https://github.com/uwdata/color-naming-in-different-languages",
+      "https://www.w3.org/TR/css-color-4/#named-colors",
+      "https://xkcd.com/color/rgb/",
+      "https://fr.wiktionary.org/wiki/bleu_ciel"
+    ],
+    "voisines": [],
+    "repere": "Un ciel d'été sans nuage : un bleu clair et frais.",
+    "anecdote": null
+  },
+  {
+    "id": "turquoise",
+    "nom": "Turquoise",
+    "autresNoms": [
+      "Bleu turquoise"
+    ],
+    "hex": "#51d2c4",
+    "famille": "bleus",
+    "palier": 1,
+    "statut": "confirmé",
+    "ecartSources": 3.5,
+    "sources": [
+      "https://github.com/uwdata/color-naming-in-different-languages",
+      "https://www.w3.org/TR/css-color-4/#named-colors",
+      "https://xkcd.com/color/rgb/",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php",
+      "https://fr.wiktionary.org/wiki/turquoise"
+    ],
+    "voisines": [],
+    "repere": "Un lagon peu profond : un bleu qui a déjà un pied dans le vert.",
+    "anecdote": null
+  },
+  {
+    "id": "bleu-roi",
+    "nom": "Bleu roi",
+    "autresNoms": [
+      "Bleu royal"
+    ],
+    "hex": "#2a4dcf",
+    "famille": "bleus",
+    "palier": 1,
+    "statut": "confirmé",
+    "ecartSources": 9.4,
+    "sources": [
+      "https://github.com/uwdata/color-naming-in-different-languages",
+      "https://www.w3.org/TR/css-color-4/#named-colors"
+    ],
+    "voisines": [],
+    "repere": "Le manteau d'un roi de conte : un bleu vif et profond.",
+    "anecdote": null
+  },
+  {
+    "id": "lavande",
+    "nom": "Lavande",
+    "autresNoms": [
+      "Bleu lavande"
+    ],
+    "hex": "#ae93e2",
+    "famille": "violets",
+    "palier": 1,
+    "statut": "confirmé",
+    "ecartSources": 5.2,
+    "sources": [
+      "https://github.com/uwdata/color-naming-in-different-languages",
+      "https://xkcd.com/color/rgb/",
+      "https://fr.wiktionary.org/wiki/lavande"
+    ],
+    "voisines": [],
+    "repere": "Un champ de lavande en Provence : un violet clair, nettement bleuté.",
+    "anecdote": null
+  },
+  {
+    "id": "prune",
+    "nom": "Prune",
+    "autresNoms": [],
+    "hex": "#580f41",
+    "famille": "violets",
+    "palier": 1,
+    "statut": "confirmé",
+    "ecartSources": 8.4,
+    "sources": [
+      "https://xkcd.com/color/rgb/",
+      "https://fr.wiktionary.org/wiki/prune",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php",
+      "https://github.com/uwdata/color-naming-in-different-languages"
+    ],
+    "voisines": [],
+    "repere": "La peau d'une prune bien mûre : un violet très foncé, un peu rouge.",
+    "anecdote": null
+  },
+  {
+    "id": "chocolat",
+    "nom": "Chocolat",
+    "autresNoms": [
+      "Brun chocolat"
+    ],
+    "hex": "#5a3a22",
+    "famille": "bruns",
+    "palier": 1,
+    "statut": "confirmé",
+    "ecartSources": 8.4,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/chocolat",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php",
+      "https://xkcd.com/color/rgb/"
+    ],
+    "voisines": [],
+    "repere": "Un carré de chocolat noir : un brun foncé et chaud.",
+    "anecdote": null
+  },
+  {
+    "id": "ivoire",
+    "nom": "Ivoire",
+    "autresNoms": [
+      "Blanc ivoire"
+    ],
+    "hex": "#fefed5",
+    "famille": "beiges et blancs",
+    "palier": 1,
+    "statut": "confirmé",
+    "ecartSources": 2.7,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/ivoire",
+      "https://xkcd.com/color/rgb/",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php",
+      "https://www.w3.org/TR/css-color-4/#named-colors"
+    ],
+    "voisines": [
+      "blanc-casse"
+    ],
+    "repere": "Les touches d'un vieux piano : un blanc nettement jauni.",
+    "anecdote": null
+  },
+  {
+    "id": "gris-perle",
+    "nom": "Gris perle",
+    "autresNoms": [],
+    "hex": "#cfcfcf",
+    "famille": "gris et noirs",
+    "palier": 1,
+    "statut": "confirmé",
+    "ecartSources": 6.5,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/gris_perle",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+    ],
+    "voisines": [],
+    "repere": "Une perle grise : un gris très clair et doux.",
+    "anecdote": null
+  },
+  {
+    "id": "rubis",
+    "nom": "Rubis",
+    "autresNoms": [
+      "Rouge rubis"
+    ],
+    "hex": "#ca0147",
+    "famille": "rouges",
+    "palier": 2,
+    "statut": "confirmé",
+    "ecartSources": 2.3,
+    "sources": [
+      "https://xkcd.com/color/rgb/",
+      "https://fr.wikipedia.org/wiki/Rubis_(couleur)",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+    ],
+    "voisines": [],
+    "repere": "La pierre d'une bague : un rouge vif qui tire sur le rose.",
+    "anecdote": null
+  },
+  {
+    "id": "magenta",
+    "nom": "Magenta",
+    "autresNoms": [],
+    "hex": "#c20078",
+    "famille": "roses",
+    "palier": 2,
+    "statut": "à arbitrer",
+    "ecartSources": 8.5,
+    "sources": [
+      "https://xkcd.com/color/rgb/",
+      "https://github.com/uwdata/color-naming-in-different-languages"
+    ],
+    "voisines": [],
+    "repere": "La cartouche magenta de l'imprimante : plus rouge et plus sombre que le fuchsia.",
+    "anecdote": null
+  },
+  {
+    "id": "vieux-rose",
+    "nom": "Vieux rose",
+    "autresNoms": [],
+    "hex": "#be8a97",
+    "famille": "roses",
+    "palier": 2,
+    "statut": "confirmé",
+    "ecartSources": 5.2,
+    "sources": [
+      "https://github.com/uwdata/color-naming-in-different-languages",
+      "https://xkcd.com/color/rgb/"
+    ],
+    "voisines": [],
+    "repere": "Un coussin rose oublié des années au soleil : un rose éteint, un peu gris.",
+    "anecdote": null
+  },
+  {
+    "id": "rose-poudre",
+    "nom": "Rose poudré",
+    "autresNoms": [],
+    "hex": "#ffdfd9",
+    "famille": "roses",
+    "palier": 2,
+    "statut": "à arbitrer",
+    "ecartSources": 16.7,
+    "sources": [
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+    ],
+    "voisines": [],
+    "repere": "Une houppette de poudre : un rose si pâle qu'il frôle le beige.",
+    "anecdote": null
+  },
+  {
+    "id": "orange-sanguine",
+    "nom": "Orange sanguine",
+    "autresNoms": [],
+    "hex": "#fe4b03",
+    "famille": "oranges",
+    "palier": 2,
+    "statut": "à arbitrer",
+    "ecartSources": 19.6,
+    "sources": [
+      "https://xkcd.com/color/rgb/"
+    ],
+    "voisines": [],
+    "repere": "Une orange sanguine coupée en deux : un orange qui vire au rouge.",
+    "anecdote": null
+  },
+  {
+    "id": "vert-sapin",
+    "nom": "Vert sapin",
+    "autresNoms": [],
+    "hex": "#095228",
+    "famille": "verts",
+    "palier": 2,
+    "statut": "confirmé",
+    "ecartSources": 4.6,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/vert_sapin?action=edit&redlink=1",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+    ],
+    "voisines": [],
+    "repere": "Les aiguilles du sapin de Noël : un vert très sombre, à peine bleuté.",
+    "anecdote": null
+  },
+  {
+    "id": "vert-anis",
+    "nom": "Vert anis",
+    "autresNoms": [
+      "Anis"
+    ],
+    "hex": "#c1e185",
+    "famille": "verts",
+    "palier": 2,
+    "statut": "confirmé",
+    "ecartSources": 7.9,
+    "sources": [
+      "https://github.com/uwdata/color-naming-in-different-languages",
+      "https://fr.wiktionary.org/wiki/vert_anis?action=edit&redlink=1",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+    ],
+    "voisines": [],
+    "repere": "Le cœur d'une laitue : un vert clair, jaune et frais.",
+    "anecdote": null
+  },
+  {
+    "id": "vert-menthe",
+    "nom": "Vert menthe",
+    "autresNoms": [
+      "Menthe"
+    ],
+    "hex": "#76e2a1",
+    "famille": "verts",
+    "palier": 2,
+    "statut": "à arbitrer",
+    "ecartSources": 8,
+    "sources": [
+      "https://github.com/uwdata/color-naming-in-different-languages",
+      "https://xkcd.com/color/rgb/"
+    ],
+    "voisines": [],
+    "repere": "Un bonbon à la menthe : un vert clair et frais, qui tire sur le bleu.",
+    "anecdote": null
+  },
+  {
+    "id": "emeraude",
+    "nom": "Émeraude",
+    "autresNoms": [
+      "Vert émeraude"
+    ],
+    "hex": "#01a049",
+    "famille": "verts",
+    "palier": 2,
+    "statut": "confirmé",
+    "ecartSources": 9.9,
+    "sources": [
+      "https://xkcd.com/color/rgb/",
+      "https://github.com/uwdata/color-naming-in-different-languages"
+    ],
+    "voisines": [],
+    "repere": "L'émeraude d'une couronne : un vert intense et pur.",
+    "anecdote": null
+  },
+  {
+    "id": "bleu-gris",
+    "nom": "Bleu gris",
+    "autresNoms": [],
+    "hex": "#6f90ad",
+    "famille": "bleus",
+    "palier": 2,
+    "statut": "confirmé",
+    "ecartSources": 2.3,
+    "sources": [
+      "https://github.com/uwdata/color-naming-in-different-languages",
+      "https://xkcd.com/color/rgb/",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+    ],
+    "voisines": [],
+    "repere": "Un nuage d'orage au loin : un bleu voilé de gris.",
+    "anecdote": null
+  },
+  {
+    "id": "bleu-petrole",
+    "nom": "Bleu pétrole",
+    "autresNoms": [
+      "Pétrole"
+    ],
+    "hex": "#1d4851",
+    "famille": "bleus",
+    "palier": 2,
+    "statut": "confirmé",
+    "ecartSources": 8.3,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/bleu_p%C3%A9trole",
+      "https://github.com/uwdata/color-naming-in-different-languages",
+      "https://xkcd.com/color/rgb/"
+    ],
+    "voisines": [],
+    "repere": "Une mare profonde en hiver : un bleu-vert très sombre.",
+    "anecdote": null
+  },
+  {
+    "id": "bleu-canard",
+    "nom": "Bleu canard",
+    "autresNoms": [],
+    "hex": "#048b9a",
+    "famille": "bleus",
+    "palier": 2,
+    "statut": "confirmé",
+    "ecartSources": 3.3,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/bleu_canard",
+      "https://xkcd.com/color/rgb/",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php",
+      "https://www.w3.org/TR/css-color-4/#named-colors",
+      "https://github.com/uwdata/color-naming-in-different-languages"
+    ],
+    "voisines": [],
+    "repere": "La plume bleue sur l'aile du colvert : un bleu-vert soutenu.",
+    "anecdote": null
+  },
+  {
+    "id": "mauve",
+    "nom": "Mauve",
+    "autresNoms": [],
+    "hex": "#9d5fb5",
+    "famille": "violets",
+    "palier": 2,
+    "statut": "à arbitrer",
+    "ecartSources": 12.3,
+    "sources": [
+      "https://github.com/uwdata/color-naming-in-different-languages"
+    ],
+    "voisines": [],
+    "repere": "La fleur de mauve au bord du chemin : un violet moyen, adouci de rose.",
+    "anecdote": null
+  },
+  {
+    "id": "caramel",
+    "nom": "Caramel",
+    "autresNoms": [],
+    "hex": "#af6f09",
+    "famille": "bruns",
+    "palier": 2,
+    "statut": "à arbitrer",
+    "ecartSources": 15.1,
+    "sources": [
+      "https://xkcd.com/color/rgb/"
+    ],
+    "voisines": [],
+    "repere": "Le caramel au fond du moule : un brun orangé, presque doré.",
+    "anecdote": null
+  },
+  {
+    "id": "taupe",
+    "nom": "Taupe",
+    "autresNoms": [],
+    "hex": "#977e6f",
+    "famille": "bruns",
+    "palier": 2,
+    "statut": "à arbitrer",
+    "ecartSources": 13.8,
+    "sources": [
+      "https://github.com/uwdata/color-naming-in-different-languages"
+    ],
+    "voisines": [],
+    "repere": "Le pelage d'une taupe, éclairci : un brun mêlé de gris.",
+    "anecdote": null
+  },
+  {
+    "id": "camel",
+    "nom": "Camel",
+    "autresNoms": [
+      "Poil de chameau"
+    ],
+    "hex": "#e4bb8e",
+    "famille": "bruns",
+    "palier": 2,
+    "statut": "à arbitrer",
+    "ecartSources": 10.2,
+    "sources": [
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+    ],
+    "voisines": [],
+    "repere": "Un manteau en poil de chameau : un brun très clair, blond.",
+    "anecdote": null
+  },
+  {
+    "id": "gris-souris",
+    "nom": "Gris souris",
+    "autresNoms": [
+      "Souris"
+    ],
+    "hex": "#9e9e9e",
+    "famille": "gris et noirs",
+    "palier": 2,
+    "statut": "à arbitrer",
+    "ecartSources": 13.8,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/gris_souris"
+    ],
+    "voisines": [],
+    "repere": "Le dos d'une souris : un gris moyen, tout simple.",
+    "anecdote": null
+  },
+  {
+    "id": "anthracite",
+    "nom": "Anthracite",
+    "autresNoms": [
+      "Gris anthracite"
+    ],
+    "hex": "#3b4044",
+    "famille": "gris et noirs",
+    "palier": 2,
+    "statut": "confirmé",
+    "ecartSources": 2,
+    "sources": [
+      "https://www.ral-farben.de/en/colour/ral-classic/ral-7016/9239",
+      "https://xkcd.com/color/rgb/",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php",
+      "https://fr.wiktionary.org/wiki/anthracite",
+      "https://github.com/uwdata/color-naming-in-different-languages"
+    ],
+    "voisines": [],
+    "repere": "Un morceau de charbon : un gris presque noir, un peu froid.",
+    "anecdote": null
+  },
+  {
+    "id": "gris-ardoise",
+    "nom": "Gris ardoise",
+    "autresNoms": [
+      "Ardoise"
+    ],
+    "hex": "#5a5e6b",
+    "famille": "gris et noirs",
+    "palier": 2,
+    "statut": "confirmé",
+    "ecartSources": 4.9,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/ardoise",
+      "https://www.ral-farben.de/en/colour/ral-classic/ral-7015/9238",
+      "https://xkcd.com/color/rgb/"
+    ],
+    "voisines": [],
+    "repere": "Un toit d'ardoises sous la pluie : un gris sombre et bleuté.",
+    "anecdote": null
+  },
+  {
+    "id": "noir-d-ebene",
+    "nom": "Noir d'ébène",
+    "autresNoms": [
+      "Ébène"
+    ],
+    "hex": "#1e1108",
+    "famille": "gris et noirs",
+    "palier": 2,
+    "statut": "confirmé",
+    "ecartSources": 8.7,
+    "sources": [
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php",
+      "https://fr.wiktionary.org/wiki/%C3%A9b%C3%A8ne"
+    ],
+    "voisines": [],
+    "repere": "Une touche noire de piano : un noir avec une pointe de brun.",
+    "anecdote": null
+  },
+  {
+    "id": "lie-de-vin",
+    "nom": "Lie-de-vin",
+    "autresNoms": [],
+    "hex": "#913546",
+    "famille": "rouges",
+    "palier": 3,
+    "statut": "confirmé",
+    "ecartSources": 5.6,
+    "sources": [
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php",
+      "https://fr.wiktionary.org/wiki/lie-de-vin",
+      "https://github.com/uwdata/color-naming-in-different-languages"
+    ],
+    "voisines": [],
+    "repere": "Le dépôt au fond de la bouteille : un bordeaux éclairci, terni, un peu violet.",
+    "anecdote": null
+  },
+  {
+    "id": "rouge-sang",
+    "nom": "Rouge sang",
+    "autresNoms": [],
+    "hex": "#850606",
+    "famille": "rouges",
+    "palier": 3,
+    "statut": "confirmé",
+    "ecartSources": 3.9,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/rouge_sang",
+      "https://xkcd.com/color/rgb/"
+    ],
+    "voisines": [
+      "carmin"
+    ],
+    "repere": "Une goutte de sang qui sèche : un rouge sombre et chaud.",
+    "anecdote": null
+  },
+  {
+    "id": "rose-bonbon",
+    "nom": "Rose bonbon",
+    "autresNoms": [],
+    "hex": "#f9429e",
+    "famille": "roses",
+    "palier": 3,
+    "statut": "confirmé",
+    "ecartSources": 8.7,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/rose_bonbon",
+      "https://github.com/uwdata/color-naming-in-different-languages"
+    ],
+    "voisines": [],
+    "repere": "Un bonbon à la fraise : un rose vif et sucré.",
+    "anecdote": null
+  },
+  {
+    "id": "peche",
+    "nom": "Pêche",
+    "autresNoms": [
+      "Rose pêche"
+    ],
+    "hex": "#fcab98",
+    "famille": "oranges",
+    "palier": 3,
+    "statut": "confirmé",
+    "ecartSources": 6.5,
+    "sources": [
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php",
+      "https://fr.wiktionary.org/wiki/p%C3%AAche"
+    ],
+    "voisines": [],
+    "repere": "La peau veloutée d'une pêche : un orange très pâle, presque rose.",
+    "anecdote": null
+  },
+  {
+    "id": "citrouille",
+    "nom": "Citrouille",
+    "autresNoms": [
+      "Potiron"
+    ],
+    "hex": "#df6d14",
+    "famille": "oranges",
+    "palier": 3,
+    "statut": "confirmé",
+    "ecartSources": 4.4,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/citrouille",
+      "https://xkcd.com/color/rgb/"
+    ],
+    "voisines": [],
+    "repere": "Une citrouille d'Halloween : un orange profond, un peu terreux.",
+    "anecdote": null
+  },
+  {
+    "id": "terre-cuite",
+    "nom": "Terre cuite",
+    "autresNoms": [
+      "Terracotta"
+    ],
+    "hex": "#ca6641",
+    "famille": "oranges",
+    "palier": 3,
+    "statut": "à arbitrer",
+    "ecartSources": 10.1,
+    "sources": [
+      "https://xkcd.com/color/rgb/"
+    ],
+    "voisines": [],
+    "repere": "Un pot de fleurs : un orange terreux, un peu rosé.",
+    "anecdote": null
+  },
+  {
+    "id": "bouton-d-or",
+    "nom": "Bouton-d'or",
+    "autresNoms": [],
+    "hex": "#fcdc12",
+    "famille": "jaunes",
+    "palier": 3,
+    "statut": "confirmé",
+    "ecartSources": 8.6,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/bouton_d%E2%80%99or",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+    ],
+    "voisines": [],
+    "repere": "La petite fleur des prés : un jaune éclatant, franc et chaud.",
+    "anecdote": null
+  },
+  {
+    "id": "safran",
+    "nom": "Safran",
+    "autresNoms": [
+      "Jaune safran"
+    ],
+    "hex": "#feb209",
+    "famille": "jaunes",
+    "palier": 3,
+    "statut": "à arbitrer",
+    "ecartSources": 7.5,
+    "sources": [
+      "https://xkcd.com/color/rgb/",
+      "https://www.ral-farben.de/en/colour/ral-classic/ral-1017/9097"
+    ],
+    "voisines": [],
+    "repere": "Un risotto au safran : un jaune qui va vers l'orange.",
+    "anecdote": null
+  },
+  {
+    "id": "vert-d-eau",
+    "nom": "Vert d'eau",
+    "autresNoms": [],
+    "hex": "#a9d9bb",
+    "famille": "verts",
+    "palier": 3,
+    "statut": "confirmé",
+    "ecartSources": 7.7,
+    "sources": [
+      "https://github.com/uwdata/color-naming-in-different-languages",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php",
+      "https://fr.wiktionary.org/wiki/vert_d%E2%80%99eau"
+    ],
+    "voisines": [],
+    "repere": "L'eau d'un bassin en plein jour : un vert très pâle, à peine bleuté.",
+    "anecdote": null
+  },
+  {
+    "id": "vert-sauge",
+    "nom": "Vert sauge",
+    "autresNoms": [
+      "Sauge"
+    ],
+    "hex": "#90ae89",
+    "famille": "verts",
+    "palier": 3,
+    "statut": "confirmé",
+    "ecartSources": 5.6,
+    "sources": [
+      "https://github.com/uwdata/color-naming-in-different-languages",
+      "https://xkcd.com/color/rgb/",
+      "https://fr.wiktionary.org/wiki/vert_sauge?action=edit&redlink=1",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+    ],
+    "voisines": [],
+    "repere": "Une feuille de sauge : un vert clair voilé de gris.",
+    "anecdote": null
+  },
+  {
+    "id": "vert-citron",
+    "nom": "Vert citron",
+    "autresNoms": [
+      "Citron vert",
+      "Vert lime"
+    ],
+    "hex": "#9efd38",
+    "famille": "verts",
+    "palier": 3,
+    "statut": "confirmé",
+    "ecartSources": 2.2,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/vert_lime?action=edit&redlink=1",
+      "https://xkcd.com/color/rgb/",
+      "https://github.com/uwdata/color-naming-in-different-languages"
+    ],
+    "voisines": [],
+    "repere": "Un surligneur vert : un vert acide, presque fluo.",
+    "anecdote": null
+  },
+  {
+    "id": "bleu-outremer",
+    "nom": "Bleu outremer",
+    "autresNoms": [
+      "Outremer"
+    ],
+    "hex": "#1b019b",
+    "famille": "bleus",
+    "palier": 3,
+    "statut": "à arbitrer",
+    "ecartSources": 3,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/bleu_outremer?action=edit&redlink=1",
+      "https://xkcd.com/color/rgb/"
+    ],
+    "voisines": [],
+    "repere": "Le manteau de la Vierge dans les tableaux anciens : un bleu intense, presque violet.",
+    "anecdote": null
+  },
+  {
+    "id": "cyan",
+    "nom": "Cyan",
+    "autresNoms": [
+      "Bleu cyan"
+    ],
+    "hex": "#00ffff",
+    "famille": "bleus",
+    "palier": 3,
+    "statut": "confirmé",
+    "ecartSources": 0,
+    "sources": [
+      "https://www.w3.org/TR/css-color-4/#named-colors",
+      "https://xkcd.com/color/rgb/",
+      "https://fr.wiktionary.org/wiki/cyan"
+    ],
+    "voisines": [],
+    "repere": "La cartouche cyan de l'imprimante, en plus lumineux : un bleu-vert éclatant.",
+    "anecdote": null
+  },
+  {
+    "id": "bleu-jean",
+    "nom": "Bleu jean",
+    "autresNoms": [
+      "Denim"
+    ],
+    "hex": "#3b5b92",
+    "famille": "bleus",
+    "palier": 3,
+    "statut": "confirmé",
+    "ecartSources": 5.9,
+    "sources": [
+      "https://xkcd.com/color/rgb/",
+      "https://fr.wiktionary.org/wiki/denim"
+    ],
+    "voisines": [],
+    "repere": "Un jean presque neuf : un bleu moyen, un peu gris.",
+    "anecdote": null
+  },
+  {
+    "id": "lilas",
+    "nom": "Lilas",
+    "autresNoms": [],
+    "hex": "#c39cd6",
+    "famille": "violets",
+    "palier": 3,
+    "statut": "confirmé",
+    "ecartSources": 7.2,
+    "sources": [
+      "https://github.com/uwdata/color-naming-in-different-languages",
+      "https://xkcd.com/color/rgb/"
+    ],
+    "voisines": [],
+    "repere": "Une grappe de lilas au printemps : un violet clair, nettement rosé.",
+    "anecdote": null
+  },
+  {
+    "id": "cafe-au-lait",
+    "nom": "Café au lait",
+    "autresNoms": [],
+    "hex": "#bc966a",
+    "famille": "bruns",
+    "palier": 3,
+    "statut": "à arbitrer",
+    "ecartSources": 14,
+    "sources": [
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+    ],
+    "voisines": [],
+    "repere": "Un bol de café au lait : un brun clair et crémeux.",
+    "anecdote": null
+  },
+  {
+    "id": "cannelle",
+    "nom": "Cannelle",
+    "autresNoms": [],
+    "hex": "#7e5835",
+    "famille": "bruns",
+    "palier": 3,
+    "statut": "à arbitrer",
+    "ecartSources": 12.9,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/cannelle"
+    ],
+    "voisines": [],
+    "repere": "Un bâton de cannelle : un brun moyen et sec, sans éclat.",
+    "anecdote": null
+  },
+  {
+    "id": "acajou",
+    "nom": "Acajou",
+    "autresNoms": [],
+    "hex": "#6f2f00",
+    "famille": "bruns",
+    "palier": 3,
+    "statut": "confirmé",
+    "ecartSources": 7.1,
+    "sources": [
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php",
+      "https://fr.wiktionary.org/wiki/acajou"
+    ],
+    "voisines": [],
+    "repere": "Un meuble ancien bien ciré : un brun foncé qui rougeoie.",
+    "anecdote": null
+  },
+  {
+    "id": "ecru",
+    "nom": "Écru",
+    "autresNoms": [],
+    "hex": "#f0eada",
+    "famille": "beiges et blancs",
+    "palier": 3,
+    "statut": "confirmé",
+    "ecartSources": 7.1,
+    "sources": [
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php",
+      "https://fr.wiktionary.org/wiki/%C3%A9cru"
+    ],
+    "voisines": [],
+    "repere": "Un drap de lin non teint : un blanc un peu gris, un peu beige.",
+    "anecdote": null
+  },
+  {
+    "id": "gris-acier",
+    "nom": "Gris acier",
+    "autresNoms": [
+      "Acier"
+    ],
+    "hex": "#6f828a",
+    "famille": "gris et noirs",
+    "palier": 3,
+    "statut": "à arbitrer",
+    "ecartSources": 11.1,
+    "sources": [
+      "https://xkcd.com/color/rgb/"
+    ],
+    "voisines": [],
+    "repere": "Une poutre métallique : un gris moyen et froid, qui tire sur le bleu.",
+    "anecdote": null
+  },
+  {
+    "id": "rouge-brique",
+    "nom": "Rouge brique",
+    "autresNoms": [
+      "Brique"
+    ],
+    "hex": "#a03623",
+    "famille": "rouges",
+    "palier": 4,
+    "statut": "confirmé",
+    "ecartSources": 6,
+    "sources": [
+      "https://xkcd.com/color/rgb/",
+      "https://fr.wiktionary.org/wiki/brique"
+    ],
+    "voisines": [],
+    "repere": "Un mur de briques : un rouge cuit, qui tire sur le brun.",
+    "anecdote": null
+  },
+  {
+    "id": "ecarlate",
+    "nom": "Écarlate",
+    "autresNoms": [
+      "Rouge écarlate"
+    ],
+    "hex": "#e31d42",
+    "famille": "rouges",
+    "palier": 4,
+    "statut": "confirmé",
+    "ecartSources": 1.6,
+    "sources": [
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php",
+      "https://fr.wikipedia.org/wiki/%C3%89carlate"
+    ],
+    "voisines": [],
+    "repere": "Les joues de quelqu'un pris en faute : un rouge très vif.",
+    "anecdote": null
+  },
+  {
+    "id": "corail",
+    "nom": "Corail",
+    "autresNoms": [
+      "Rose corail"
+    ],
+    "hex": "#fc5a50",
+    "famille": "roses",
+    "palier": 4,
+    "statut": "confirmé",
+    "ecartSources": 5.4,
+    "sources": [
+      "https://xkcd.com/color/rgb/",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php",
+      "https://github.com/uwdata/color-naming-in-different-languages"
+    ],
+    "voisines": [],
+    "repere": "Un collier de corail : plus rouge et plus vif que le saumon.",
+    "anecdote": null
+  },
+  {
+    "id": "bois-de-rose",
+    "nom": "Bois de rose",
+    "autresNoms": [],
+    "hex": "#cc847c",
+    "famille": "roses",
+    "palier": 4,
+    "statut": "à arbitrer",
+    "ecartSources": 17.4,
+    "sources": [
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+    ],
+    "voisines": [],
+    "repere": "Un placage en bois de rose : un rose chaud, mêlé de brun.",
+    "anecdote": null
+  },
+  {
+    "id": "abricot",
+    "nom": "Abricot",
+    "autresNoms": [],
+    "hex": "#ffb16d",
+    "famille": "oranges",
+    "palier": 4,
+    "statut": "à arbitrer",
+    "ecartSources": 13,
+    "sources": [
+      "https://xkcd.com/color/rgb/"
+    ],
+    "voisines": [],
+    "repere": "La chair d'un abricot mûr : un orange clair et doux.",
+    "anecdote": null
+  },
+  {
+    "id": "cuivre",
+    "nom": "Cuivre",
+    "autresNoms": [],
+    "hex": "#b66325",
+    "famille": "oranges",
+    "palier": 4,
+    "statut": "confirmé",
+    "ecartSources": 6.1,
+    "sources": [
+      "https://xkcd.com/color/rgb/",
+      "https://fr.wiktionary.org/wiki/cuivre"
+    ],
+    "voisines": [],
+    "repere": "Une casserole en cuivre, sans son éclat : un brun orangé.",
+    "anecdote": null
+  },
+  {
+    "id": "kaki",
+    "nom": "Kaki",
+    "autresNoms": [
+      "Vert kaki"
+    ],
+    "hex": "#808941",
+    "famille": "verts",
+    "palier": 4,
+    "statut": "confirmé",
+    "ecartSources": 2.7,
+    "sources": [
+      "https://github.com/uwdata/color-naming-in-different-languages",
+      "https://fr.wiktionary.org/wiki/vert_kaki?action=edit&redlink=1",
+      "https://xkcd.com/color/rgb/",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+    ],
+    "voisines": [],
+    "repere": "Un sac à dos de l'armée : un vert poussiéreux, mêlé de jaune.",
+    "anecdote": null
+  },
+  {
+    "id": "vert-militaire",
+    "nom": "Vert militaire",
+    "autresNoms": [],
+    "hex": "#596643",
+    "famille": "verts",
+    "palier": 4,
+    "statut": "confirmé",
+    "ecartSources": 9.8,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/vert_militaire?action=edit&redlink=1",
+      "https://xkcd.com/color/rgb/"
+    ],
+    "voisines": [],
+    "repere": "Un casque de soldat : un vert sombre et éteint, presque gris.",
+    "anecdote": null
+  },
+  {
+    "id": "tilleul",
+    "nom": "Tilleul",
+    "autresNoms": [
+      "Vert tilleul"
+    ],
+    "hex": "#eff4a4",
+    "famille": "verts",
+    "palier": 4,
+    "statut": "à arbitrer",
+    "ecartSources": 3.6,
+    "sources": [
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php",
+      "https://people.csail.mit.edu/jaffer/Color/M.htm"
+    ],
+    "voisines": [],
+    "repere": "Une infusion de tilleul : un vert si pâle et si jaune qu'on hésite.",
+    "anecdote": null
+  },
+  {
+    "id": "pistache",
+    "nom": "Pistache",
+    "autresNoms": [
+      "Vert pistache"
+    ],
+    "hex": "#c8d8b8",
+    "famille": "verts",
+    "palier": 4,
+    "statut": "à arbitrer",
+    "ecartSources": 12.9,
+    "sources": [
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+    ],
+    "voisines": [],
+    "repere": "Une boule de glace à la pistache : un vert pâle et laiteux.",
+    "anecdote": null
+  },
+  {
+    "id": "vert-mousse",
+    "nom": "Vert mousse",
+    "autresNoms": [
+      "Mousse"
+    ],
+    "hex": "#679f5a",
+    "famille": "verts",
+    "palier": 4,
+    "statut": "confirmé",
+    "ecartSources": 8.1,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/vert_mousse",
+      "https://xkcd.com/color/rgb/",
+      "https://github.com/uwdata/color-naming-in-different-languages"
+    ],
+    "voisines": [],
+    "repere": "La mousse au pied d'un arbre : un vert moyen et doux, comme un tapis.",
+    "anecdote": null
+  },
+  {
+    "id": "bleu-nuit",
+    "nom": "Bleu nuit",
+    "autresNoms": [],
+    "hex": "#282c58",
+    "famille": "bleus",
+    "palier": 4,
+    "statut": "confirmé",
+    "ecartSources": 4.5,
+    "sources": [
+      "https://www.ral-farben.de/en/colour/ral-classic/ral-5022/9184",
+      "https://github.com/uwdata/color-naming-in-different-languages",
+      "https://www.w3.org/TR/css-color-4/#named-colors"
+    ],
+    "voisines": [],
+    "repere": "Le ciel une heure après le coucher du soleil : un bleu très sombre, un peu violet.",
+    "anecdote": null
+  },
+  {
+    "id": "bleu-electrique",
+    "nom": "Bleu électrique",
+    "autresNoms": [],
+    "hex": "#2c75ff",
+    "famille": "bleus",
+    "palier": 4,
+    "statut": "à arbitrer",
+    "ecartSources": 11.3,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/bleu_%C3%A9lectrique"
+    ],
+    "voisines": [],
+    "repere": "Une enseigne au néon bleu : un bleu si vif qu'il semble allumé.",
+    "anecdote": null
+  },
+  {
+    "id": "bleu-pastel",
+    "nom": "Bleu pastel",
+    "autresNoms": [],
+    "hex": "#93b4ce",
+    "famille": "bleus",
+    "palier": 4,
+    "statut": "confirmé",
+    "ecartSources": 5.5,
+    "sources": [
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php",
+      "https://github.com/uwdata/color-naming-in-different-languages",
+      "https://xkcd.com/color/rgb/"
+    ],
+    "voisines": [],
+    "repere": "Une grenouillère de bébé : un bleu clair, doux et poudré.",
+    "anecdote": null
+  },
+  {
+    "id": "bleu-de-prusse",
+    "nom": "Bleu de Prusse",
+    "autresNoms": [],
+    "hex": "#284860",
+    "famille": "bleus",
+    "palier": 4,
+    "statut": "confirmé",
+    "ecartSources": 6,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/bleu_de_Prusse",
+      "https://xkcd.com/color/rgb/",
+      "https://github.com/uwdata/color-naming-in-different-languages"
+    ],
+    "voisines": [],
+    "repere": "L'encre d'un vieux stylo-plume : un bleu sombre et sourd, un peu vert.",
+    "anecdote": null
+  },
+  {
+    "id": "bleu-paon",
+    "nom": "Bleu paon",
+    "autresNoms": [],
+    "hex": "#016795",
+    "famille": "bleus",
+    "palier": 4,
+    "statut": "confirmé",
+    "ecartSources": 9.8,
+    "sources": [
+      "https://xkcd.com/color/rgb/",
+      "https://fr.wiktionary.org/wiki/bleu_paon"
+    ],
+    "voisines": [],
+    "repere": "Le cou d'un paon : un bleu intense avec un soupçon de vert.",
+    "anecdote": null
+  },
+  {
+    "id": "orchidee",
+    "nom": "Orchidée",
+    "autresNoms": [],
+    "hex": "#da70d6",
+    "famille": "violets",
+    "palier": 4,
+    "statut": "confirmé",
+    "ecartSources": 4,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/orchid%C3%A9e",
+      "https://xkcd.com/color/rgb/"
+    ],
+    "voisines": [],
+    "repere": "Une orchidée en pot : un violet rose, vif et clair.",
+    "anecdote": null
+  },
+  {
+    "id": "noisette",
+    "nom": "Noisette",
+    "autresNoms": [],
+    "hex": "#a07042",
+    "famille": "bruns",
+    "palier": 4,
+    "statut": "confirmé",
+    "ecartSources": 9.3,
+    "sources": [
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php",
+      "https://fr.wiktionary.org/wiki/noisette"
+    ],
+    "voisines": [],
+    "repere": "La coque d'une noisette : un brun moyen et doré.",
+    "anecdote": null
+  },
+  {
+    "id": "sable",
+    "nom": "Sable",
+    "autresNoms": [],
+    "hex": "#d7be7a",
+    "famille": "beiges et blancs",
+    "palier": 4,
+    "statut": "confirmé",
+    "ecartSources": 4,
+    "sources": [
+      "https://github.com/uwdata/color-naming-in-different-languages",
+      "https://xkcd.com/color/rgb/",
+      "https://www.ral-farben.de/en/colour/ral-classic/ral-1002/9085"
+    ],
+    "voisines": [],
+    "repere": "Une dune au soleil : un beige doré.",
+    "anecdote": null
+  },
+  {
+    "id": "gris-beton",
+    "nom": "Gris béton",
+    "autresNoms": [
+      "Ciment"
+    ],
+    "hex": "#a5a391",
+    "famille": "gris et noirs",
+    "palier": 4,
+    "statut": "à arbitrer",
+    "ecartSources": 12.9,
+    "sources": [
+      "https://xkcd.com/color/rgb/"
+    ],
+    "voisines": [],
+    "repere": "Un mur de parking : un gris clair, jauni et poussiéreux.",
+    "anecdote": null
+  },
+  {
+    "id": "rouge-cerise",
+    "nom": "Rouge cerise",
+    "autresNoms": [
+      "Cerise"
+    ],
+    "hex": "#bc0c0c",
+    "famille": "rouges",
+    "palier": 5,
+    "statut": "confirmé",
+    "ecartSources": 9.5,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/rouge_cerise",
+      "https://xkcd.com/color/rgb/"
+    ],
+    "voisines": [],
+    "repere": "Une cerise bien mûre : un rouge plein, ni orange ni rose.",
+    "anecdote": null
+  },
+  {
+    "id": "vermillon",
+    "nom": "Vermillon",
+    "autresNoms": [
+      "Rouge vermillon"
+    ],
+    "hex": "#ee442f",
+    "famille": "rouges",
+    "palier": 5,
+    "statut": "confirmé",
+    "ecartSources": 4.3,
+    "sources": [
+      "https://github.com/uwdata/color-naming-in-different-languages",
+      "https://xkcd.com/color/rgb/",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php",
+      "https://fr.wiktionary.org/wiki/vermillon"
+    ],
+    "voisines": [],
+    "repere": "Les portiques des sanctuaires japonais : un rouge vif qui penche vers l'orange.",
+    "anecdote": null
+  },
+  {
+    "id": "framboise",
+    "nom": "Framboise",
+    "autresNoms": [
+      "Rouge framboise"
+    ],
+    "hex": "#b00149",
+    "famille": "rouges",
+    "palier": 5,
+    "statut": "confirmé",
+    "ecartSources": 1.2,
+    "sources": [
+      "https://xkcd.com/color/rgb/",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php",
+      "https://www.ral-farben.de/en/colour/ral-classic/ral-3027/9147",
+      "https://fr.wiktionary.org/wiki/framboise"
+    ],
+    "voisines": [
+      "pourpre"
+    ],
+    "repere": "Une framboise écrasée : un rouge rosé, plus sombre que le rubis.",
+    "anecdote": null
+  },
+  {
+    "id": "rose-dragee",
+    "nom": "Rose dragée",
+    "autresNoms": [
+      "Dragée"
+    ],
+    "hex": "#febfd2",
+    "famille": "roses",
+    "palier": 5,
+    "statut": "confirmé",
+    "ecartSources": 9.1,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/rose_drag%C3%A9e",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+    ],
+    "voisines": [],
+    "repere": "Une dragée de baptême : un rose pâle, net et un peu froid.",
+    "anecdote": null
+  },
+  {
+    "id": "ocre",
+    "nom": "Ocre",
+    "autresNoms": [
+      "Ocre jaune"
+    ],
+    "hex": "#c9a24e",
+    "famille": "jaunes",
+    "palier": 5,
+    "statut": "confirmé",
+    "ecartSources": 6.3,
+    "sources": [
+      "https://github.com/uwdata/color-naming-in-different-languages",
+      "https://xkcd.com/color/rgb/",
+      "https://www.ral-farben.de/en/colour/ral-classic/ral-1024/9103"
+    ],
+    "voisines": [],
+    "repere": "Un enduit de façade en Provence : un jaune de terre, doux et mat.",
+    "anecdote": null
+  },
+  {
+    "id": "miel",
+    "nom": "Miel",
+    "autresNoms": [
+      "Jaune miel"
+    ],
+    "hex": "#bc9611",
+    "famille": "jaunes",
+    "palier": 5,
+    "statut": "confirmé",
+    "ecartSources": 5.7,
+    "sources": [
+      "https://www.ral-farben.de/en/colour/ral-classic/ral-1005/9088",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php",
+      "https://fr.wiktionary.org/wiki/miel"
+    ],
+    "voisines": [],
+    "repere": "Un pot de miel foncé : un jaune sombre qui tire sur le brun.",
+    "anecdote": null
+  },
+  {
+    "id": "jaune-paille",
+    "nom": "Jaune paille",
+    "autresNoms": [
+      "Paille"
+    ],
+    "hex": "#fcf679",
+    "famille": "jaunes",
+    "palier": 5,
+    "statut": "confirmé",
+    "ecartSources": 7.1,
+    "sources": [
+      "https://xkcd.com/color/rgb/",
+      "https://fr.wiktionary.org/wiki/jaune_paille"
+    ],
+    "voisines": [],
+    "repere": "Une botte de paille au soleil : un jaune pâle et lumineux.",
+    "anecdote": null
+  },
+  {
+    "id": "jade",
+    "nom": "Jade",
+    "autresNoms": [
+      "Vert jade"
+    ],
+    "hex": "#1fa774",
+    "famille": "verts",
+    "palier": 5,
+    "statut": "confirmé",
+    "ecartSources": 7.7,
+    "sources": [
+      "https://xkcd.com/color/rgb/",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+    ],
+    "voisines": [],
+    "repere": "Une statuette en jade : un vert qui penche vers le bleu.",
+    "anecdote": null
+  },
+  {
+    "id": "vert-bouteille",
+    "nom": "Vert bouteille",
+    "autresNoms": [],
+    "hex": "#044a05",
+    "famille": "verts",
+    "palier": 5,
+    "statut": "confirmé",
+    "ecartSources": 3.9,
+    "sources": [
+      "https://xkcd.com/color/rgb/",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+    ],
+    "voisines": [],
+    "repere": "Une bouteille de vin vide : un vert presque noir.",
+    "anecdote": null
+  },
+  {
+    "id": "vert-gazon",
+    "nom": "Vert gazon",
+    "autresNoms": [],
+    "hex": "#3a9d23",
+    "famille": "verts",
+    "palier": 5,
+    "statut": "confirmé",
+    "ecartSources": 2,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/vert_gazon?action=edit&redlink=1",
+      "https://xkcd.com/color/rgb/",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+    ],
+    "voisines": [],
+    "repere": "Une pelouse bien arrosée : un vert franc et soutenu.",
+    "anecdote": null
+  },
+  {
+    "id": "azur",
+    "nom": "Azur",
+    "autresNoms": [
+      "Bleu azur"
+    ],
+    "hex": "#1e7fcb",
+    "famille": "bleus",
+    "palier": 5,
+    "statut": "confirmé",
+    "ecartSources": 4.2,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/azur",
+      "https://github.com/uwdata/color-naming-in-different-languages",
+      "https://xkcd.com/color/rgb/"
+    ],
+    "voisines": [],
+    "repere": "La Méditerranée vue de la corniche : un bleu franc, ni clair ni foncé.",
+    "anecdote": null
+  },
+  {
+    "id": "bleu-acier",
+    "nom": "Bleu acier",
+    "autresNoms": [],
+    "hex": "#5a7d9a",
+    "famille": "bleus",
+    "palier": 5,
+    "statut": "confirmé",
+    "ecartSources": 4.6,
+    "sources": [
+      "https://xkcd.com/color/rgb/",
+      "https://github.com/uwdata/color-naming-in-different-languages",
+      "https://www.w3.org/TR/css-color-4/#named-colors",
+      "https://fr.wiktionary.org/wiki/bleu_acier"
+    ],
+    "voisines": [],
+    "repere": "Une lame de couteau sous un ciel gris : un bleu froid, mêlé de gris.",
+    "anecdote": null
+  },
+  {
+    "id": "saphir",
+    "nom": "Saphir",
+    "autresNoms": [
+      "Bleu saphir"
+    ],
+    "hex": "#0333b6",
+    "famille": "bleus",
+    "palier": 5,
+    "statut": "confirmé",
+    "ecartSources": 2.1,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/saphir",
+      "https://xkcd.com/color/rgb/"
+    ],
+    "voisines": [],
+    "repere": "La pierre d'une bague de fiançailles : un bleu profond et très pur.",
+    "anecdote": null
+  },
+  {
+    "id": "bleuet",
+    "nom": "Bleuet",
+    "autresNoms": [
+      "Bleu bleuet"
+    ],
+    "hex": "#5573af",
+    "famille": "bleus",
+    "palier": 5,
+    "statut": "confirmé",
+    "ecartSources": 5.1,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/bleu_bleuet",
+      "https://xkcd.com/color/rgb/",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+    ],
+    "voisines": [],
+    "repere": "La fleur des champs de blé : un bleu doux, un peu violet.",
+    "anecdote": null
+  },
+  {
+    "id": "aubergine",
+    "nom": "Aubergine",
+    "autresNoms": [],
+    "hex": "#370028",
+    "famille": "violets",
+    "palier": 5,
+    "statut": "confirmé",
+    "ecartSources": 3.8,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/aubergine",
+      "https://xkcd.com/color/rgb/"
+    ],
+    "voisines": [],
+    "repere": "La peau d'une aubergine : un violet presque noir.",
+    "anecdote": null
+  },
+  {
+    "id": "amethyste",
+    "nom": "Améthyste",
+    "autresNoms": [],
+    "hex": "#884da7",
+    "famille": "violets",
+    "palier": 5,
+    "statut": "confirmé",
+    "ecartSources": 7.3,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/am%C3%A9thyste",
+      "https://xkcd.com/color/rgb/"
+    ],
+    "voisines": [],
+    "repere": "Une géode d'améthyste : un violet franc et soutenu.",
+    "anecdote": null
+  },
+  {
+    "id": "indigo",
+    "nom": "Indigo",
+    "autresNoms": [
+      "Bleu indigo"
+    ],
+    "hex": "#5343b8",
+    "famille": "violets",
+    "palier": 5,
+    "statut": "à arbitrer",
+    "ecartSources": 10.6,
+    "sources": [
+      "https://github.com/uwdata/color-naming-in-different-languages"
+    ],
+    "voisines": [],
+    "repere": "La teinture d'un jean brut : un bleu foncé qui penche vers le violet.",
+    "anecdote": null
+  },
+  {
+    "id": "brou-de-noix",
+    "nom": "Brou de noix",
+    "autresNoms": [],
+    "hex": "#3f2204",
+    "famille": "bruns",
+    "palier": 5,
+    "statut": "source unique",
+    "ecartSources": null,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/brou_de_noix"
+    ],
+    "voisines": [],
+    "repere": "La teinture des vieux parquets : un brun presque noir.",
+    "anecdote": null
+  },
+  {
+    "id": "grege",
+    "nom": "Grège",
+    "autresNoms": [],
+    "hex": "#bbae98",
+    "famille": "beiges et blancs",
+    "palier": 5,
+    "statut": "source unique",
+    "ecartSources": null,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/gr%C3%A8ge"
+    ],
+    "voisines": [],
+    "repere": "Un pull en laine non teinte : à mi-chemin du gris et du beige.",
+    "anecdote": null
+  },
+  {
+    "id": "gris-tourterelle",
+    "nom": "Gris tourterelle",
+    "autresNoms": [],
+    "hex": "#bbacac",
+    "famille": "gris et noirs",
+    "palier": 5,
+    "statut": "confirmé",
+    "ecartSources": 9.1,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/tourterelle",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+    ],
+    "voisines": [],
+    "repere": "Le plumage d'une tourterelle : un gris clair, légèrement rosé.",
+    "anecdote": null
+  },
+  {
+    "id": "carmin",
+    "nom": "Carmin",
+    "autresNoms": [
+      "Rouge carmin"
+    ],
+    "hex": "#960018",
+    "famille": "rouges",
+    "palier": 6,
+    "statut": "confirmé",
+    "ecartSources": 1.9,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/carmin",
+      "https://xkcd.com/color/rgb/",
+      "https://www.ral-farben.de/en/colour/ral-classic/ral-3002/9129"
+    ],
+    "voisines": [
+      "rouge-sang"
+    ],
+    "repere": "Un rouge à lèvres de soirée : un rouge profond et froid, sans trace d'orange.",
+    "anecdote": null
+  },
+  {
+    "id": "pourpre",
+    "nom": "Pourpre",
+    "autresNoms": [
+      "Rouge pourpre"
+    ],
+    "hex": "#9e0e40",
+    "famille": "rouges",
+    "palier": 6,
+    "statut": "à arbitrer",
+    "ecartSources": 11.4,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/pourpre"
+    ],
+    "voisines": [
+      "framboise"
+    ],
+    "repere": "Le manteau d'un empereur romain : un rouge profond, à peine violacé.",
+    "anecdote": null
+  },
+  {
+    "id": "orange-brule",
+    "nom": "Orange brûlé",
+    "autresNoms": [],
+    "hex": "#cc5500",
+    "famille": "oranges",
+    "palier": 6,
+    "statut": "confirmé",
+    "ecartSources": 3.4,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/orange_br%C3%BBl%C3%A9e?action=edit&redlink=1",
+      "https://xkcd.com/color/rgb/"
+    ],
+    "voisines": [],
+    "repere": "Un zeste d'orange trop grillé : un orange sombre, comme roussi.",
+    "anecdote": null
+  },
+  {
+    "id": "jaune-poussin",
+    "nom": "Jaune poussin",
+    "autresNoms": [
+      "Poussin"
+    ],
+    "hex": "#f7e35f",
+    "famille": "jaunes",
+    "palier": 6,
+    "statut": "source unique",
+    "ecartSources": null,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/jaune_poussin?action=edit&redlink=1"
+    ],
+    "voisines": [],
+    "repere": "Le duvet d'un poussin : un jaune doux et tendre.",
+    "anecdote": null
+  },
+  {
+    "id": "ble",
+    "nom": "Blé",
+    "autresNoms": [],
+    "hex": "#f3ce75",
+    "famille": "jaunes",
+    "palier": 6,
+    "statut": "confirmé",
+    "ecartSources": 3.9,
+    "sources": [
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php",
+      "https://xkcd.com/color/rgb/",
+      "https://www.w3.org/TR/css-color-4/#named-colors"
+    ],
+    "voisines": [],
+    "repere": "Un champ de blé en juillet : un jaune doré et doux.",
+    "anecdote": null
+  },
+  {
+    "id": "vert-amande",
+    "nom": "Vert amande",
+    "autresNoms": [
+      "Amande"
+    ],
+    "hex": "#a7ba8c",
+    "famille": "verts",
+    "palier": 6,
+    "statut": "à arbitrer",
+    "ecartSources": 10.5,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Amande_(couleur)"
+    ],
+    "voisines": [],
+    "repere": "La peau duveteuse d'une amande fraîche : un vert pâle et grisé.",
+    "anecdote": null
+  },
+  {
+    "id": "celadon",
+    "nom": "Céladon",
+    "autresNoms": [
+      "Vert céladon"
+    ],
+    "hex": "#83a697",
+    "famille": "verts",
+    "palier": 6,
+    "statut": "à arbitrer",
+    "ecartSources": 10.2,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/vert_c%C3%A9ladon"
+    ],
+    "voisines": [],
+    "repere": "Une céramique chinoise ancienne : un vert pâle, gris et bleuté.",
+    "anecdote": null
+  },
+  {
+    "id": "vert-de-gris",
+    "nom": "Vert-de-gris",
+    "autresNoms": [],
+    "hex": "#95a595",
+    "famille": "verts",
+    "palier": 6,
+    "statut": "à arbitrer",
+    "ecartSources": 16.6,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/vert_de_gris"
+    ],
+    "voisines": [],
+    "repere": "Une vieille statue en bronze : un gris qui a verdi.",
+    "anecdote": null
+  },
+  {
+    "id": "chartreuse",
+    "nom": "Chartreuse",
+    "autresNoms": [
+      "Vert chartreuse"
+    ],
+    "hex": "#c2f732",
+    "famille": "verts",
+    "palier": 6,
+    "statut": "confirmé",
+    "ecartSources": 1.4,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/vert_chartreuse",
+      "https://xkcd.com/color/rgb/",
+      "https://www.w3.org/TR/css-color-4/#named-colors"
+    ],
+    "voisines": [],
+    "repere": "Un verre de liqueur de chartreuse : un jaune-vert électrique.",
+    "anecdote": null
+  },
+  {
+    "id": "bleu-cobalt",
+    "nom": "Bleu cobalt",
+    "autresNoms": [
+      "Bleu de cobalt"
+    ],
+    "hex": "#015ba7",
+    "famille": "bleus",
+    "palier": 6,
+    "statut": "à arbitrer",
+    "ecartSources": 7.1,
+    "sources": [
+      "https://fr.wikipedia.org/wiki/Bleu_de_cobalt",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php",
+      "https://fr.wiktionary.org/wiki/bleu_de_cobalt"
+    ],
+    "voisines": [],
+    "repere": "Un flacon de pharmacie en verre bleu : un bleu intense et profond.",
+    "anecdote": null
+  },
+  {
+    "id": "aigue-marine",
+    "nom": "Aigue-marine",
+    "autresNoms": [],
+    "hex": "#acd8e2",
+    "famille": "bleus",
+    "palier": 6,
+    "statut": "à arbitrer",
+    "ecartSources": 13.1,
+    "sources": [
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+    ],
+    "voisines": [],
+    "repere": "La pierre fine couleur d'eau de mer : un bleu très pâle, à peine vert.",
+    "anecdote": null
+  },
+  {
+    "id": "bleu-majorelle",
+    "nom": "Bleu Majorelle",
+    "autresNoms": [],
+    "hex": "#6050dc",
+    "famille": "bleus",
+    "palier": 6,
+    "statut": "source unique",
+    "ecartSources": null,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/bleu_Majorelle"
+    ],
+    "voisines": [],
+    "repere": "Les murs du jardin Majorelle, à Marrakech : un bleu vif qui vire au violet.",
+    "anecdote": null
+  },
+  {
+    "id": "parme",
+    "nom": "Parme",
+    "autresNoms": [],
+    "hex": "#c39fc3",
+    "famille": "violets",
+    "palier": 6,
+    "statut": "confirmé",
+    "ecartSources": 8.9,
+    "sources": [
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php",
+      "https://fr.wiktionary.org/wiki/parme"
+    ],
+    "voisines": [],
+    "repere": "Un bouquet de violettes de Parme : un mauve pâle et grisé.",
+    "anecdote": null
+  },
+  {
+    "id": "pervenche",
+    "nom": "Pervenche",
+    "autresNoms": [
+      "Bleu pervenche"
+    ],
+    "hex": "#8e82fe",
+    "famille": "violets",
+    "palier": 6,
+    "statut": "à arbitrer",
+    "ecartSources": 11.8,
+    "sources": [
+      "https://xkcd.com/color/rgb/"
+    ],
+    "voisines": [],
+    "repere": "La pervenche des sous-bois : un bleu clair qui hésite avec le mauve.",
+    "anecdote": null
+  },
+  {
+    "id": "terre-de-sienne",
+    "nom": "Terre de Sienne",
+    "autresNoms": [],
+    "hex": "#8e5434",
+    "famille": "bruns",
+    "palier": 6,
+    "statut": "confirmé",
+    "ecartSources": 4.5,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/terre_de_Sienne",
+      "https://www.w3.org/TR/css-color-4/#named-colors",
+      "https://xkcd.com/color/rgb/"
+    ],
+    "voisines": [],
+    "repere": "Les toits de Sienne, en Italie : un brun rougeâtre, couleur de terre.",
+    "anecdote": null
+  },
+  {
+    "id": "creme",
+    "nom": "Crème",
+    "autresNoms": [
+      "Blanc crème"
+    ],
+    "hex": "#fdf1b8",
+    "famille": "beiges et blancs",
+    "palier": 6,
+    "statut": "confirmé",
+    "ecartSources": 4.4,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/blanc_cr%C3%A8me",
+      "https://xkcd.com/color/rgb/"
+    ],
+    "voisines": [],
+    "repere": "Un pot de crème épaisse : un blanc jaune et onctueux.",
+    "anecdote": null
+  },
+  {
+    "id": "vanille",
+    "nom": "Vanille",
+    "autresNoms": [],
+    "hex": "#e1ce9a",
+    "famille": "beiges et blancs",
+    "palier": 6,
+    "statut": "à arbitrer",
+    "ecartSources": 15.8,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/vanille"
+    ],
+    "voisines": [],
+    "repere": "Une boule de glace à la vanille : un beige jaune pâle.",
+    "anecdote": null
+  },
+  {
+    "id": "coquille-d-oeuf",
+    "nom": "Coquille d'œuf",
+    "autresNoms": [],
+    "hex": "#fde9e0",
+    "famille": "beiges et blancs",
+    "palier": 6,
+    "statut": "confirmé",
+    "ecartSources": 2,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/coquille_d%E2%80%99%C5%93uf",
+      "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+    ],
+    "voisines": [],
+    "repere": "La coquille d'un œuf clair : un blanc à peine rosé.",
+    "anecdote": null
+  },
+  {
+    "id": "blanc-casse",
+    "nom": "Blanc cassé",
+    "autresNoms": [],
+    "hex": "#fefee2",
+    "famille": "beiges et blancs",
+    "palier": 6,
+    "statut": "confirmé",
+    "ecartSources": 0.4,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/blanc_cass%C3%A9",
+      "https://xkcd.com/color/rgb/"
+    ],
+    "voisines": [
+      "ivoire"
+    ],
+    "repere": "Un mur blanc repeint il y a dix ans : un blanc qui ne l'est plus tout à fait.",
+    "anecdote": null
+  },
+  {
+    "id": "mastic",
+    "nom": "Mastic",
+    "autresNoms": [],
+    "hex": "#b3b191",
+    "famille": "beiges et blancs",
+    "palier": 6,
+    "statut": "confirmé",
+    "ecartSources": 6,
+    "sources": [
+      "https://fr.wiktionary.org/wiki/mastic",
+      "https://xkcd.com/color/rgb/"
+    ],
+    "voisines": [],
+    "repere": "Le mastic des vieilles fenêtres : un beige gris, un peu vert.",
+    "anecdote": null
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "name": "nuancier",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "catalogue": "node outils/construire.js"
+  }
+}

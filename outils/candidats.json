@@ -1,0 +1,3688 @@
+{
+  "sources": {
+    "wiktionnaire": {
+      "nom": "Wiktionnaire",
+      "url": "https://fr.wiktionary.org/wiki/Th%C3%A9saurus:couleur/fran%C3%A7ais",
+      "licence": "CC BY-SA 4.0",
+      "note": "Relevé par le paquet npm recueil-de-couleur 0.13.0. Mêmes valeurs que Wikipédia, à de rares exceptions près."
+    },
+    "francophones": {
+      "nom": "Francophones",
+      "url": "https://github.com/uwdata/color-naming-in-different-languages",
+      "licence": "CC BY 4.0",
+      "note": "Étude LabintheWild (université de Washington) : couleur médiane de celles que des francophones ont nommées ainsi à l'écran."
+    },
+    "anglophones": {
+      "nom": "Anglophones",
+      "url": "https://xkcd.com/color/rgb/",
+      "licence": "CC0",
+      "note": "Enquête xkcd, pour le nom anglais équivalent. Les faux amis sont écartés."
+    },
+    "dmc": {
+      "nom": "Fil DMC",
+      "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php",
+      "note": "Fils à broder, liste de Marcel Délèze. Jamais utilisé comme seule source."
+    },
+    "ral": {
+      "nom": "RAL",
+      "url": "https://www.ral-farben.de/en/all-ral-colours",
+      "note": "Nuancier industriel : valeurs affichées par le site officiel, noms français relevés sur couleursral.fr."
+    },
+    "web": {
+      "nom": "Web",
+      "url": "https://www.w3.org/TR/css-color-4/#named-colors",
+      "note": "Couleur nommée de la norme CSS, pour le nom anglais équivalent."
+    },
+    "photos": {
+      "nom": "Photos",
+      "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/",
+      "licence": "CC BY-NC-SA 3.0",
+      "note": "Thésaurus de l'EPFL, calculé à partir d'images trouvées en ligne. Affiché à titre indicatif, il ne compte ni pour ni contre : ses valeurs sont ternes et parfois hors sujet (« taupe » y est vert)."
+    },
+    "chevreul": {
+      "nom": "Chevreul, 1861",
+      "url": "https://fr.wikipedia.org/wiki/Bleu_canard",
+      "note": "Relevé du chimiste Michel-Eugène Chevreul, converti pour l'écran par des contributeurs de Wikipédia."
+    },
+    "maerz": {
+      "nom": "Maerz et Paul, 1930",
+      "url": "https://people.csail.mit.edu/jaffer/Color/M.htm",
+      "note": "Dictionnaire de couleurs américain, ramené aux 267 couleurs types ISCC-NBS."
+    },
+    "nuancier": {
+      "nom": "Autre nuancier",
+      "url": "https://fr.wikipedia.org/wiki/Noms_et_adjectifs_de_couleur",
+      "note": "Papier, crayon ou peinture d'art, cité par l'article de Wikipédia."
+    }
+  },
+  "nuances": {
+    "bordeaux": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#6d071a",
+          "nom": "bordeaux",
+          "url": "https://fr.wiktionary.org/wiki/bordeaux"
+        },
+        {
+          "source": "francophones",
+          "hex": "#872840",
+          "reponses": 69,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#610023",
+          "nom": "burgundy",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#ab3357",
+          "nom": "bordeaux",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "photos",
+          "hex": "#53141e",
+          "nom": "bordeaux",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "fuchsia": {
+      "retenue": "francophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#fd3f92",
+          "nom": "fuchsia",
+          "url": "https://fr.wiktionary.org/wiki/fuchsia"
+        },
+        {
+          "source": "francophones",
+          "hex": "#d53eb1",
+          "reponses": 53,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#ed0dd9",
+          "nom": "fuchsia",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#f3478b",
+          "nom": "fuschia",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        }
+      ]
+    },
+    "saumon": {
+      "retenue": "web",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#f88e55",
+          "nom": "saumon",
+          "url": "https://fr.wiktionary.org/wiki/saumon"
+        },
+        {
+          "source": "francophones",
+          "hex": "#eb9288",
+          "reponses": 29,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#ff796c",
+          "nom": "salmon",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#fd9c97",
+          "nom": "saumon",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "ral",
+          "hex": "#be6954",
+          "nom": "RAL 3022",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-3022/9144"
+        },
+        {
+          "source": "web",
+          "hex": "#fa8072",
+          "nom": "salmon",
+          "url": "https://www.w3.org/TR/css-color-4/#named-colors"
+        },
+        {
+          "source": "photos",
+          "hex": "#cc8a77",
+          "nom": "saumon",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "mandarine": {
+      "retenue": "anglophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#fea347",
+          "nom": "mandarine",
+          "url": "https://fr.wiktionary.org/wiki/mandarine"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#ff9408",
+          "nom": "tangerine",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#ffa32b",
+          "nom": "mandarine",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "photos",
+          "hex": "#c7571e",
+          "nom": "mandarine",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "rouille": {
+      "retenue": "anglophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#985717",
+          "nom": "rouille",
+          "url": "https://fr.wiktionary.org/wiki/rouille"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#a83c09",
+          "nom": "rust",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#e55c1f",
+          "nom": "rouille",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "photos",
+          "hex": "#8c4125",
+          "nom": "rouille",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ],
+      "raison": "Un brun au Wiktionnaire, un orange vif pour le fil DMC. Je propose la valeur du milieu."
+    },
+    "jaune-citron": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#f8fe3d",
+          "nom": "jaune citron",
+          "url": "https://fr.wiktionary.org/wiki/jaune_citron"
+        },
+        {
+          "source": "francophones",
+          "hex": "#b8e270",
+          "reponses": 5,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#fdff38",
+          "nom": "lemon yellow",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#fded54",
+          "nom": "citron",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "ral",
+          "hex": "#cfb539",
+          "nom": "RAL 1012",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-1012/9092"
+        },
+        {
+          "source": "photos",
+          "hex": "#efe276",
+          "nom": "jaune citron",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "moutarde": {
+      "retenue": "francophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#c8d001",
+          "nom": "moutarde",
+          "url": "https://fr.wiktionary.org/wiki/moutarde"
+        },
+        {
+          "source": "francophones",
+          "hex": "#d3b031",
+          "reponses": 24,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#ceb301",
+          "nom": "mustard",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#cd9d37",
+          "nom": "moutarde",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "photos",
+          "hex": "#c1904b",
+          "nom": "moutarde",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "vert-olive": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#718e24",
+          "nom": "vert olive",
+          "url": "https://fr.wiktionary.org/wiki/vert_olive"
+        },
+        {
+          "source": "francophones",
+          "hex": "#84a748",
+          "reponses": 13,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#677a04",
+          "nom": "olive green",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#94ab4f",
+          "nom": "vert olive",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "ral",
+          "hex": "#4f553e",
+          "nom": "RAL 6003",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-6003/9192"
+        },
+        {
+          "source": "web",
+          "hex": "#808000",
+          "nom": "olive",
+          "url": "https://www.w3.org/TR/css-color-4/#named-colors"
+        },
+        {
+          "source": "photos",
+          "hex": "#909e61",
+          "nom": "vert olive",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ],
+      "raison": "Trois sources sont proches de cette valeur. RAL, un nuancier de peintures industrielles, est bien plus sombre."
+    },
+    "vert-canard": {
+      "retenue": "chevreul",
+      "valeurs": [
+        {
+          "source": "dmc",
+          "hex": "#559392",
+          "nom": "vert canard",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "chevreul",
+          "hex": "#30625e",
+          "nom": "3 vert-bleu 13 ton",
+          "url": "https://fr.wikipedia.org/wiki/Bleu_canard"
+        },
+        {
+          "source": "maerz",
+          "hex": "#004b49",
+          "nom": "duck green",
+          "url": "https://people.csail.mit.edu/jaffer/Color/M.htm"
+        }
+      ],
+      "raison": "Chevreul l'a relevé en 1861 sur le canard lui-même, et un dictionnaire américain de 1930 s'accorde avec lui. Le fil DMC est bien plus clair."
+    },
+    "vert-foret": {
+      "retenue": "francophones",
+      "valeurs": [
+        {
+          "source": "francophones",
+          "hex": "#447747",
+          "reponses": 18,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#06470c",
+          "nom": "forest green",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "web",
+          "hex": "#228b22",
+          "nom": "forestgreen",
+          "url": "https://www.w3.org/TR/css-color-4/#named-colors"
+        },
+        {
+          "source": "photos",
+          "hex": "#1c3f29",
+          "nom": "vert forêt",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ],
+      "raison": "C'est la valeur médiane de 18 réponses de francophones. Les anglophones et les photos le voient bien plus sombre, le web plus vif."
+    },
+    "vert-pomme": {
+      "retenue": "anglophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#34c924",
+          "nom": "vert pomme",
+          "url": "https://fr.wiktionary.org/wiki/vert_pomme"
+        },
+        {
+          "source": "francophones",
+          "hex": "#a1e143",
+          "reponses": 28,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#76cd26",
+          "nom": "apple green",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#7fb335",
+          "nom": "vert pomme",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        }
+      ]
+    },
+    "bleu-marine": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#03224c",
+          "nom": "bleu marine",
+          "url": "https://fr.wiktionary.org/wiki/bleu_marine"
+        },
+        {
+          "source": "francophones",
+          "hex": "#1f3178",
+          "reponses": 62,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#001146",
+          "nom": "navy blue",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#0e365c",
+          "nom": "bleu marine",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "web",
+          "hex": "#000080",
+          "nom": "navy",
+          "url": "https://www.w3.org/TR/css-color-4/#named-colors"
+        },
+        {
+          "source": "photos",
+          "hex": "#25273d",
+          "nom": "bleu marine",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "bleu-ciel": {
+      "retenue": "francophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#77b5fe",
+          "nom": "bleu ciel",
+          "url": "https://fr.wiktionary.org/wiki/bleu_ciel"
+        },
+        {
+          "source": "francophones",
+          "hex": "#7ec8ee",
+          "reponses": 49,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#75bbfd",
+          "nom": "sky blue",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#c0ccde",
+          "nom": "bleu ciel",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "ral",
+          "hex": "#3172ad",
+          "nom": "RAL 5015",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-5015/9178"
+        },
+        {
+          "source": "web",
+          "hex": "#87ceeb",
+          "nom": "skyblue",
+          "url": "https://www.w3.org/TR/css-color-4/#named-colors"
+        }
+      ]
+    },
+    "turquoise": {
+      "retenue": "francophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#26feea",
+          "nom": "turquoise",
+          "url": "https://fr.wiktionary.org/wiki/turquoise"
+        },
+        {
+          "source": "francophones",
+          "hex": "#51d2c4",
+          "reponses": 92,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#06c2ac",
+          "nom": "turquoise",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#04c4ca",
+          "nom": "turquoise",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "ral",
+          "hex": "#47848d",
+          "nom": "RAL 5018",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-5018/9180"
+        },
+        {
+          "source": "web",
+          "hex": "#40e0d0",
+          "nom": "turquoise",
+          "url": "https://www.w3.org/TR/css-color-4/#named-colors"
+        },
+        {
+          "source": "photos",
+          "hex": "#7dc9d0",
+          "nom": "turquoise",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "bleu-roi": {
+      "retenue": "francophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#328de8",
+          "nom": "bleu roi",
+          "url": "https://fr.wiktionary.org/wiki/bleu_roi"
+        },
+        {
+          "source": "francophones",
+          "hex": "#2a4dcf",
+          "reponses": 29,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#0504aa",
+          "nom": "royal blue",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "web",
+          "hex": "#4169e1",
+          "nom": "royalblue",
+          "url": "https://www.w3.org/TR/css-color-4/#named-colors"
+        }
+      ]
+    },
+    "lavande": {
+      "retenue": "francophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#9784ed",
+          "nom": "lavande",
+          "url": "https://fr.wiktionary.org/wiki/lavande"
+        },
+        {
+          "source": "francophones",
+          "hex": "#ae93e2",
+          "reponses": 36,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#c79fef",
+          "nom": "lavender",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#a3aed1",
+          "nom": "lavande",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "photos",
+          "hex": "#7c7198",
+          "nom": "lavande",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "prune": {
+      "retenue": "anglophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#811453",
+          "nom": "prune",
+          "url": "https://fr.wiktionary.org/wiki/prune"
+        },
+        {
+          "source": "francophones",
+          "hex": "#723761",
+          "reponses": 17,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#580f41",
+          "nom": "plum",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#572433",
+          "nom": "prune",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "photos",
+          "hex": "#542b40",
+          "nom": "prune",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "chocolat": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#5a3a22",
+          "nom": "chocolat",
+          "url": "https://fr.wiktionary.org/wiki/chocolat"
+        },
+        {
+          "source": "francophones",
+          "hex": "#4a2227",
+          "reponses": 3,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#3d1c02",
+          "nom": "chocolate",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#7a451f",
+          "nom": "chocolat",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "ral",
+          "hex": "#42332e",
+          "nom": "RAL 8017",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-8017/9275"
+        },
+        {
+          "source": "photos",
+          "hex": "#4f3122",
+          "nom": "chocolat",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "ivoire": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#fefed5",
+          "nom": "ivoire",
+          "url": "https://fr.wiktionary.org/wiki/ivoire"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#ffffcb",
+          "nom": "ivory",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#fffde3",
+          "nom": "ivoire",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "ral",
+          "hex": "#d4c79c",
+          "nom": "RAL 1014",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-1014/9094"
+        },
+        {
+          "source": "web",
+          "hex": "#fffff0",
+          "nom": "ivory",
+          "url": "https://www.w3.org/TR/css-color-4/#named-colors"
+        }
+      ]
+    },
+    "gris-perle": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#cfcfcf",
+          "nom": "gris perle",
+          "url": "https://fr.wiktionary.org/wiki/gris_perle"
+        },
+        {
+          "source": "dmc",
+          "hex": "#ececec",
+          "nom": "gris perle",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        }
+      ]
+    },
+    "rubis": {
+      "retenue": "anglophones",
+      "valeurs": [
+        {
+          "source": "anglophones",
+          "hex": "#ca0147",
+          "nom": "ruby",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#b33b4b",
+          "nom": "rouge rubis",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "ral",
+          "hex": "#7c0d24",
+          "nom": "RAL 3003",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-3003/9130"
+        },
+        {
+          "source": "photos",
+          "hex": "#842537",
+          "nom": "rubis",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        },
+        {
+          "source": "chevreul",
+          "hex": "#d40348",
+          "nom": "rouge 11 ton",
+          "url": "https://fr.wikipedia.org/wiki/Rubis_(couleur)"
+        }
+      ]
+    },
+    "magenta": {
+      "retenue": "anglophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#ff00ff",
+          "nom": "magenta",
+          "url": "https://fr.wiktionary.org/wiki/magenta"
+        },
+        {
+          "source": "francophones",
+          "hex": "#d3349c",
+          "reponses": 36,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#c20078",
+          "nom": "magenta",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "web",
+          "hex": "#ff00ff",
+          "nom": "magenta",
+          "url": "https://www.w3.org/TR/css-color-4/#named-colors"
+        }
+      ],
+      "raison": "Le web en fait un rose fluo. Le dictionnaire (CNRTL) parle d'un « rouge violacé », comme l'enquête anglophone.",
+      "sensDiscutable": true
+    },
+    "vieux-rose": {
+      "retenue": "francophones",
+      "valeurs": [
+        {
+          "source": "francophones",
+          "hex": "#be8a97",
+          "reponses": 11,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#c87f89",
+          "nom": "old rose",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#e2a099",
+          "nom": "vieux rose",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "ral",
+          "hex": "#bc6f72",
+          "nom": "RAL 3014",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-3014/9138"
+        },
+        {
+          "source": "photos",
+          "hex": "#c88783",
+          "nom": "vieux rose",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "rose-poudre": {
+      "retenue": "dmc",
+      "valeurs": [
+        {
+          "source": "francophones",
+          "hex": "#e69bb0",
+          "reponses": 5,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#ffb2d0",
+          "nom": "powder pink",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#ffdfd9",
+          "nom": "rose poudré",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        }
+      ],
+      "raison": "Un rose à peine teinté, ou un rose franc ? Je propose le plus pâle, celui de la poudre."
+    },
+    "orange-sanguine": {
+      "retenue": "anglophones",
+      "valeurs": [
+        {
+          "source": "anglophones",
+          "hex": "#fe4b03",
+          "nom": "blood orange",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "ral",
+          "hex": "#ac3721",
+          "nom": "RAL 2002",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-2002/9115"
+        },
+        {
+          "source": "photos",
+          "hex": "#af4434",
+          "nom": "orange sanguine",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ],
+      "raison": "RAL et les photos donnent un rouge brique. Je propose un orange vif, qui vire au rouge."
+    },
+    "vert-sapin": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#095228",
+          "nom": "vert sapin",
+          "url": "https://fr.wiktionary.org/wiki/vert_sapin?action=edit&redlink=1"
+        },
+        {
+          "source": "francophones",
+          "hex": "#346f45",
+          "reponses": 19,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "dmc",
+          "hex": "#115a3b",
+          "nom": "vert sapin",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "ral",
+          "hex": "#2a372c",
+          "nom": "RAL 6009",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-6009/9198"
+        }
+      ]
+    },
+    "vert-anis": {
+      "retenue": "francophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#9fe855",
+          "nom": "vert anis",
+          "url": "https://fr.wiktionary.org/wiki/vert_anis?action=edit&redlink=1"
+        },
+        {
+          "source": "francophones",
+          "hex": "#c1e185",
+          "reponses": 7,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "dmc",
+          "hex": "#e0e868",
+          "nom": "vert anis",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        }
+      ]
+    },
+    "vert-menthe": {
+      "retenue": "francophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#17b94f",
+          "nom": "vert menthe",
+          "url": "https://fr.wiktionary.org/wiki/vert_menthe?action=edit&redlink=1"
+        },
+        {
+          "source": "francophones",
+          "hex": "#76e2a1",
+          "reponses": 10,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#8fff9f",
+          "nom": "mint green",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#1b5915",
+          "nom": "vert menthe",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "ral",
+          "hex": "#226c45",
+          "nom": "RAL 6029",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-6029/9217"
+        },
+        {
+          "source": "photos",
+          "hex": "#b3d8bf",
+          "nom": "vert menthe",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ],
+      "raison": "Fil DMC, RAL et Wiktionnaire donnent un vert soutenu. Francophones, anglophones et photos voient un vert clair et frais."
+    },
+    "emeraude": {
+      "retenue": "anglophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#01d758",
+          "nom": "émeraude",
+          "url": "https://fr.wiktionary.org/wiki/%C3%A9meraude"
+        },
+        {
+          "source": "francophones",
+          "hex": "#45bc78",
+          "reponses": 12,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#01a049",
+          "nom": "emerald",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#378477",
+          "nom": "emeraude",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "ral",
+          "hex": "#40693a",
+          "nom": "RAL 6001",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-6001/9190"
+        },
+        {
+          "source": "chevreul",
+          "hex": "#2f724d",
+          "nom": "2 vert 12 ton",
+          "url": "https://fr.wikipedia.org/wiki/%C3%89meraude_(couleur)"
+        }
+      ]
+    },
+    "bleu-gris": {
+      "retenue": "francophones",
+      "valeurs": [
+        {
+          "source": "francophones",
+          "hex": "#6f90ad",
+          "reponses": 23,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#6b8ba4",
+          "nom": "grey blue",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#6a859e",
+          "nom": "bleu gris",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "ral",
+          "hex": "#2f3a44",
+          "nom": "RAL 5008",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-5008/9171"
+        },
+        {
+          "source": "photos",
+          "hex": "#536a7a",
+          "nom": "bleu gris",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "bleu-petrole": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#1d4851",
+          "nom": "bleu pétrole",
+          "url": "https://fr.wiktionary.org/wiki/bleu_p%C3%A9trole"
+        },
+        {
+          "source": "francophones",
+          "hex": "#26566e",
+          "reponses": 3,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#005f6a",
+          "nom": "petrol",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#366970",
+          "nom": "bleu pétrole",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        }
+      ]
+    },
+    "bleu-canard": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#048b9a",
+          "nom": "bleu canard",
+          "url": "https://fr.wiktionary.org/wiki/bleu_canard"
+        },
+        {
+          "source": "francophones",
+          "hex": "#539590",
+          "reponses": 10,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#01889f",
+          "nom": "teal blue",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#347f8c",
+          "nom": "bleu canard",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "web",
+          "hex": "#008080",
+          "nom": "teal",
+          "url": "https://www.w3.org/TR/css-color-4/#named-colors"
+        }
+      ]
+    },
+    "mauve": {
+      "retenue": "francophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#d473d4",
+          "nom": "mauve",
+          "url": "https://fr.wiktionary.org/wiki/mauve"
+        },
+        {
+          "source": "francophones",
+          "hex": "#9d5fb5",
+          "reponses": 89,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "dmc",
+          "hex": "#9891b6",
+          "nom": "mauve",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        }
+      ],
+      "raison": "C'est la valeur médiane de 89 réponses de francophones. Le dictionnaire (CNRTL) le dit « violet pâle », le Wiktionnaire en fait presque un rose."
+    },
+    "caramel": {
+      "retenue": "anglophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#7e3300",
+          "nom": "caramel",
+          "url": "https://fr.wiktionary.org/wiki/caramel"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#af6f09",
+          "nom": "caramel",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#dc9c56",
+          "nom": "caramel",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "photos",
+          "hex": "#c09064",
+          "nom": "caramel",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ],
+      "raison": "Du blond au brun foncé, selon la cuisson ! Je propose le ton du milieu."
+    },
+    "taupe": {
+      "retenue": "francophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#474033",
+          "nom": "taupe",
+          "url": "https://fr.wiktionary.org/wiki/taupe"
+        },
+        {
+          "source": "francophones",
+          "hex": "#977e6f",
+          "reponses": 21,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#b9a281",
+          "nom": "taupe",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "photos",
+          "hex": "#3d734b",
+          "nom": "taupe",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ],
+      "raison": "Le pelage de l'animal est sombre, comme au Wiktionnaire. Les 21 réponses de francophones donnent un brun gris plus clair."
+    },
+    "camel": {
+      "retenue": "dmc",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#b67823",
+          "nom": "poil de chameau",
+          "url": "https://fr.wiktionary.org/wiki/poil_de_chameau"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#c69f59",
+          "nom": "camel",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#e4bb8e",
+          "nom": "camel",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "photos",
+          "hex": "#816040",
+          "nom": "chameau",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ],
+      "raison": "Du beige blond au brun. La valeur anglophone se confondrait avec l'ocre : je propose la plus claire."
+    },
+    "gris-souris": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#9e9e9e",
+          "nom": "gris souris",
+          "url": "https://fr.wiktionary.org/wiki/gris_souris"
+        },
+        {
+          "source": "dmc",
+          "hex": "#d1d1d1",
+          "nom": "gris souris",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "ral",
+          "hex": "#696d6b",
+          "nom": "RAL 7005",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-7005/9230"
+        },
+        {
+          "source": "chevreul",
+          "hex": "#866c5c",
+          "nom": "2 orangé 6/10",
+          "url": "https://fr.wikipedia.org/wiki/Gris_souris"
+        }
+      ],
+      "raison": "Clair, moyen ou sombre : les sources divergent. Je propose le milieu. Chevreul y voyait un gris plus chaud."
+    },
+    "anthracite": {
+      "retenue": "ral",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#303030",
+          "nom": "anthracite",
+          "url": "https://fr.wiktionary.org/wiki/anthracite"
+        },
+        {
+          "source": "francophones",
+          "hex": "#54575b",
+          "reponses": 3,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#3c4142",
+          "nom": "charcoal grey",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#424242",
+          "nom": "gris anthracite",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "ral",
+          "hex": "#3b4044",
+          "nom": "RAL 7016",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-7016/9239"
+        },
+        {
+          "source": "photos",
+          "hex": "#5f5651",
+          "nom": "gris anthracite",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "gris-ardoise": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#5a5e6b",
+          "nom": "ardoise",
+          "url": "https://fr.wiktionary.org/wiki/ardoise"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#59656d",
+          "nom": "slate grey",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "ral",
+          "hex": "#51535a",
+          "nom": "RAL 7015",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-7015/9238"
+        },
+        {
+          "source": "web",
+          "hex": "#708090",
+          "nom": "slategray",
+          "url": "https://www.w3.org/TR/css-color-4/#named-colors"
+        },
+        {
+          "source": "photos",
+          "hex": "#124f70",
+          "nom": "gris ardoise",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "noir-d-ebene": {
+      "retenue": "dmc",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#010101",
+          "nom": "ébène",
+          "url": "https://fr.wiktionary.org/wiki/%C3%A9b%C3%A8ne"
+        },
+        {
+          "source": "dmc",
+          "hex": "#1e1108",
+          "nom": "ebène",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        }
+      ]
+    },
+    "lie-de-vin": {
+      "retenue": "dmc",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#ac1e44",
+          "nom": "lie-de-vin",
+          "url": "https://fr.wiktionary.org/wiki/lie-de-vin"
+        },
+        {
+          "source": "francophones",
+          "hex": "#7c2c4b",
+          "reponses": 5,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "dmc",
+          "hex": "#913546",
+          "nom": "rouge lie de vin",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        }
+      ]
+    },
+    "rouge-sang": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#850606",
+          "nom": "rouge sang",
+          "url": "https://fr.wiktionary.org/wiki/rouge_sang"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#980002",
+          "nom": "blood red",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "photos",
+          "hex": "#862629",
+          "nom": "sang",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "rose-bonbon": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#f9429e",
+          "nom": "rose bonbon",
+          "url": "https://fr.wiktionary.org/wiki/rose_bonbon"
+        },
+        {
+          "source": "francophones",
+          "hex": "#d054ae",
+          "reponses": 9,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#fe83cc",
+          "nom": "bubblegum pink",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#ffa4be",
+          "nom": "rose bombon",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "photos",
+          "hex": "#e195ad",
+          "nom": "rose bonbon",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "peche": {
+      "retenue": "dmc",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#fdbfb7",
+          "nom": "pêche",
+          "url": "https://fr.wiktionary.org/wiki/p%C3%AAche"
+        },
+        {
+          "source": "francophones",
+          "hex": "#e8a373",
+          "reponses": 6,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#ffb07c",
+          "nom": "peach",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#fcab98",
+          "nom": "pêche",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "photos",
+          "hex": "#dd804c",
+          "nom": "pêche",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "citrouille": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#df6d14",
+          "nom": "citrouille",
+          "url": "https://fr.wiktionary.org/wiki/citrouille"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#e17701",
+          "nom": "pumpkin",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "photos",
+          "hex": "#d96629",
+          "nom": "citrouille",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "terre-cuite": {
+      "retenue": "anglophones",
+      "valeurs": [
+        {
+          "source": "anglophones",
+          "hex": "#ca6641",
+          "nom": "terracotta",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#e27323",
+          "nom": "terracotta",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "photos",
+          "hex": "#c68b70",
+          "nom": "terre cuite",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ],
+      "raison": "Les trois sources sont à peine trop éloignées. Je propose celle du milieu."
+    },
+    "bouton-d-or": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#fcdc12",
+          "nom": "bouton d'or",
+          "url": "https://fr.wiktionary.org/wiki/bouton_d%E2%80%99or"
+        },
+        {
+          "source": "dmc",
+          "hex": "#ffc840",
+          "nom": "jaune bouton d'or",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        }
+      ]
+    },
+    "safran": {
+      "retenue": "anglophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#f3d617",
+          "nom": "safran",
+          "url": "https://fr.wiktionary.org/wiki/safran"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#feb209",
+          "nom": "saffron",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#d15807",
+          "nom": "safran",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "ral",
+          "hex": "#e4af56",
+          "nom": "RAL 1017",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-1017/9097"
+        }
+      ],
+      "raison": "Votre document signale la valeur du Wiktionnaire, très jaune. Je propose un jaune orangé, proche de RAL. Le fil DMC est couleur rouille.",
+      "sensDiscutable": true
+    },
+    "vert-d-eau": {
+      "retenue": "francophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#b0f2b6",
+          "nom": "vert d'eau",
+          "url": "https://fr.wiktionary.org/wiki/vert_d%E2%80%99eau"
+        },
+        {
+          "source": "francophones",
+          "hex": "#a9d9bb",
+          "reponses": 21,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "dmc",
+          "hex": "#a9e2d8",
+          "nom": "vert d'eau",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        }
+      ]
+    },
+    "vert-sauge": {
+      "retenue": "francophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#689d71",
+          "nom": "vert sauge",
+          "url": "https://fr.wiktionary.org/wiki/vert_sauge?action=edit&redlink=1"
+        },
+        {
+          "source": "francophones",
+          "hex": "#90ae89",
+          "reponses": 5,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#87ae73",
+          "nom": "sage",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#83975f",
+          "nom": "vert sauge",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "photos",
+          "hex": "#939d72",
+          "nom": "sauge",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "vert-citron": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#9efd38",
+          "nom": "vert lime",
+          "url": "https://fr.wiktionary.org/wiki/vert_lime?action=edit&redlink=1"
+        },
+        {
+          "source": "francophones",
+          "hex": "#82f774",
+          "reponses": 13,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#89fe05",
+          "nom": "lime green",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#9ecf34",
+          "nom": "citron vert",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        }
+      ]
+    },
+    "bleu-outremer": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#1b019b",
+          "nom": "bleu outremer",
+          "url": "https://fr.wiktionary.org/wiki/bleu_outremer?action=edit&redlink=1"
+        },
+        {
+          "source": "francophones",
+          "hex": "#2657b6",
+          "reponses": 4,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#2000b1",
+          "nom": "ultramarine",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#4c526e",
+          "nom": "bleu outremer",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "ral",
+          "hex": "#193278",
+          "nom": "RAL 5002",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-5002/9166"
+        }
+      ],
+      "raison": "Le Wiktionnaire et les anglophones s'accordent sur ce bleu presque violet. Les autres le voient moins violet."
+    },
+    "cyan": {
+      "retenue": "web",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#2bfafa",
+          "nom": "cyan",
+          "url": "https://fr.wiktionary.org/wiki/cyan"
+        },
+        {
+          "source": "francophones",
+          "hex": "#3cd3dd",
+          "reponses": 31,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#00ffff",
+          "nom": "cyan",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "web",
+          "hex": "#00ffff",
+          "nom": "cyan",
+          "url": "https://www.w3.org/TR/css-color-4/#named-colors"
+        }
+      ]
+    },
+    "bleu-jean": {
+      "retenue": "anglophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#1560bd",
+          "nom": "denim",
+          "url": "https://fr.wiktionary.org/wiki/denim"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#3b5b92",
+          "nom": "denim blue",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "photos",
+          "hex": "#3c4566",
+          "nom": "bleu de denim",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "lilas": {
+      "retenue": "francophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#b666d2",
+          "nom": "lilas",
+          "url": "https://fr.wiktionary.org/wiki/lilas"
+        },
+        {
+          "source": "francophones",
+          "hex": "#c39cd6",
+          "reponses": 23,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#cea2fd",
+          "nom": "lilac",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#a37ba7",
+          "nom": "lilas",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "photos",
+          "hex": "#936a8c",
+          "nom": "lilas",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "cafe-au-lait": {
+      "retenue": "dmc",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#785e2f",
+          "nom": "café au lait",
+          "url": "https://fr.wiktionary.org/wiki/caf%C3%A9_au_lait"
+        },
+        {
+          "source": "dmc",
+          "hex": "#bc966a",
+          "nom": "café au lait",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "chevreul",
+          "hex": "#e6c2aa",
+          "nom": "2 orangé 6/10 4 ton",
+          "url": "https://fr.wikipedia.org/wiki/Caf%C3%A9_(couleur)"
+        }
+      ],
+      "raison": "Le Wiktionnaire donne un brun verdâtre et sombre, Chevreul un beige rosé. Je propose le ton intermédiaire."
+    },
+    "cannelle": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#7e5835",
+          "nom": "cannelle",
+          "url": "https://fr.wiktionary.org/wiki/cannelle"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#ac4f06",
+          "nom": "cinnamon",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "photos",
+          "hex": "#855e42",
+          "nom": "cannelle",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ],
+      "raison": "Le bâton, brun et sec, ou la poudre, plus orangée ? Je propose le bâton."
+    },
+    "acajou": {
+      "retenue": "dmc",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#88421d",
+          "nom": "acajou",
+          "url": "https://fr.wiktionary.org/wiki/acajou"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#4a0100",
+          "nom": "mahogany",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#6f2f00",
+          "nom": "acajou",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "ral",
+          "hex": "#483026",
+          "nom": "RAL 8016",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-8016/9274"
+        },
+        {
+          "source": "photos",
+          "hex": "#582b28",
+          "nom": "acajou",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "ecru": {
+      "retenue": "dmc",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#fefee0",
+          "nom": "écru",
+          "url": "https://fr.wiktionary.org/wiki/%C3%A9cru"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#feffca",
+          "nom": "ecru",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#f0eada",
+          "nom": "ecru",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        }
+      ]
+    },
+    "gris-acier": {
+      "retenue": "anglophones",
+      "valeurs": [
+        {
+          "source": "anglophones",
+          "hex": "#6f828a",
+          "nom": "steel grey",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#6c6c6c",
+          "nom": "acier",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "photos",
+          "hex": "#c2978c",
+          "nom": "gris acier",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ],
+      "raison": "Le dictionnaire (CNRTL) dit « gris bleu » : c'est la seule valeur bleutée des trois."
+    },
+    "rouge-brique": {
+      "retenue": "anglophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#842e1b",
+          "nom": "brique",
+          "url": "https://fr.wiktionary.org/wiki/brique"
+        },
+        {
+          "source": "francophones",
+          "hex": "#cb564c",
+          "reponses": 15,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#a03623",
+          "nom": "brick",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#bc5544",
+          "nom": "tuile",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "photos",
+          "hex": "#8f5842",
+          "nom": "brique",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "ecarlate": {
+      "retenue": "dmc",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#ed0000",
+          "nom": "écarlate",
+          "url": "https://fr.wiktionary.org/wiki/%C3%A9carlate"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#be0119",
+          "nom": "scarlet",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#e31d42",
+          "nom": "rouge écarlate",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "photos",
+          "hex": "#a72727",
+          "nom": "écarlate",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        },
+        {
+          "source": "chevreul",
+          "hex": "#ed0041",
+          "nom": "3 rouge 10 ton",
+          "url": "https://fr.wikipedia.org/wiki/%C3%89carlate"
+        }
+      ]
+    },
+    "corail": {
+      "retenue": "anglophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#e73e01",
+          "nom": "corail",
+          "url": "https://fr.wiktionary.org/wiki/corail"
+        },
+        {
+          "source": "francophones",
+          "hex": "#dc6e63",
+          "reponses": 4,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#fc5a50",
+          "nom": "coral",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#e96a67",
+          "nom": "corail",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "ral",
+          "hex": "#963d2f",
+          "nom": "RAL 3016",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-3016/9140"
+        },
+        {
+          "source": "web",
+          "hex": "#ff7f50",
+          "nom": "coral",
+          "url": "https://www.w3.org/TR/css-color-4/#named-colors"
+        },
+        {
+          "source": "photos",
+          "hex": "#d66556",
+          "nom": "corail",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "bois-de-rose": {
+      "retenue": "dmc",
+      "valeurs": [
+        {
+          "source": "dmc",
+          "hex": "#cc847c",
+          "nom": "bois de rose",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "maerz",
+          "hex": "#905d5d",
+          "nom": "bois de rose",
+          "url": "https://people.csail.mit.edu/jaffer/Color/M.htm"
+        }
+      ],
+      "raison": "Un rose chaud pour le fil DMC, un brun rosé et sombre pour le dictionnaire de 1930. Aucune autre source."
+    },
+    "abricot": {
+      "retenue": "anglophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#e67e30",
+          "nom": "abricot",
+          "url": "https://fr.wiktionary.org/wiki/abricot"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#ffb16d",
+          "nom": "apricot",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#ff836f",
+          "nom": "abricot",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "photos",
+          "hex": "#bd9073",
+          "nom": "abricot",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        },
+        {
+          "source": "chevreul",
+          "hex": "#ff9171",
+          "nom": "orangé 6 ton",
+          "url": "https://fr.wikipedia.org/wiki/Abricot_(couleur)"
+        }
+      ],
+      "raison": "Le dictionnaire (CNRTL) dit « jaune-orangé ». La valeur du Wiktionnaire est plus sombre, celle de DMC presque rose."
+    },
+    "cuivre": {
+      "retenue": "anglophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#b36700",
+          "nom": "cuivre",
+          "url": "https://fr.wiktionary.org/wiki/cuivre"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#b66325",
+          "nom": "copper",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#f29746",
+          "nom": "cuivre",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "ral",
+          "hex": "#814d37",
+          "nom": "RAL 8004",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-8004/9267"
+        },
+        {
+          "source": "photos",
+          "hex": "#7e4833",
+          "nom": "cuivre",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "kaki": {
+      "retenue": "francophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#798933",
+          "nom": "vert kaki",
+          "url": "https://fr.wiktionary.org/wiki/vert_kaki?action=edit&redlink=1"
+        },
+        {
+          "source": "francophones",
+          "hex": "#808941",
+          "reponses": 70,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#728639",
+          "nom": "khaki green",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#827b30",
+          "nom": "kaki",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "photos",
+          "hex": "#6c512b",
+          "nom": "kaki",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "vert-militaire": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#596643",
+          "nom": "vert militaire",
+          "url": "https://fr.wiktionary.org/wiki/vert_militaire?action=edit&redlink=1"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#667c3e",
+          "nom": "military green",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "photos",
+          "hex": "#3e4a32",
+          "nom": "vert militaire",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "tilleul": {
+      "retenue": "dmc",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#a5d152",
+          "nom": "vert tilleul",
+          "url": "https://fr.wiktionary.org/wiki/vert_tilleul?action=edit&redlink=1"
+        },
+        {
+          "source": "dmc",
+          "hex": "#eff4a4",
+          "nom": "vert tilleul",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "maerz",
+          "hex": "#ebe8a4",
+          "nom": "tilleul [green]",
+          "url": "https://people.csail.mit.edu/jaffer/Color/M.htm"
+        }
+      ],
+      "raison": "Deux sources sur trois donnent ce ton très pâle. À vous de dire si c'est encore un vert.",
+      "sensDiscutable": true
+    },
+    "pistache": {
+      "retenue": "dmc",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#d2df84",
+          "nom": "pistache",
+          "url": "https://fr.wiktionary.org/wiki/pistache"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#c0fa8b",
+          "nom": "pistachio",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#c8d8b8",
+          "nom": "vert pistache",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "photos",
+          "hex": "#c6d5a5",
+          "nom": "pistache",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ],
+      "raison": "Pâle et laiteux pour le fil DMC, plus jaune ou plus vif pour les deux autres sources. Je propose le plus doux, celui d'une glace."
+    },
+    "vert-mousse": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#679f5a",
+          "nom": "vert mousse",
+          "url": "https://fr.wiktionary.org/wiki/vert_mousse"
+        },
+        {
+          "source": "francophones",
+          "hex": "#568750",
+          "reponses": 5,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#658b38",
+          "nom": "moss green",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#627133",
+          "nom": "vert mousse",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "ral",
+          "hex": "#234235",
+          "nom": "RAL 6005",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-6005/9194"
+        },
+        {
+          "source": "photos",
+          "hex": "#ced3a6",
+          "nom": "vert mousse",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "bleu-nuit": {
+      "retenue": "ral",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#0f056b",
+          "nom": "bleu nuit",
+          "url": "https://fr.wiktionary.org/wiki/bleu_nuit"
+        },
+        {
+          "source": "francophones",
+          "hex": "#2a376a",
+          "reponses": 25,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#020035",
+          "nom": "midnight blue",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#35668b",
+          "nom": "bleu nuit",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "ral",
+          "hex": "#282c58",
+          "nom": "RAL 5022",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-5022/9184"
+        },
+        {
+          "source": "web",
+          "hex": "#191970",
+          "nom": "midnightblue",
+          "url": "https://www.w3.org/TR/css-color-4/#named-colors"
+        },
+        {
+          "source": "photos",
+          "hex": "#212748",
+          "nom": "bleu nuit",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "bleu-electrique": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#2c75ff",
+          "nom": "bleu électrique",
+          "url": "https://fr.wiktionary.org/wiki/bleu_%C3%A9lectrique"
+        },
+        {
+          "source": "francophones",
+          "hex": "#1a36e3",
+          "reponses": 6,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#0652ff",
+          "nom": "electric blue",
+          "url": "https://xkcd.com/color/rgb/"
+        }
+      ],
+      "raison": "Toutes le voient très vif, mais plus ou moins clair. Je propose le plus clair, le plus facile à distinguer du bleu roi."
+    },
+    "bleu-pastel": {
+      "retenue": "dmc",
+      "valeurs": [
+        {
+          "source": "francophones",
+          "hex": "#75b2d3",
+          "reponses": 3,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#a2bffe",
+          "nom": "pastel blue",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#93b4ce",
+          "nom": "bleu pastel",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "ral",
+          "hex": "#6c8daa",
+          "nom": "RAL 5024",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-5024/9186"
+        },
+        {
+          "source": "photos",
+          "hex": "#9fc3d1",
+          "nom": "bleu pastel",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "bleu-de-prusse": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#284860",
+          "nom": "bleu de Prusse",
+          "url": "https://fr.wiktionary.org/wiki/bleu_de_Prusse"
+        },
+        {
+          "source": "francophones",
+          "hex": "#0352a1",
+          "reponses": 3,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#004577",
+          "nom": "prussian blue",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#32667c",
+          "nom": "bleu de Prusse",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "photos",
+          "hex": "#3b5879",
+          "nom": "bleu de Prusse",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "bleu-paon": {
+      "retenue": "anglophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#067790",
+          "nom": "bleu paon",
+          "url": "https://fr.wiktionary.org/wiki/bleu_paon"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#016795",
+          "nom": "peacock blue",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "photos",
+          "hex": "#235d77",
+          "nom": "bleu paon",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "orchidee": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#da70d6",
+          "nom": "orchidée",
+          "url": "https://fr.wiktionary.org/wiki/orchid%C3%A9e"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#c875c4",
+          "nom": "orchid",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "photos",
+          "hex": "#923657",
+          "nom": "orchidée",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "noisette": {
+      "retenue": "dmc",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#955628",
+          "nom": "noisette",
+          "url": "https://fr.wiktionary.org/wiki/noisette"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#8e7618",
+          "nom": "hazel",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#a07042",
+          "nom": "noisette",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "ral",
+          "hex": "#533a29",
+          "nom": "RAL 8011",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-8011/9270"
+        }
+      ]
+    },
+    "sable": {
+      "retenue": "francophones",
+      "valeurs": [
+        {
+          "source": "francophones",
+          "hex": "#d7be7a",
+          "reponses": 7,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#e2ca76",
+          "nom": "sand",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "ral",
+          "hex": "#c7ae72",
+          "nom": "RAL 1002",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-1002/9085"
+        },
+        {
+          "source": "photos",
+          "hex": "#c6baa4",
+          "nom": "sable",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "gris-beton": {
+      "retenue": "anglophones",
+      "valeurs": [
+        {
+          "source": "anglophones",
+          "hex": "#a5a391",
+          "nom": "cement",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "ral",
+          "hex": "#7d7f76",
+          "nom": "RAL 7023",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-7023/9242"
+        },
+        {
+          "source": "photos",
+          "hex": "#989895",
+          "nom": "ciment",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ],
+      "raison": "Le béton de RAL est plus sombre et plus vert. Je propose la valeur que les anglophones donnent au ciment."
+    },
+    "rouge-cerise": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#bc0c0c",
+          "nom": "rouge cerise",
+          "url": "https://fr.wiktionary.org/wiki/rouge_cerise"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#cf0234",
+          "nom": "cherry",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#87071f",
+          "nom": "cerise",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "photos",
+          "hex": "#93151b",
+          "nom": "cerise",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "vermillon": {
+      "retenue": "francophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#de1a05",
+          "nom": "vermillon",
+          "url": "https://fr.wiktionary.org/wiki/vermillon"
+        },
+        {
+          "source": "francophones",
+          "hex": "#ee442f",
+          "reponses": 6,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#f4320c",
+          "nom": "vermillion",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#e04848",
+          "nom": "vermillon",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "photos",
+          "hex": "#cf4843",
+          "nom": "vermillon",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "framboise": {
+      "retenue": "anglophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#c72c48",
+          "nom": "framboise",
+          "url": "https://fr.wiktionary.org/wiki/framboise"
+        },
+        {
+          "source": "francophones",
+          "hex": "#ff005c",
+          "reponses": 5,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#b00149",
+          "nom": "raspberry",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#ab0249",
+          "nom": "framboise",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "ral",
+          "hex": "#9e1b3c",
+          "nom": "RAL 3027",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-3027/9147"
+        },
+        {
+          "source": "photos",
+          "hex": "#96344a",
+          "nom": "framboise",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "rose-dragee": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#febfd2",
+          "nom": "rose dragée",
+          "url": "https://fr.wiktionary.org/wiki/rose_drag%C3%A9e"
+        },
+        {
+          "source": "dmc",
+          "hex": "#ffd7d7",
+          "nom": "rose dragée",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        }
+      ]
+    },
+    "ocre": {
+      "retenue": "francophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#cc7722",
+          "nom": "ocre",
+          "url": "https://fr.wiktionary.org/wiki/ocre"
+        },
+        {
+          "source": "francophones",
+          "hex": "#c9a24e",
+          "reponses": 22,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#c69c04",
+          "nom": "ocre",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "ral",
+          "hex": "#ad9451",
+          "nom": "RAL 1024",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-1024/9103"
+        },
+        {
+          "source": "photos",
+          "hex": "#e8b26d",
+          "nom": "ocre",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "miel": {
+      "retenue": "ral",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#dab30a",
+          "nom": "miel",
+          "url": "https://fr.wiktionary.org/wiki/miel"
+        },
+        {
+          "source": "dmc",
+          "hex": "#d0a53e",
+          "nom": "miel",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "ral",
+          "hex": "#bc9611",
+          "nom": "RAL 1005",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-1005/9088"
+        }
+      ]
+    },
+    "jaune-paille": {
+      "retenue": "anglophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#fee347",
+          "nom": "jaune paille",
+          "url": "https://fr.wiktionary.org/wiki/jaune_paille"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#fcf679",
+          "nom": "straw",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "photos",
+          "hex": "#d7bc94",
+          "nom": "paille",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "jade": {
+      "retenue": "anglophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#88ea91",
+          "nom": "vert jade",
+          "url": "https://fr.wiktionary.org/wiki/vert_jade?action=edit&redlink=1"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#1fa774",
+          "nom": "jade",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#6dab77",
+          "nom": "vert jade",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "photos",
+          "hex": "#689278",
+          "nom": "vert jade",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "vert-bouteille": {
+      "retenue": "anglophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#096a09",
+          "nom": "vert bouteille",
+          "url": "https://fr.wiktionary.org/wiki/vert_bouteille"
+        },
+        {
+          "source": "francophones",
+          "hex": "#168b6d",
+          "reponses": 5,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#044a05",
+          "nom": "bottle green",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#1b5300",
+          "nom": "vert bouteille",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "ral",
+          "hex": "#2e3526",
+          "nom": "RAL 6007",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-6007/9196"
+        },
+        {
+          "source": "photos",
+          "hex": "#152f22",
+          "nom": "vert bouteille",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "vert-gazon": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#3a9d23",
+          "nom": "vert gazon",
+          "url": "https://fr.wiktionary.org/wiki/vert_gazon?action=edit&redlink=1"
+        },
+        {
+          "source": "francophones",
+          "hex": "#61c145",
+          "reponses": 7,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#3f9b0b",
+          "nom": "grass green",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#3f8f29",
+          "nom": "vert gazon",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        }
+      ]
+    },
+    "azur": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#1e7fcb",
+          "nom": "azur",
+          "url": "https://fr.wiktionary.org/wiki/azur"
+        },
+        {
+          "source": "francophones",
+          "hex": "#2879dc",
+          "reponses": 5,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#069af3",
+          "nom": "azure",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "photos",
+          "hex": "#4890bc",
+          "nom": "azur",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "bleu-acier": {
+      "retenue": "anglophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#3a8eba",
+          "nom": "bleu acier",
+          "url": "https://fr.wiktionary.org/wiki/bleu_acier"
+        },
+        {
+          "source": "francophones",
+          "hex": "#5e89ab",
+          "reponses": 3,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#5a7d9a",
+          "nom": "steel blue",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "ral",
+          "hex": "#222c3e",
+          "nom": "RAL 5011",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-5011/9174"
+        },
+        {
+          "source": "web",
+          "hex": "#4682b4",
+          "nom": "steelblue",
+          "url": "https://www.w3.org/TR/css-color-4/#named-colors"
+        },
+        {
+          "source": "photos",
+          "hex": "#3e5877",
+          "nom": "bleu acier",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "saphir": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#0333b6",
+          "nom": "saphir",
+          "url": "https://fr.wiktionary.org/wiki/saphir"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#2138ab",
+          "nom": "sapphire",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "ral",
+          "hex": "#203151",
+          "nom": "RAL 5003",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-5003/9167"
+        }
+      ]
+    },
+    "bleuet": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#5573af",
+          "nom": "bleu bleuet",
+          "url": "https://fr.wiktionary.org/wiki/bleu_bleuet"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#5170d7",
+          "nom": "cornflower blue",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#707da2",
+          "nom": "bleuet",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "web",
+          "hex": "#6495ed",
+          "nom": "cornflowerblue",
+          "url": "https://www.w3.org/TR/css-color-4/#named-colors"
+        },
+        {
+          "source": "photos",
+          "hex": "#59649a",
+          "nom": "bleu bleuet",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "aubergine": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#370028",
+          "nom": "aubergine",
+          "url": "https://fr.wiktionary.org/wiki/aubergine"
+        },
+        {
+          "source": "francophones",
+          "hex": "#662b61",
+          "reponses": 10,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#380835",
+          "nom": "eggplant",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#714149",
+          "nom": "aubergine",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "photos",
+          "hex": "#613a4f",
+          "nom": "aubergine",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "amethyste": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#884da7",
+          "nom": "améthyste",
+          "url": "https://fr.wiktionary.org/wiki/am%C3%A9thyste"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#9b5fc0",
+          "nom": "amethyst",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "photos",
+          "hex": "#9c7e96",
+          "nom": "améthyste",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "indigo": {
+      "retenue": "francophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#791cf8",
+          "nom": "indigo",
+          "url": "https://fr.wiktionary.org/wiki/indigo"
+        },
+        {
+          "source": "francophones",
+          "hex": "#5343b8",
+          "reponses": 24,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#380282",
+          "nom": "indigo",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#253b73",
+          "nom": "bleu indigo",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "web",
+          "hex": "#4b0082",
+          "nom": "indigo",
+          "url": "https://www.w3.org/TR/css-color-4/#named-colors"
+        },
+        {
+          "source": "photos",
+          "hex": "#4a5389",
+          "nom": "indigo",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ],
+      "raison": "Bleu ou violet ? Le dictionnaire (CNRTL) dit bleu, le web dit violet. Les 24 réponses de francophones sont entre les deux."
+    },
+    "brou-de-noix": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#3f2204",
+          "nom": "brou de noix",
+          "url": "https://fr.wiktionary.org/wiki/brou_de_noix"
+        }
+      ]
+    },
+    "grege": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#bbae98",
+          "nom": "grège",
+          "url": "https://fr.wiktionary.org/wiki/gr%C3%A8ge"
+        }
+      ]
+    },
+    "gris-tourterelle": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#bbacac",
+          "nom": "tourterelle",
+          "url": "https://fr.wiktionary.org/wiki/tourterelle"
+        },
+        {
+          "source": "dmc",
+          "hex": "#d7cecb",
+          "nom": "gris tourterelle",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        }
+      ]
+    },
+    "carmin": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#960018",
+          "nom": "carmin",
+          "url": "https://fr.wiktionary.org/wiki/carmin"
+        },
+        {
+          "source": "francophones",
+          "hex": "#c92c43",
+          "reponses": 6,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#9d0216",
+          "nom": "carmine",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#c72b3b",
+          "nom": "rouge carmin",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "ral",
+          "hex": "#8d1f24",
+          "nom": "RAL 3002",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-3002/9129"
+        },
+        {
+          "source": "photos",
+          "hex": "#741320",
+          "nom": "carmin",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "pourpre": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#9e0e40",
+          "nom": "pourpre",
+          "url": "https://fr.wiktionary.org/wiki/pourpre"
+        },
+        {
+          "source": "francophones",
+          "hex": "#782769",
+          "reponses": 23,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "dmc",
+          "hex": "#cd2f63",
+          "nom": "pourpre",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "ral",
+          "hex": "#651927",
+          "nom": "RAL 3004",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-3004/9131"
+        }
+      ],
+      "raison": "Le dictionnaire (CNRTL) parle d'un rouge. Les francophones interrogés pensent plutôt à un violet. Je suis le dictionnaire."
+    },
+    "orange-brule": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#cc5500",
+          "nom": "orange brûlée",
+          "url": "https://fr.wiktionary.org/wiki/orange_br%C3%BBl%C3%A9e?action=edit&redlink=1"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#c04e01",
+          "nom": "burnt orange",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "photos",
+          "hex": "#b04623",
+          "nom": "orange brûlé",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "jaune-poussin": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#f7e35f",
+          "nom": "jaune poussin",
+          "url": "https://fr.wiktionary.org/wiki/jaune_poussin?action=edit&redlink=1"
+        }
+      ]
+    },
+    "ble": {
+      "retenue": "dmc",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#e8d630",
+          "nom": "blé",
+          "url": "https://fr.wiktionary.org/wiki/bl%C3%A9"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#fbdd7e",
+          "nom": "wheat",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#f3ce75",
+          "nom": "blé",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "web",
+          "hex": "#f5deb3",
+          "nom": "wheat",
+          "url": "https://www.w3.org/TR/css-color-4/#named-colors"
+        },
+        {
+          "source": "photos",
+          "hex": "#bb914a",
+          "nom": "blé",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "vert-amande": {
+      "retenue": "nuancier",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#83c56d",
+          "nom": "vert amande",
+          "url": "https://fr.wiktionary.org/wiki/vert_amande"
+        },
+        {
+          "source": "francophones",
+          "hex": "#b4e18d",
+          "reponses": 4,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "dmc",
+          "hex": "#5b9071",
+          "nom": "vert amande",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "nuancier",
+          "hex": "#a7ba8c",
+          "nom": "papier coloré, 480 vert amande",
+          "url": "https://fr.wikipedia.org/wiki/Amande_(couleur)"
+        }
+      ],
+      "raison": "Le Wiktionnaire et les francophones donnent un vert plus vif. Je propose un vert doux et grisé, comme la peau de l'amande fraîche (papier coloré cité par Wikipédia).",
+      "sensDiscutable": true
+    },
+    "celadon": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#83a697",
+          "nom": "vert céladon",
+          "url": "https://fr.wiktionary.org/wiki/vert_c%C3%A9ladon"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#befdb7",
+          "nom": "celadon",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#8fc098",
+          "nom": "vert céladon",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "photos",
+          "hex": "#788e81",
+          "nom": "céladon",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ],
+      "raison": "Le dictionnaire (CNRTL) dit « vert tendre, pâle et bleuté » : cette valeur est la plus bleutée des trois."
+    },
+    "vert-de-gris": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#95a595",
+          "nom": "vert de gris",
+          "url": "https://fr.wiktionary.org/wiki/vert_de_gris"
+        },
+        {
+          "source": "francophones",
+          "hex": "#688188",
+          "reponses": 3,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "dmc",
+          "hex": "#666d4f",
+          "nom": "vert de gris",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        }
+      ],
+      "raison": "Gris verdi, kaki ou bleu-gris : les sources divergent. Je propose le premier, entre les deux autres."
+    },
+    "chartreuse": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#c2f732",
+          "nom": "vert chartreuse",
+          "url": "https://fr.wiktionary.org/wiki/vert_chartreuse"
+        },
+        {
+          "source": "francophones",
+          "hex": "#b9cd40",
+          "reponses": 3,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#c1f80a",
+          "nom": "chartreuse",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "web",
+          "hex": "#7fff00",
+          "nom": "chartreuse",
+          "url": "https://www.w3.org/TR/css-color-4/#named-colors"
+        }
+      ]
+    },
+    "bleu-cobalt": {
+      "retenue": "nuancier",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#23437d",
+          "nom": "bleu de cobalt",
+          "url": "https://fr.wiktionary.org/wiki/bleu_de_cobalt"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#030aa7",
+          "nom": "cobalt blue",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#466a8e",
+          "nom": "bleu de cobalt",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "ral",
+          "hex": "#212f51",
+          "nom": "RAL 5013",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-5013/9176"
+        },
+        {
+          "source": "nuancier",
+          "hex": "#015ba7",
+          "nom": "bleu de cobalt véritable, Winsor & Newton",
+          "url": "https://fr.wikipedia.org/wiki/Bleu_de_cobalt"
+        }
+      ],
+      "raison": "Le Wiktionnaire et RAL donnent un bleu presque marine. Je propose le vrai pigment, bien plus vif (Winsor & Newton, cité par Wikipédia).",
+      "sensDiscutable": true
+    },
+    "aigue-marine": {
+      "retenue": "dmc",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#79f8f8",
+          "nom": "aigue-marine",
+          "url": "https://fr.wiktionary.org/wiki/aigue-marine"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#2ee8bb",
+          "nom": "aqua marine",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#acd8e2",
+          "nom": "aigue-marine bleue",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "web",
+          "hex": "#7fffd4",
+          "nom": "aquamarine",
+          "url": "https://www.w3.org/TR/css-color-4/#named-colors"
+        },
+        {
+          "source": "photos",
+          "hex": "#b3d5d3",
+          "nom": "aigue marine",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ],
+      "raison": "Bleu très pâle pour le fil DMC et les photos, turquoise vif pour les autres. Je propose le ton pâle, celui de la pierre."
+    },
+    "bleu-majorelle": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#6050dc",
+          "nom": "bleu Majorelle",
+          "url": "https://fr.wiktionary.org/wiki/bleu_Majorelle"
+        }
+      ]
+    },
+    "parme": {
+      "retenue": "dmc",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#cfa0e9",
+          "nom": "parme",
+          "url": "https://fr.wiktionary.org/wiki/parme"
+        },
+        {
+          "source": "francophones",
+          "hex": "#b287d4",
+          "reponses": 6,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "dmc",
+          "hex": "#c39fc3",
+          "nom": "parme",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        }
+      ]
+    },
+    "pervenche": {
+      "retenue": "anglophones",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#ccccff",
+          "nom": "pervenche",
+          "url": "https://fr.wiktionary.org/wiki/pervenche"
+        },
+        {
+          "source": "francophones",
+          "hex": "#8c73bb",
+          "reponses": 5,
+          "url": "https://github.com/uwdata/color-naming-in-different-languages"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#8e82fe",
+          "nom": "periwinkle",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "photos",
+          "hex": "#aea6d2",
+          "nom": "pervenche",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        },
+        {
+          "source": "nuancier",
+          "hex": "#726db0",
+          "nom": "crayon, 131 bleu pervenche",
+          "url": "https://fr.wikipedia.org/wiki/Pervenche_(couleur)"
+        }
+      ],
+      "raison": "Le dictionnaire (CNRTL) dit « bleu clair tirant sur le mauve » : cette valeur s'en approche le plus.",
+      "sensDiscutable": true
+    },
+    "terre-de-sienne": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#8e5434",
+          "nom": "terre de Sienne",
+          "url": "https://fr.wiktionary.org/wiki/terre_de_Sienne"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#a9561e",
+          "nom": "sienna",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "ral",
+          "hex": "#8f6833",
+          "nom": "RAL 8001",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-8001/9264"
+        },
+        {
+          "source": "web",
+          "hex": "#a0522d",
+          "nom": "sienna",
+          "url": "https://www.w3.org/TR/css-color-4/#named-colors"
+        },
+        {
+          "source": "photos",
+          "hex": "#7e4832",
+          "nom": "terre de sienne",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "creme": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#fdf1b8",
+          "nom": "blanc crème",
+          "url": "https://fr.wiktionary.org/wiki/blanc_cr%C3%A8me"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#ffffc2",
+          "nom": "cream",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#fffbef",
+          "nom": "crème",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "ral",
+          "hex": "#e5e1d4",
+          "nom": "RAL 9001",
+          "url": "https://www.ral-farben.de/en/colour/ral-classic/ral-9001/9283"
+        },
+        {
+          "source": "photos",
+          "hex": "#e3fafe",
+          "nom": "crème",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "vanille": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#e1ce9a",
+          "nom": "vanille",
+          "url": "https://fr.wiktionary.org/wiki/vanille"
+        },
+        {
+          "source": "dmc",
+          "hex": "#fcfcee",
+          "nom": "vanille",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        }
+      ],
+      "raison": "La glace, d'un beige jaune, ou la crème, presque blanche ? Je propose la glace."
+    },
+    "coquille-d-oeuf": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#fde9e0",
+          "nom": "coquille d'œuf",
+          "url": "https://fr.wiktionary.org/wiki/coquille_d%E2%80%99%C5%93uf"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#fffcc4",
+          "nom": "egg shell",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "dmc",
+          "hex": "#ffeee3",
+          "nom": "coquille d'oeuf",
+          "url": "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
+        },
+        {
+          "source": "photos",
+          "hex": "#b58c79",
+          "nom": "coquille d'œuf",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "blanc-casse": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#fefee2",
+          "nom": "blanc cassé",
+          "url": "https://fr.wiktionary.org/wiki/blanc_cass%C3%A9"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#ffffe4",
+          "nom": "off white",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "photos",
+          "hex": "#c7d7c5",
+          "nom": "blanc cassé",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    },
+    "mastic": {
+      "retenue": "wiktionnaire",
+      "valeurs": [
+        {
+          "source": "wiktionnaire",
+          "hex": "#b3b191",
+          "nom": "mastic",
+          "url": "https://fr.wiktionary.org/wiki/mastic"
+        },
+        {
+          "source": "anglophones",
+          "hex": "#beae8a",
+          "nom": "putty",
+          "url": "https://xkcd.com/color/rgb/"
+        },
+        {
+          "source": "photos",
+          "hex": "#b4858c",
+          "nom": "mastic",
+          "url": "https://www.epfl.ch/labs/ivrl/research/image-mining/multi-lingual-color-thesaurus/"
+        }
+      ]
+    }
+  }
+}
