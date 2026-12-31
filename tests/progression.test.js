@@ -3,7 +3,10 @@
 import assert from 'node:assert/strict';
 import test, { mock } from 'node:test';
 import { SEANCE } from '../js/reglages.js';
+import { bilan } from '../js/ecrans/bilan.js';
+import { fiche } from '../js/ecrans/fiche.js';
 import { progressionVide } from '../js/moteur/sauvegarde.js';
+import { nomDeLaSource } from '../js/sources.js';
 import { boutonDit, cliquer, deClasse, hasardDe, lancerLAppli, lienDit, nuances, parId, repondreSelon, stockage, texte, tous } from './page-factice.js';
 
 // Un lundi, à midi
@@ -205,6 +208,50 @@ test('dix-huit jours de séances : le palier 2 s\'ouvre, et le bilan l\'annonce'
   location.hash = '#/jeu';
   assert.deepEqual(tous(page.ecran).filter((x) => x.attributs.name === 'paliers').map((x) => x.disabled), [false, false, true, true, true, true]);
   assert.match(texte(page.ecran), /Le palier 3 s'ouvre en séance : encore \d+ nuances? à acquérir\./);
+});
+
+test('une anecdote se gagne avec sa nuance : le bilan la raconte, puis la fiche la garde', async () => {
+  neuf();
+  // Deux nuances à revoir aujourd'hui pour la troisième fois : une bonne réponse, et elles sont acquises.
+  const enCours = ['vert-olive', 'saumon'].map((id) => parId.get(id));
+  const etat = { boite: 2, vue: numero(-2), depuis: numero(-3), acquise: null };
+  mettre('progression', { ...progressionVide(), points: 100, joues: [numero(-2)], nuances: Object.fromEntries(enCours.map((n) => [n.id, etat])) });
+  const page = await lancerLAppli();
+  const lireLaFiche = ({ id }) => ((location.hash = `#/nuancier/${id}`), texte(page.ecran));
+  const promesse = /Une anecdote vous attend quand cette nuance sera acquise\./;
+
+  for (const n of enCours) {
+    assert.match(lireLaFiche(n), promesse);
+    assert.ok(!texte(page.ecran).includes(texte(n.anecdote.texte)), 'rien n\'est raconté d\'avance');
+    assert.ok(!tous(page.ecran).some((x) => x.attributs.href === n.anecdote.source), 'pas même par la source');
+  }
+  location.hash = '#/';
+  toucher(page, /^Séance du jour/);
+  finir(page, 'seance', () => true);
+  const bilan = texte(page.ecran);
+  assert.equal(bilan.match(/Nuance acquise/g).length, enCours.length, 'les nouvelles du jour attendront');
+  for (const n of enCours) assert.ok(bilan.includes(texte(`Nuance acquise : ${n.nom} ${n.anecdote.texte}`)), bilan);
+  toucher(page, /^Terminer$/);
+
+  for (const n of enCours) {
+    const affiche = lireLaFiche(n);
+    assert.doesNotMatch(affiche, promesse);
+    assert.ok(affiche.includes(texte(`L'anecdote ${n.anecdote.texte} Source : ${nomDeLaSource(n.anecdote.source)}`)), affiche);
+    assert.ok(tous(page.ecran).some((x) => x.attributs.href === n.anecdote.source));
+  }
+});
+
+test('une nuance sans anecdote ne promet rien et n\'affiche rien', () => {
+  const nuance = { ...parId.get('vert-olive'), anecdote: null };
+  const contexte = { nuances, parId: new Map([[nuance.id, nuance]]), familles: new Map([[nuance.famille, [nuance]]]), progression: progressionVide(), aujourdhui: () => numero(0) };
+  for (const acquise of [null, numero(-1)]) {
+    const progression = { ...progressionVide(), nuances: { [nuance.id]: { boite: 3, vue: numero(-1), depuis: numero(-4), acquise } } };
+    const affiche = texte(fiche({ ...contexte, progression }, nuance.id).contenu);
+    assert.ok(affiche.includes(texte(nuance.repere)) && !/anecdote|null/i.test(affiche), affiche);
+  }
+  const gains = { points: 20, niveau: null, palier: null, badges: [], acquises: [nuance.id] };
+  const [recompense] = deClasse(bilan(contexte, { genre: 'seance', resultats: [], gains }).contenu, 'recompenses');
+  assert.equal(texte(recompense), `Nuance acquise : ${nuance.nom}`);
 });
 
 test('mes confusions : une erreur s\'y inscrit, deux bonnes réponses la règlent', async () => {

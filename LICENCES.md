@@ -17,6 +17,8 @@ Il n'existe pas de correspondance officielle entre les noms de couleurs françai
 
 Le sens des noms a été vérifié dans le dictionnaire du [CNRTL](https://www.cnrtl.fr/), et leur fréquence d'emploi dans [Google Ngram Viewer](https://books.google.com/ngrams/). Les phrases et les dessins de l'appli sont originaux.
 
+Chaque anecdote vient d'une page précise, dont l'adresse est dans `donnees/nuances.json` et sur la fiche de la nuance : le plus souvent le Trésor de la langue française ou le Dictionnaire de l'Académie française, parfois un musée ou une encyclopédie. Seuls les faits en sont repris ; les textes sont originaux.
+
 ## Paquet `recueil-de-couleur`
 
 MIT License

@@ -26,7 +26,8 @@ export function aPropos(contexte) {
         el('li', {}, lien('The Many Languages, Many Colors Project', 'https://github.com/uwdata/color-naming-in-different-languages'), ', université de Washington (CC BY 4.0) : médianes calculées sur les réponses en français'),
         el('li', {}, lien('Enquête xkcd sur les couleurs', 'https://xkcd.com/color/rgb/'), ' (CC0)'),
         el('li', {}, lien('Liste de Marcel Délèze', 'https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php'), ', fils à broder DMC'),
-        el('li', {}, lien('RAL', 'https://www.ral-farben.de/en/all-ral-colours'), ', ', lien('couleurs nommées du web', 'https://www.w3.org/TR/css-color-4/#named-colors'), ', ', lien('dictionnaire de Maerz et Paul', 'https://people.csail.mit.edu/jaffer/Color/M.htm'), ' et articles de Wikipédia (CC BY-SA 4.0)')),
+        el('li', {}, lien('RAL', 'https://www.ral-farben.de/en/all-ral-colours'), ', ', lien('couleurs nommées du web', 'https://www.w3.org/TR/css-color-4/#named-colors'), ', ', lien('dictionnaire de Maerz et Paul', 'https://people.csail.mit.edu/jaffer/Color/M.htm'), ' et articles de Wikipédia (CC BY-SA 4.0)'),
+        el('li', {}, 'Anecdotes : ', lien('Trésor de la langue française', 'https://www.cnrtl.fr/etymologie/'), ', ', lien('Dictionnaire de l\'Académie française', 'https://www.dictionnaire-academie.fr/'), ' et quelques musées. Les textes sont originaux, et chaque fiche donne la source du sien')),
 
       el('h2', {}, 'Vos données'),
       el('p', {}, 'Tout reste dans ce navigateur. Pas de compte, pas de serveur, pas de statistiques de visite. ', el('a', { href: '#/reglages' }, 'Garder une copie de ma progression')),

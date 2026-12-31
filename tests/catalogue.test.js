@@ -3,6 +3,7 @@ import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import { ecart } from '../js/moteur/couleur.js';
 import { CATALOGUE, ECARTS, SOURCES } from '../js/reglages.js';
+import { nomDeLaSource } from '../js/sources.js';
 import { comparerSources, completer, statutDe } from '../outils/construire.js';
 
 const lire = async (chemin) => JSON.parse(await readFile(new URL(chemin, import.meta.url), 'utf8'));
@@ -11,6 +12,11 @@ const candidats = await lire('../outils/candidats.json');
 
 const sansAccent = (texte) => texte.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const doublons = (liste) => liste.filter((x, i) => liste.indexOf(x) !== i);
+/** Une adresse sûre, que l'appli sait nommer autrement que par son site. */
+function verifierLaSource(url, id) {
+  assert.match(url, /^https:\/\/\S+$/, id);
+  assert.notEqual(nomDeLaSource(url), new URL(url).hostname, `${id} : donnez un nom à ${url} dans js/sources.js`);
+}
 const numerosDePalier = Array.from({ length: CATALOGUE.paliers }, (_, i) => i + 1);
 
 test('120 nuances, en 6 paliers de 20', () => {
@@ -44,7 +50,7 @@ test('sources présentes, deux au moins pour une valeur confirmée', () => {
   for (const n of nuances) {
     assert.ok(n.sources.length >= (n.statut === 'confirmé' ? 2 : 1), n.id);
     assert.deepEqual(doublons(n.sources), [], n.id);
-    for (const url of n.sources) assert.match(url, /^https:\/\/\S+$/, n.id);
+    for (const url of n.sources) verifierLaSource(url, n.id);
     if (n.statut === 'confirmé') assert.ok(n.ecartSources < SOURCES.accord, n.id);
   }
 });
@@ -103,12 +109,19 @@ test('un repère par nuance : une phrase courte, qui part d\'un objet', () => {
   assert.deepEqual(doublons(nuances.map((n) => n.repere)), []);
 });
 
-test('une anecdote est vide, ou accompagnée de sa source', () => {
-  for (const n of nuances) {
-    if (n.anecdote === null) continue;
-    assert.ok(n.anecdote.texte?.trim(), n.id);
-    assert.match(n.anecdote.source ?? '', /^https:\/\/\S+$/, n.id);
+test('une anecdote est vide, ou courte, bien ponctuée et accompagnée de sa source', () => {
+  const racontees = nuances.filter((n) => n.anecdote !== null);
+  for (const { id, anecdote } of racontees) {
+    assert.deepEqual(Object.keys(anecdote), ['texte', 'source'], id);
+    const { texte, source } = anecdote;
+    assert.match(texte, /^[\p{Lu}«\d].+[.!?]( »)?$/u, id);
+    assert.ok(texte.length <= 160, `${id} : ${texte.length} caractères`);
+    // Les espaces insécables s'ajoutent à l'affichage.
+    assert.doesNotMatch(texte, /\s\s|[\u00a0\u202f]|\.\.|["’]/, id);
+    assert.match(texte, /^[^«»]*(« [^«» ]([^«»]*[^«» ])? »[^«»]*)*$/, `${id} : guillemets`);
+    verifierLaSource(source, id);
   }
+  assert.deepEqual(doublons(racontees.map((n) => n.anecdote.texte)), []);
 });
 
 test('vert olive, vert canard et vert forêt arrivent au plus tard au palier 2', () => {

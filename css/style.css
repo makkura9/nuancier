@@ -1076,6 +1076,12 @@ figcaption span {
   text-wrap: pretty;
 }
 
+/* Petit écran et texte agrandi : un mot trop long se coupe plutôt que de dépasser. */
+.repere > span {
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
 /* Côte à côte, ou l'un sous l'autre quand le texte est agrandi */
 .terrain {
   display: flex;
@@ -1498,14 +1504,25 @@ figcaption span {
   display: block;
 }
 
-.fiche .repere {
+.fiche .repere,
+.anecdote > p:first-of-type {
   font-size: 1.1875rem;
   line-height: 1.4;
+  text-wrap: pretty;
 }
 
+.a-gagner {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+  color: var(--encre-2);
+  text-wrap: pretty;
+}
+
+/* 5,4rem : trois par ligne sur le plus petit écran, et « Chartreuse » entier quand le texte est agrandi */
 .proches {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(5rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.4rem), 1fr));
   gap: 0.6rem;
   margin-bottom: 1.25rem;
 }
@@ -1543,8 +1560,9 @@ figcaption span {
 
 .passages {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0 1rem;
   margin-top: 1.5rem;
   border-top: 1px solid var(--trait);
 }
@@ -1559,6 +1577,7 @@ figcaption span {
 
 .passer.apres {
   flex-direction: row-reverse;
+  margin-left: auto;
   text-align: right;
 }
 

@@ -1,4 +1,4 @@
-// Fiche d'une nuance : son aplat, son repère, ses plus proches, et d'où vient sa valeur.
+// Fiche d'une nuance : son aplat, son repère, son anecdote, ses plus proches, et d'où vient sa valeur.
 
 import { bandeau, barreDuHaut, boutonRetour, el, icone, nombre } from '../interface.js';
 import { ecart } from '../moteur/couleur.js';
@@ -30,6 +30,18 @@ function apprentissage({ progression, aujourdhui }, nuance) {
   return `${estAcquise(progression, nuance) ? 'Acquise' : 'En cours'}, ${quand}`;
 }
 
+const lienVers = (url) => el('a', { href: url, target: '_blank', rel: 'noopener' }, nomDeLaSource(url));
+
+/** L'anecdote se gagne en même temps que la nuance. Une nuance qui n'en a pas ne promet rien. */
+function anecdote({ progression }, nuance) {
+  if (!nuance.anecdote) return null;
+  if (!estAcquise(progression, nuance)) {
+    return el('p', { class: 'a-gagner' }, icone('cadenas'), el('span', {}, 'Une anecdote vous attend quand cette nuance sera acquise.'));
+  }
+  const { texte, source } = nuance.anecdote;
+  return el('section', { class: 'anecdote' }, el('h2', {}, 'L\'anecdote'), el('p', {}, texte), el('p', { class: 'liens' }, 'Source : ', lienVers(source)));
+}
+
 export function fiche(contexte, id) {
   const nuance = contexte.parId.get(id);
   if (!nuance) return { redirection: '/nuancier' };
@@ -50,6 +62,7 @@ export function fiche(contexte, id) {
         el('span', {}, [`Un ${nomDeFamille(nuance)}`, `palier ${nuance.palier}`, nuance.autresNoms.length ? `aussi : ${nuance.autresNoms.join(', ')}` : ''].filter(Boolean).join(' · ')),
         el('span', {}, apprentissage(contexte, nuance))),
       el('p', { class: 'repere' }, icone('repere'), el('span', {}, nuance.repere)),
+      anecdote(contexte, nuance),
 
       el('h2', {}, 'À ne pas confondre avec'),
       el('ul', { class: 'proches' },
@@ -63,7 +76,7 @@ export function fiche(contexte, id) {
       el('h2', {}, 'D\'où vient cette couleur ?'),
       el('p', { class: 'code' }, nuance.hex),
       el('p', {}, STATUTS[nuance.statut] ?? ''),
-      el('ul', { class: 'liens' }, ...nuance.sources.map((url) => el('li', {}, el('a', { href: url, target: '_blank', rel: 'noopener' }, nomDeLaSource(url))))),
+      el('ul', { class: 'liens' }, ...nuance.sources.map((url) => el('li', {}, lienVers(url)))),
 
       el('nav', { class: 'passages', 'aria-label': `Autres ${nuance.famille}` }, voisin(soeurs[rang - 1], 'retour', 'avant'), voisin(soeurs[rang + 1], 'suite', 'apres')))
   };

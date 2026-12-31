@@ -2,7 +2,6 @@
 
 import { EXERCICES } from '../exercices/tous.js';
 import { bandeau, compter, el, icone } from '../interface.js';
-import { enumerer } from '../moteur/explication.js';
 import { serieDeJours } from '../moteur/jeu.js';
 import { confusionsActives } from '../moteur/revision.js';
 import { dessinDuBadge, nomDuBadge } from './badges.js';
@@ -15,15 +14,14 @@ const mention = (justes, total) => {
   return 'Tout n\'est pas noir. On y retourne ?';
 };
 
-/** Ce que la partie a rapporté, en plus des points : un niveau, un palier, des badges, des nuances acquises. */
+/** Ce que la partie a rapporté, en plus des points : un niveau, un palier, des badges, des nuances acquises avec leur anecdote. */
 function recompenses(contexte, { niveau, palier, badges, acquises }) {
-  const ligne = (dessin, titre, detail) => el('li', {}, dessin, el('span', {}, el('strong', {}, titre), el('small', {}, detail)));
-  const nuances = acquises.map((id) => contexte.parId.get(id));
+  const ligne = (dessin, titre, detail) => el('li', {}, dessin, el('span', {}, el('strong', {}, titre), detail && el('small', {}, detail)));
   return [
     niveau && ligne(el('span', { class: 'rang' }, String(niveau.rang)), `Niveau ${niveau.rang}`, niveau.titre),
     palier && ligne(dessinDuBadge(contexte, { genre: 'palier', nom: palier }), `Le palier ${palier} est ouvert`, 'Vingt nuances de plus à découvrir'),
     ...badges.map((b) => ligne(dessinDuBadge(contexte, b), 'Badge gagné', nomDuBadge(b))),
-    nuances.length > 0 && ligne(bandeau(nuances.map((n) => n.hex)), compter(nuances.length, 'nuance acquise', 'nuances acquises'), enumerer(nuances.map((n) => n.nom)))
+    ...acquises.map((id) => contexte.parId.get(id)).map((n) => ligne(bandeau([n.hex]), `Nuance acquise : ${n.nom}`, n.anecdote?.texte))
   ].filter(Boolean);
 }
 

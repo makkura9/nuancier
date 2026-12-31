@@ -50,6 +50,20 @@ test('chemins relatifs, et aucune ressource externe', () => {
   assert.doesNotMatch(style, /url\(|@import|https?:/);
 });
 
+test('la page de relecture des anecdotes n\'utilise que des fichiers et des fonctions de l\'appli', async () => {
+  const relecture = await lire('outils/anecdotes.html');
+  const adresses = [...relecture.matchAll(/(?:href="|src="|from '|fetch\(')([^"']+)/g)].map((m) => m[1]);
+  assert.equal(adresses.length, 5);
+  for (const a of adresses) assert.ok(a.startsWith('../') && fichiers.includes(a.slice(3)), a);
+  for (const [, noms, module] of relecture.matchAll(/import \{ (.+) \} from '([^']+)'/g)) {
+    const fourni = await import(new URL(module.slice(3), RACINE).href);
+    for (const nom of noms.split(', ')) assert.equal(typeof fourni[nom], 'function', nom);
+  }
+  assert.match(relecture, /<meta name="robots" content="noindex">/);
+  assert.match(relecture, /<meta name="color-scheme" content="only light">/);
+  for (const c of relecture.match(/#[0-9a-f]{3,8}\b/gi)) assert.ok(estNeutre(c), c);
+});
+
 test('la page est cachée aux moteurs de recherche et refuse le mode sombre automatique', () => {
   assert.match(page, /<meta name="robots" content="noindex">/);
   assert.match(page, /<meta name="color-scheme" content="only light">/);

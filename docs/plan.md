@@ -165,6 +165,7 @@ nuancier/
 │   ├── construire.js        calcule les voisines, fabrique la planche     phase 1
 │   ├── planche-modele.html  mise en page de la planche                    phase 1
 │   ├── planche.html         planche de contrôle, s'ouvre au double-clic   phase 1
+│   ├── anecdotes.html       relecture des anecdotes, en ligne             phase 7
 │   ├── en-ligne.js          compare l'appli en ligne à celle du PC        phase 3
 │   ├── serveur.js           essai de l'appli sur ce PC                    phase 3
 │   └── version.js           à lancer avant chaque mise en ligne           phase 3
@@ -361,3 +362,19 @@ Phase validée le 31 décembre 2026. Vous m'avez alors demandé d'enchaîner les
 **Ce qui a été contrôlé.** 10 000 questions de scènes et 10 000 de mode terrain. Dans Chrome, 420 questions jouées automatiquement en 390 × 844, 320 × 568 et 844 × 390 px, dont 180 avec le texte agrandi à 200 % ; appuis au doigt simulés, clavier. Une séance et trois parties dans Firefox. 53 erreurs volontaires : six avaient échappé aux tests, qui ont été complétés et les détectent maintenant toutes.
 
 **Ce qui ne l'a pas été.** Safari et l'iPhone, et le confort des petits objets sous un vrai doigt.
+
+## 14. Ce que la phase 7 a fixé
+
+**Une anecdote par nuance, chacune avec sa page.** 92 viennent du Trésor de la langue française, 14 du Dictionnaire de l'Académie française, et 14 d'ailleurs : musées, encyclopédies, un roman, un poème d'Ovide. Trois de ces pages ne sont pas en français.
+
+**Comment elles ont été vérifiées.** Pour chaque texte, les mots de la source qui l'établissent ont été notés, puis recherchés dans la page relue en ligne le 1er janvier 2027 : 120 sur 120. Quand la source doute, le texte garde le doute (« sans doute », « peut-être »).
+
+**L'origine du nom, le plus souvent.** Quelques-unes racontent plutôt la chose ou la couleur (corail, pourpre, vert bouteille, vert militaire, bleu acier, bleu nuit, bleu de Prusse, mauve), ou une expression (vieux rose, safran, gris ardoise, blé), parce que c'est plus parlant.
+
+**Quand elles se montrent.** Au moment où la nuance est acquise : dans le bilan, puis sur sa fiche, avec sa source. Avant, la fiche dit seulement qu'une anecdote attend. Une nuance sans anecdote (`null`) ne promet rien et n'affiche rien.
+
+**Les relire toutes.** `outils/anecdotes.html`, à ouvrir en ligne : les 120 textes, leurs sources, et un bouton « À revoir ».
+
+**Ce qui a été contrôlé.** Les 120 fiches et un bilan à cinq nuances acquises, en 390 × 844, 320 × 568 et 844 × 390 px, et avec le texte agrandi à 200 % : sur une fiche, des noms longs dépassaient de l'écran, c'est corrigé. La fiche et la page de relecture dans Firefox. 21 erreurs volontaires : une avait échappé aux tests, qui ont été complétés.
+
+**Ce qui ne l'a pas été.** Chaque anecdote repose sur une seule source. Les dates sont celles des premiers emplois relevés par le dictionnaire : des recherches plus récentes ont pu remonter plus loin.
