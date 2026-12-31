@@ -143,6 +143,6 @@ test('règle des statuts', () => {
   assert.equal(statutDe(a(4), { sensDiscutable: true }), 'à arbitrer');
 });
 
-test('tous les cas sont tranchés', { todo: 'en attente des choix faits sur la planche' }, () => {
+test('plus aucun cas à arbitrer', () => {
   assert.deepEqual(nuances.filter((n) => n.statut === 'à arbitrer').map((n) => n.nom), []);
 });

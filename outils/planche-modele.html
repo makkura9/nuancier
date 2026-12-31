@@ -64,11 +64,11 @@
 <body>
 <main class="page">
   <h1>Planche de contrôle</h1>
-  <p class="intro">Le grand aplat montre la valeur proposée. Dessous, celles des sources : cliquez sur la couleur qui correspond le mieux au nom. Vos trois verts viennent en premier. Vos choix sont gardés dans ce navigateur. À la fin, copiez-les et collez-les dans la conversation.</p>
+  <p class="intro">Le grand aplat montre la valeur du catalogue. Dessous, celles des sources : cliquez sur une autre couleur si elle correspond mieux au nom. Vos trois verts viennent en premier. Vos choix sont gardés dans ce navigateur. À la fin, copiez-les et collez-les dans la conversation.</p>
   <p class="intro">Avant de commencer : luminosité moyenne, filtre de lumière bleue coupé.</p>
   <details>
     <summary>D'où viennent ces valeurs ?</summary>
-    <p>L'écart mesure la différence avec la valeur proposée (CIEDE2000). Moins de 5 : presque la même couleur. Plus de 20 : une autre couleur.</p>
+    <p>L'écart mesure la différence avec la valeur du catalogue (CIEDE2000). Moins de 5 : presque la même couleur. Plus de 20 : une autre couleur.</p>
     <ul id="sources"></ul>
   </details>
   <div class="filtres" id="filtres" role="group" aria-label="Nuances affichées"></div>
@@ -94,6 +94,10 @@
   try { choix = JSON.parse(localStorage.getItem(CLE)) || {}; } catch { /* stockage absent ou abîmé : on repart de zéro */ }
   const garder = () => { try { localStorage.setItem(CLE, JSON.stringify(choix)); } catch { /* stockage refusé : les choix restent affichés */ } };
 
+  // Un choix déjà inscrit au catalogue n'est plus une modification : on l'oublie.
+  for (const f of fiches) if (f.statut === 'arbitré' && choix[f.id]?.hex === f.hex) delete choix[f.id];
+  garder();
+
   // Petit fabricant d'éléments : les textes passent par textContent, jamais par du HTML.
   function el(balise, attributs = {}, ...enfants) {
     const e = document.createElement(balise);
@@ -106,20 +110,23 @@
     return e;
   }
 
+  const parStatut = (statut) => (f) => f.statut === statut;
   const FILTRES = [
-    ['À arbitrer', (f) => f.enTete || f.statut === 'à arbitrer'],
-    ['Source unique', (f) => f.statut === 'source unique'],
-    ['Confirmées', (f) => f.statut === 'confirmé'],
-    ['Toutes', () => true]
-  ];
-  let filtre = aTrancher.length ? 0 : 3;
+    ['Toutes', () => true],
+    ['Arbitrées', parStatut('arbitré')],
+    ['Source unique', parStatut('source unique')],
+    ['Confirmées', parStatut('confirmé')]
+  ].filter(([, garde]) => fiches.some(garde));
+  // Les cas à arbitrer passent devant tant qu'il en reste, avec les trois verts en tête.
+  if (aTrancher.length) FILTRES.unshift(['À arbitrer', (f) => f.enTete || f.statut === 'à arbitrer']);
+  let filtre = 0;
   let famille = '';
 
   function dessinerFiltres() {
     const familles = [...new Set(fiches.map((f) => f.famille))];
     $('filtres').replaceChildren(
       ...FILTRES.map(([nom, garde], i) => el('button', { type: 'button', 'aria-pressed': String(i === filtre), onclick: () => { filtre = i; dessinerFiltres(); dessinerFiches(); } },
-        `${nom} (${i === 0 ? aTrancher.length : fiches.filter(garde).length})`)),
+        `${nom} (${nom === 'À arbitrer' ? aTrancher.length : fiches.filter(garde).length})`)),
       el('select', { 'aria-label': 'Famille', onchange: (e) => { famille = e.target.value; dessinerFiches(); } },
         el('option', { value: '' }, 'Toutes les familles'),
         ...familles.map((f) => el('option', { value: f, selected: f === famille ? '' : null }, f)))
@@ -137,6 +144,7 @@
   function dessinerFiche(f) {
     const c = choix[f.id];
     const hex = c?.hex ?? f.hex;
+    const etat = f.statut === 'à arbitrer' ? 'proposée' : 'retenue';
     const boutons = f.valeurs.map((v) => {
       const pris = c?.source === v.source;
       return el('button', {
@@ -147,7 +155,7 @@
         el('span', { class: 'pastille', fond: v.hex }),
         el('strong', {}, (pris ? '✓ ' : '') + sources[v.source].nom),
         el('span', { class: 'detail code' }, v.hex),
-        el('span', { class: 'detail' }, v.source === f.retenue ? 'proposée' : `écart ${nombre(v.ecart)}`),
+        el('span', { class: 'detail' }, v.source === f.retenue ? etat : `écart ${nombre(v.ecart)}`),
         v.reponses ? el('span', { class: 'detail' }, `${v.reponses} réponses`) : null);
     });
     const liens = f.valeurs.flatMap((v, i) => [i ? ', ' : '', el('a', { href: v.url, target: '_blank', rel: 'noopener' }, sources[v.source].nom), v.nom ? ` (${v.nom})` : '']);
@@ -155,7 +163,7 @@
       el('div', { class: 'titre' }, el('h2', {}, f.nom), el('span', { class: 'statut' }, c?.retire ? 'retirée' : c ? 'tranchée ✓' : f.statut)),
       el('p', { class: 'meta' }, `${f.famille}, palier ${f.palier}${f.autresNoms.length ? ` · aussi : ${f.autresNoms.join(', ')}` : ''}`),
       el('div', { class: 'aplat', fond: hex }),
-      el('p', { class: 'valeur' }, el('span', { class: 'code' }, hex), c?.hex ? ' : votre choix' : ' : valeur proposée'),
+      el('p', { class: 'valeur' }, el('span', { class: 'code' }, hex), c?.hex ? ' : votre choix' : ` : valeur ${etat}`),
       el('div', { class: 'valeurs', role: 'group', 'aria-label': `Valeurs des sources pour ${f.nom}` }, ...boutons),
       f.raison ? el('p', { class: 'raison' }, f.raison) : null,
       el('p', { class: 'repere' }, el('strong', {}, 'Repère. '), f.repere),
@@ -175,14 +183,19 @@
   function dessinerAvancement(message) {
     const faits = aTrancher.filter((f) => choix[f.id]).length;
     const plus = Object.keys(choix).length - faits;
-    $('avancement').textContent = message ?? `${faits} cas tranché${faits > 1 ? 's' : ''} sur ${aTrancher.length}${plus ? `, ${plus} autre${plus > 1 ? 's' : ''} modification${plus > 1 ? 's' : ''}` : ''}`;
+    const bilan = [];
+    if (aTrancher.length) bilan.push(`${faits} cas tranché${faits > 1 ? 's' : ''} sur ${aTrancher.length}`);
+    if (plus) bilan.push(`${plus} modification${plus > 1 ? 's' : ''} à copier`);
+    $('avancement').textContent = message ?? (bilan.join(', ') || 'Tous les cas sont arbitrés.');
     $('accepter').hidden = faits === aTrancher.length;
+    $('copier').hidden = aTrancher.length + plus === 0;
   }
 
   function texteDesChoix() {
     const lignes = fiches.filter((f) => choix[f.id]).map((f) => (choix[f.id].retire ? `${f.id} retirer` : `${f.id} ${choix[f.id].hex} ${choix[f.id].source}`));
     const faits = aTrancher.filter((f) => choix[f.id]).length;
-    return [`CHOIX NUANCIER (${faits} cas sur ${aTrancher.length})`, ...lignes].join('\n');
+    const titre = aTrancher.length ? `${faits} cas sur ${aTrancher.length}` : `modifications : ${lignes.length}`;
+    return [`CHOIX NUANCIER (${titre})`, ...lignes].join('\n');
   }
 
   $('accepter').addEventListener('click', () => {

@@ -84,7 +84,7 @@
     "hex": "#a83c09",
     "famille": "oranges",
     "palier": 1,
-    "statut": "à arbitrer",
+    "statut": "arbitré",
     "ecartSources": 10.8,
     "sources": [
       "https://xkcd.com/color/rgb/"
@@ -178,7 +178,7 @@
     "hex": "#447747",
     "famille": "verts",
     "palier": 1,
-    "statut": "à arbitrer",
+    "statut": "arbitré",
     "ecartSources": 11.1,
     "sources": [
       "https://github.com/uwdata/color-naming-in-different-languages"
@@ -411,7 +411,7 @@
     "hex": "#c20078",
     "famille": "roses",
     "palier": 2,
-    "statut": "à arbitrer",
+    "statut": "arbitré",
     "ecartSources": 8.5,
     "sources": [
       "https://xkcd.com/color/rgb/",
@@ -445,7 +445,7 @@
     "hex": "#ffdfd9",
     "famille": "roses",
     "palier": 2,
-    "statut": "à arbitrer",
+    "statut": "arbitré",
     "ecartSources": 16.7,
     "sources": [
       "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
@@ -461,7 +461,7 @@
     "hex": "#fe4b03",
     "famille": "oranges",
     "palier": 2,
-    "statut": "à arbitrer",
+    "statut": "arbitré",
     "ecartSources": 19.6,
     "sources": [
       "https://xkcd.com/color/rgb/"
@@ -516,7 +516,7 @@
     "hex": "#76e2a1",
     "famille": "verts",
     "palier": 2,
-    "statut": "à arbitrer",
+    "statut": "arbitré",
     "ecartSources": 8,
     "sources": [
       "https://github.com/uwdata/color-naming-in-different-languages",
@@ -610,7 +610,7 @@
     "hex": "#9d5fb5",
     "famille": "violets",
     "palier": 2,
-    "statut": "à arbitrer",
+    "statut": "arbitré",
     "ecartSources": 12.3,
     "sources": [
       "https://github.com/uwdata/color-naming-in-different-languages"
@@ -626,7 +626,7 @@
     "hex": "#af6f09",
     "famille": "bruns",
     "palier": 2,
-    "statut": "à arbitrer",
+    "statut": "arbitré",
     "ecartSources": 15.1,
     "sources": [
       "https://xkcd.com/color/rgb/"
@@ -642,7 +642,7 @@
     "hex": "#977e6f",
     "famille": "bruns",
     "palier": 2,
-    "statut": "à arbitrer",
+    "statut": "arbitré",
     "ecartSources": 13.8,
     "sources": [
       "https://github.com/uwdata/color-naming-in-different-languages"
@@ -660,7 +660,7 @@
     "hex": "#e4bb8e",
     "famille": "bruns",
     "palier": 2,
-    "statut": "à arbitrer",
+    "statut": "arbitré",
     "ecartSources": 10.2,
     "sources": [
       "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
@@ -678,7 +678,7 @@
     "hex": "#9e9e9e",
     "famille": "gris et noirs",
     "palier": 2,
-    "statut": "à arbitrer",
+    "statut": "arbitré",
     "ecartSources": 13.8,
     "sources": [
       "https://fr.wiktionary.org/wiki/gris_souris"
@@ -849,7 +849,7 @@
     "hex": "#ca6641",
     "famille": "oranges",
     "palier": 3,
-    "statut": "à arbitrer",
+    "statut": "arbitré",
     "ecartSources": 10.1,
     "sources": [
       "https://xkcd.com/color/rgb/"
@@ -884,7 +884,7 @@
     "hex": "#feb209",
     "famille": "jaunes",
     "palier": 3,
-    "statut": "à arbitrer",
+    "statut": "arbitré",
     "ecartSources": 7.5,
     "sources": [
       "https://xkcd.com/color/rgb/",
@@ -963,7 +963,7 @@
     "hex": "#1b019b",
     "famille": "bleus",
     "palier": 3,
-    "statut": "à arbitrer",
+    "statut": "arbitré",
     "ecartSources": 3,
     "sources": [
       "https://fr.wiktionary.org/wiki/bleu_outremer?action=edit&redlink=1",
@@ -1036,7 +1036,7 @@
     "hex": "#bc966a",
     "famille": "bruns",
     "palier": 3,
-    "statut": "à arbitrer",
+    "statut": "arbitré",
     "ecartSources": 14,
     "sources": [
       "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
@@ -1052,7 +1052,7 @@
     "hex": "#7e5835",
     "famille": "bruns",
     "palier": 3,
-    "statut": "à arbitrer",
+    "statut": "arbitré",
     "ecartSources": 12.9,
     "sources": [
       "https://fr.wiktionary.org/wiki/cannelle"
@@ -1104,7 +1104,7 @@
     "hex": "#6f828a",
     "famille": "gris et noirs",
     "palier": 3,
-    "statut": "à arbitrer",
+    "statut": "arbitré",
     "ecartSources": 11.1,
     "sources": [
       "https://xkcd.com/color/rgb/"
@@ -1178,7 +1178,7 @@
     "hex": "#cc847c",
     "famille": "roses",
     "palier": 4,
-    "statut": "à arbitrer",
+    "statut": "arbitré",
     "ecartSources": 17.4,
     "sources": [
       "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
@@ -1194,7 +1194,7 @@
     "hex": "#ffb16d",
     "famille": "oranges",
     "palier": 4,
-    "statut": "à arbitrer",
+    "statut": "arbitré",
     "ecartSources": 13,
     "sources": [
       "https://xkcd.com/color/rgb/"
@@ -1267,7 +1267,7 @@
     "hex": "#eff4a4",
     "famille": "verts",
     "palier": 4,
-    "statut": "à arbitrer",
+    "statut": "arbitré",
     "ecartSources": 3.6,
     "sources": [
       "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php",
@@ -1286,7 +1286,7 @@
     "hex": "#c8d8b8",
     "famille": "verts",
     "palier": 4,
-    "statut": "à arbitrer",
+    "statut": "arbitré",
     "ecartSources": 12.9,
     "sources": [
       "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
@@ -1340,7 +1340,7 @@
     "hex": "#2c75ff",
     "famille": "bleus",
     "palier": 4,
-    "statut": "à arbitrer",
+    "statut": "arbitré",
     "ecartSources": 11.3,
     "sources": [
       "https://fr.wiktionary.org/wiki/bleu_%C3%A9lectrique"
@@ -1463,7 +1463,7 @@
     "hex": "#a5a391",
     "famille": "gris et noirs",
     "palier": 4,
-    "statut": "à arbitrer",
+    "statut": "arbitré",
     "ecartSources": 12.9,
     "sources": [
       "https://xkcd.com/color/rgb/"
@@ -1788,7 +1788,7 @@
     "hex": "#5343b8",
     "famille": "violets",
     "palier": 5,
-    "statut": "à arbitrer",
+    "statut": "arbitré",
     "ecartSources": 10.6,
     "sources": [
       "https://github.com/uwdata/color-naming-in-different-languages"
@@ -1877,7 +1877,7 @@
     "hex": "#9e0e40",
     "famille": "rouges",
     "palier": 6,
-    "statut": "à arbitrer",
+    "statut": "arbitré",
     "ecartSources": 11.4,
     "sources": [
       "https://fr.wiktionary.org/wiki/pourpre"
@@ -1950,7 +1950,7 @@
     "hex": "#a7ba8c",
     "famille": "verts",
     "palier": 6,
-    "statut": "à arbitrer",
+    "statut": "arbitré",
     "ecartSources": 10.5,
     "sources": [
       "https://fr.wikipedia.org/wiki/Amande_(couleur)"
@@ -1968,7 +1968,7 @@
     "hex": "#83a697",
     "famille": "verts",
     "palier": 6,
-    "statut": "à arbitrer",
+    "statut": "arbitré",
     "ecartSources": 10.2,
     "sources": [
       "https://fr.wiktionary.org/wiki/vert_c%C3%A9ladon"
@@ -1984,7 +1984,7 @@
     "hex": "#95a595",
     "famille": "verts",
     "palier": 6,
-    "statut": "à arbitrer",
+    "statut": "arbitré",
     "ecartSources": 16.6,
     "sources": [
       "https://fr.wiktionary.org/wiki/vert_de_gris"
@@ -2022,7 +2022,7 @@
     "hex": "#015ba7",
     "famille": "bleus",
     "palier": 6,
-    "statut": "à arbitrer",
+    "statut": "arbitré",
     "ecartSources": 7.1,
     "sources": [
       "https://fr.wikipedia.org/wiki/Bleu_de_cobalt",
@@ -2040,7 +2040,7 @@
     "hex": "#acd8e2",
     "famille": "bleus",
     "palier": 6,
-    "statut": "à arbitrer",
+    "statut": "arbitré",
     "ecartSources": 13.1,
     "sources": [
       "https://www.deleze.name/marcel/photo/noms-couleurs/454-couleurs.php"
@@ -2091,7 +2091,7 @@
     "hex": "#8e82fe",
     "famille": "violets",
     "palier": 6,
-    "statut": "à arbitrer",
+    "statut": "arbitré",
     "ecartSources": 11.8,
     "sources": [
       "https://xkcd.com/color/rgb/"
@@ -2144,7 +2144,7 @@
     "hex": "#e1ce9a",
     "famille": "beiges et blancs",
     "palier": 6,
-    "statut": "à arbitrer",
+    "statut": "arbitré",
     "ecartSources": 15.8,
     "sources": [
       "https://fr.wiktionary.org/wiki/vanille"

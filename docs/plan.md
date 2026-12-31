@@ -215,7 +215,7 @@ Rien n'est publié avant la phase 3, et pas sans votre accord.
 
 ## 8. Ce que la phase 1 a changé
 
-**De meilleures sources.** Une [étude de l'université de Washington](https://github.com/uwdata/color-naming-in-different-languages) contient 6803 réponses de francophones qui ont nommé des couleurs à l'écran ; j'en utilise 6151. S'y ajoutent l'[enquête xkcd](https://xkcd.com/color/rgb/) pour les noms anglais équivalents, RAL, et des relevés du chimiste Chevreul (1861). Il reste 32 cas à arbitrer sur 120, au lieu des deux tiers annoncés au point 4.
+**De meilleures sources.** Une [étude de l'université de Washington](https://github.com/uwdata/color-naming-in-different-languages) contient 6803 réponses de francophones qui ont nommé des couleurs à l'écran ; j'en utilise 6151. S'y ajoutent l'[enquête xkcd](https://xkcd.com/color/rgb/) pour les noms anglais équivalents, RAL, et des relevés du chimiste Chevreul (1861). Il restait 32 cas à arbitrer sur 120, au lieu des deux tiers annoncés au point 4. Vous avez retenu les 32 valeurs proposées, le 31 décembre 2026.
 
 **L'EPFL ne compte plus** (points 3 et 4). Ses valeurs viennent d'images trouvées en ligne et sont parfois hors sujet : « taupe » y est vert. Elles restent affichées sur la planche, mais ne confirment ni ne contredisent rien.
 
@@ -231,3 +231,5 @@ Rien n'est publié avant la phase 3, et pas sans votre accord.
 **Paliers.** Le palier 1 réunit des noms connus, tous distants d'au moins 15. L'écart à la nuance la plus proche diminue ensuite de palier en palier. Trois paires seulement sont voisines (moins de 5) : framboise et pourpre, carmin et rouge sang, blanc cassé et ivoire.
 
 **À surveiller en phase 2.** CIEDE2000 sous-estime certaines différences dans les bleus : azur `#1e7fcb` et l'un des bleus acier, `#4682b4`, n'y sont qu'à 3,3, alors qu'on les distingue bien. Une nuance retenue peut donc paraître plus éloignée que son écart ne le dit.
+
+Avec la règle du point 6, le niveau difficile dispose de 70 nuances et de 42 paires, dont 2 dès le palier 3 et 8 de plus au palier 4.

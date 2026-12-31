@@ -5,7 +5,7 @@ Appli web pour apprendre à nommer et à reconnaître les nuances de couleurs. U
 - Référence : `docs/cahier-des-charges.md`. S'il contredit ce fichier, c'est lui qui l'emporte.
 - Plan validé le 31 décembre 2026 : `docs/plan.md`. Ses points 1 à 22 s'appliquent ; la section 8 dit ce que la phase 1 a changé.
 
-**Avancement : phase 1/8, catalogue et planche faits. L'utilisateur doit arbitrer 32 valeurs.** (À mettre à jour à chaque fin de phase.)
+**Avancement : phase 1/8 faite, les 32 cas contestés sont arbitrés. Prochaine étape : la phase 2, après accord.** (À mettre à jour à chaque fin de phase.)
 
 ## Façon de travailler
 
@@ -29,7 +29,7 @@ Appli web pour apprendre à nommer et à reconnaître les nuances de couleurs. U
 
 ## Intégrer les choix faits sur la planche
 
-L'utilisateur colle des lignes `id hex source` ou `id retirer`. Pour chaque choix : `hex` et le statut `arbitré` dans `donnees/nuances.json`, `retenue` dans `outils/candidats.json`. Si la source est `libre`, y ajouter d'abord une valeur `choix`. Relire le repère, qui décrit l'ancienne couleur, puis relancer l'outil et les tests.
+Les couleurs peuvent encore être corrigées. L'utilisateur colle alors des lignes `id hex source` ou `id retirer`. Pour chaque choix : `hex` et le statut `arbitré` dans `donnees/nuances.json`, `retenue` dans `outils/candidats.json`. Si la source est `libre`, y ajouter d'abord une valeur `choix`. Relire le repère, qui décrit l'ancienne couleur, puis relancer l'outil et les tests.
 
 ## Interface
 
