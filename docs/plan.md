@@ -1,6 +1,6 @@
 # Plan du projet Nuancier
 
-Écrit en phase 0. **Validé en entier le 31 décembre 2026.**
+Écrit en phase 0. **Validé en entier le 31 décembre 2026.** Les huit phases sont faites et validées depuis le 1er janvier 2027.
 
 Les points réglés sont numérotés de 1 à 22, chacun avec la solution retenue (→). Les sections 8 et suivantes disent ce que chaque phase a changé ou fixé.
 
