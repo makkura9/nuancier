@@ -5,7 +5,7 @@
 // « Mettre à jour » (js/mise-a-jour.js).
 
 // Ces deux constantes sont écrites par outils/version.js : le numéro, et l'empreinte de chaque fichier.
-const VERSION = '0.8.1';
+const VERSION = '0.8.2';
 const FICHIERS = {
   'index.html': 'sha256-kl7baLj6AfWLepYMbI+jo4HHMvXnWVSH34iQGBTAzyY=',
   'manifest.webmanifest': 'sha256-M+BGET/STGAVbPeoBvBSz1W0kIFhaV0V64VfazlnOrE=',
@@ -29,7 +29,7 @@ const FICHIERS = {
   'js/ecrans/bilan.js': 'sha256-Aez9pSSjLwOQhkycyFt/5tBP9D3qUcmwZnNHcaj/Ou0=',
   'js/ecrans/comparaison.js': 'sha256-omLq9/pm+3eO2Qe5Rd7ScnmCFaYZ7cYZvTFHyISBFvY=',
   'js/ecrans/confusions.js': 'sha256-lf9/ADwcI988iNqGGn3toKXdUnuQ5a0eSwLiZ5qXajM=',
-  'js/ecrans/conseil.js': 'sha256-I0tSZeha0dK9EQdYJLfk5d4DFolyxJ6ejJPrvW6qNkA=',
+  'js/ecrans/conseil.js': 'sha256-du1Ta2K4PoGB5wxrTGIppAL9pqun2kAC9AHssoRCgJE=',
   'js/ecrans/fiche.js': 'sha256-V+TudsazsHpU95D7UHaKXk+hnb3SnV2qn9C5Fh3usOk=',
   'js/ecrans/jeu-libre.js': 'sha256-gC+R1kcPlflHLjh3AVPzc7Nmp2WxaiTVekihR7zrPvg=',
   'js/ecrans/mes-reglages.js': 'sha256-msXsEhyo96HPkN0mLHq+NiJPYzR9iMjUE9SJcTZSyoI=',
@@ -60,7 +60,7 @@ const FICHIERS = {
   'js/moteur/seance.js': 'sha256-wHgoQpTgcVQoXTZa36Epn+uAwuhjacNGJgEKKo+Fa2Q=',
   'js/reglages.js': 'sha256-h5B5gsh3PlvvnFsRKQQ9ydXbRPf7sBc21ud49fHE450=',
   'js/sources.js': 'sha256-L7DcygZWxIY5de8R6Mcxd2if/yX28MXGcspQFd/GDBk=',
-  'js/version.js': 'sha256-ySXlbZpsGFo4cyuI/NwNNsimsQP936y4Ry7VJjxbbl0='
+  'js/version.js': 'sha256-NyIq3jn95ANt0BPZPychSNaZrMrorKhVexSqqBfDM1I='
 };
 
 // Tous les sites de makkura9.github.io partagent la même réserve de fichiers : ne toucher qu'à ce qui porte ce préfixe.

@@ -6,7 +6,7 @@ Appli web pour apprendre à nommer et à reconnaître les nuances de couleurs. U
 - Référence : `docs/cahier-des-charges.md`. S'il contredit ce fichier, c'est lui qui l'emporte.
 - Plan validé le 31 décembre 2026 : `docs/plan.md`. Ses points 1 à 22 s'appliquent ; les sections 8 et suivantes disent ce que chaque phase a changé ou fixé.
 
-**Avancement : phases 0 à 4 validées. Phases 5 à 8 faites et en ligne (version 0.8.1), à valider : le soir du 31 décembre, l'utilisateur a demandé de les enchaîner sans attendre.** (À mettre à jour à chaque validation.)
+**Avancement : phases 0 à 4 validées. Phases 5 à 8 faites et en ligne (version 0.8.2), à valider : le soir du 31 décembre, l'utilisateur a demandé de les enchaîner sans attendre.** (À mettre à jour à chaque validation.)
 
 ## Façon de travailler
 

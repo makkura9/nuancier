@@ -60,7 +60,10 @@ function finir(page, genre, juste) {
 test('première visite : les conseils, l\'accueil, puis une séance complète', async () => {
   neuf({ conseilVu: false });
   const page = await lancerLAppli();
-  assert.match(texte(page.ecran), /^Avant de commencer/);
+  const conseils = texte(page.ecran);
+  assert.match(conseils, /^Avant de commencer/);
+  // Le même réglage porte un autre nom sur chaque téléphone
+  for (const nom of ['Protection du confort visuel', 'Ton de couleurs adaptatif', 'Naturel', 'Night Shift', 'True Tone']) assert.ok(conseils.includes(nom), nom);
   toucher(page, /C'est fait/);
   assert.match(texte(page.ecran), /Vert olive, vert canard ou vert forêt.*Séance du jour 3 nouvelles nuances/);
 

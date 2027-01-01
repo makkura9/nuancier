@@ -194,7 +194,7 @@ Une barre en bas de l'écran, sous le pouce : **Accueil, Jeu libre, Nuancier, Pr
 
 | Écran | Contenu | Phase |
 |---|---|---|
-| Premier lancement | Conseil d'affichage : filtre de lumière bleue, luminosité, différences entre écrans | 3 |
+| Premier lancement | Conseil d'affichage : filtre de lumière bleue, mode d'écran, luminosité, différences entre écrans | 3, complété en 8 |
 | Accueil | Bouton « Séance du jour », série, niveau, palier en cours | 3, complété en 5 |
 | Présentation d'une nuance | Aplat, nom, repère, nuance la plus proche | 5 |
 | Exercice | Une question à la fois. Six formes : Quiz, Duel, Recréer, Trier, L'intrus, Scène | 3, 4 et 6 |
@@ -398,6 +398,8 @@ Phase validée le 31 décembre 2026. Vous m'avez alors demandé d'enchaîner les
 **Série.** Certains jours, il n'y a rien à revoir. L'accueil rappelle maintenant qu'une partie suffit pour la garder : sans cela, on pouvait la perdre sans le savoir.
 
 **À propos.** Chaque source est une ligne entière à toucher. C'étaient les derniers liens de moins de 44 px.
+
+**Conseils d'affichage.** Ils ne nommaient que des réglages d'iPhone. Ils donnent maintenant aussi ceux de Samsung, d'après ses pages d'aide en français : [ce qui peut changer les couleurs](https://www.samsung.com/ca_fr/support/mobile-devices/fixing-galaxy-device-unusual-screen-colors/) et [le mode d'écran](https://www.samsung.com/ca_fr/support/mobile-devices/adjust-colour-settings-on-your-samsung-galaxy/). Ces pages sont canadiennes : un nom peut différer en Europe.
 
 **Icônes.** Les images PNG sont tirées de `images/icones/icone.svg` avec Chrome.
 
