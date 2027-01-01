@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { posix } from 'node:path';
 import test from 'node:test';
-import { insecables } from '../js/interface.js';
+import { insecables, jourEnClair } from '../js/interface.js';
 import { ecart } from '../js/moteur/couleur.js';
 import { CATALOGUE, ECARTS, EMBLEMES, FOND } from '../js/reglages.js';
 import { DATE, VERSION } from '../js/version.js';
@@ -110,6 +110,11 @@ test('chaque famille a son emblème', () => {
 test('les signes doubles ne se retrouvent jamais seuls en début de ligne', () => {
   assert.equal(insecables('Essayez « kaki » : ça marche ?'), 'Essayez «\u202fkaki\u202f»\u00a0: ça marche\u202f?');
   assert.equal(insecables('Une phrase simple.'), 'Une phrase simple.');
+});
+
+test('une date en toutes lettres : « 1er janvier », mais « 21 août »', () => {
+  const dire = (mois, jour) => jourEnClair(new Date(2027, mois - 1, jour));
+  assert.deepEqual([dire(1, 1), dire(1, 4), dire(5, 11), dire(8, 21), dire(12, 31)], ['1er janvier 2027', '4 janvier 2027', '11 mai 2027', '21 août 2027', '31 décembre 2027']);
 });
 
 test('aucune donnée personnelle : ni adresse e-mail, ni chemin de ce PC', async () => {

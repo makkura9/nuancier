@@ -1,5 +1,17 @@
 # Sources et licences
 
+## Réutiliser Nuancier
+
+| Quoi | Licence | Ce qu'elle demande |
+|---|---|---|
+| Le code, les dessins, les icônes et la documentation | [MIT](LICENSE) | Garder la mention « Copyright (c) 2026 makkura9 » et le texte de la licence |
+| Le catalogue, `donnees/nuances.json` : noms, valeurs, repères et anecdotes | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) ([texte complet](LICENSE-CATALOGUE)) | Citer « Nuancier, par makkura9 », l'adresse du dépôt et les sources ci-dessous, dire ce qui a été changé, partager aux mêmes conditions |
+| Le relevé des sources, `outils/candidats.json`, repris dans `outils/planche.html` | Chaque valeur garde les conditions de sa source | Voir le tableau ci-dessous. Les valeurs « photos », de l'EPFL, excluent l'usage commercial |
+
+Le catalogue a sa propre licence parce qu'une partie de ses valeurs vient du Wiktionnaire, qui demande un partage aux mêmes conditions.
+
+## Les sources
+
 Il n'existe pas de correspondance officielle entre les noms de couleurs français et les codes hexadécimaux. Le catalogue est une convention raisonnée, établie en comparant les sources ci-dessous. Toutes les valeurs relevées sont dans `outils/candidats.json`, avec leur adresse.
 
 | Source | Ce qui en vient | Licence |

@@ -177,7 +177,9 @@ nuancier/
 │   └── plan.md              ce document                                   fait
 ├── CLAUDE.md                règles de travail                             fait
 ├── README.md                présentation du projet                        phase 8
-├── LICENCES.md              mention MIT du paquet, sources citées         phase 1
+├── LICENSE                  licence du code : MIT                         phase 8
+├── LICENSE-CATALOGUE        licence du catalogue : CC BY-SA 4.0           phase 8
+├── LICENCES.md              qui peut réutiliser quoi, sources citées      phases 1 et 8
 ├── package.json             aucune dépendance ; sert à lancer les tests   phase 1
 ├── .gitignore, .gitattributes                                             phase 1
 ├── .nojekyll                GitHub publie les fichiers tels quels         phase 3
@@ -224,7 +226,7 @@ Rien n'est publié avant la phase 3, et pas sans votre accord.
 
 - Les simulations du point 12 supposent la même chance de réussite à chaque question. Elles montrent un ordre de grandeur, pas une prévision.
 - La table DMC du point 1 vient d'un projet public, pas de DMC.
-- La séparation du stockage sur iPhone (point 10) s'appuie sur une réponse d'un développeur de WebKit datant de 2022. À confirmer sur votre téléphone.
+- La séparation du stockage sur iPhone (point 10) s'appuie sur une réponse d'un développeur de WebKit datant de 2022. Pas confirmé sur un iPhone.
 - Pour les couleurs RAL, je n'avais pas trouvé de table officielle. C'était inexact : le site de RAL affiche une valeur par teinte.
 
 ## 8. Ce que la phase 1 a changé
@@ -293,7 +295,7 @@ Phase validée le 31 décembre 2026.
 
 **Ce qui a été contrôlé.** 50 questions jouées automatiquement, avec vérification de chaque couleur, de chaque verdict et du score. Écrans de 390 × 844, 390 × 664, 320 × 568 et 1280 × 800 px, texte agrandi à 200 %, clavier, catalogue absent, nouvelle version disponible. 22 erreurs volontaires de plus, toutes détectées par les nouveaux tests.
 
-**Ce qui ne l'a pas été.** Je n'ai essayé que le moteur de Chrome. Safari et l'iPhone restent à vérifier sur votre téléphone, comme le mode sombre automatique (point 22).
+**Ce qui ne l'a pas été.** Je n'ai essayé que le moteur de Chrome, ni Safari ni l'iPhone. Le mode sombre automatique (point 22) reste à vérifier sur votre téléphone.
 
 ## 11. Ce que la phase 4 a fixé
 
@@ -383,7 +385,7 @@ Phase validée le 31 décembre 2026. Vous m'avez alors demandé d'enchaîner les
 
 ## 15. Ce que la phase 8 a fixé
 
-**Sans réseau.** À la première visite, l'appli entière (54 fichiers, 345 Ko) est gardée dans l'appareil. Réglages dit quand elle est prête pour le mode avion.
+**Sans réseau.** À la première visite, l'appli entière (54 fichiers, environ 350 Ko) est gardée dans l'appareil. Réglages dit quand elle est prête pour le mode avion.
 
 **Jamais deux versions mélangées.** `sw.js` contient l'empreinte de chaque fichier. S'il en manque un, ou s'il vient d'une autre version, rien n'est gardé et le navigateur recommence plus tard.
 
@@ -391,7 +393,7 @@ Phase validée le 31 décembre 2026. Vous m'avez alors demandé d'enchaîner les
 
 **Les autres sites du compte** (point 20). Ils partagent cette réserve de fichiers. Nuancier n'y jette que ce qui porte son préfixe, et si un autre site la vidait, il la remplirait à nouveau à la visite suivante.
 
-**Installer.** Réglages affiche un bouton quand le navigateur le permet, sinon la marche à suivre. Sur iPhone, l'appli installée a sa propre mémoire (point 10) : il faut exporter avant, puis importer. D'après [WebKit](https://webkit.org/tracking-prevention/), l'effacement des données après sept jours sans visite ne vise pas les applis de l'écran d'accueil.
+**Installer.** Réglages affiche un bouton quand le navigateur le permet, sinon la marche à suivre. Sur Android, l'appli installée depuis Chrome [partage la mémoire de Chrome](https://web.dev/articles/webapks) : rien à exporter. Sur iPhone, l'appli installée a sa propre mémoire (point 10) : il faut exporter avant, puis importer. D'après [WebKit](https://webkit.org/tracking-prevention/), l'effacement des données après sept jours sans visite ne vise pas les applis de l'écran d'accueil.
 
 **Série.** Certains jours, il n'y a rien à revoir. L'accueil rappelle maintenant qu'une partie suffit pour la garder : sans cela, on pouvait la perdre sans le savoir.
 
@@ -422,4 +424,4 @@ Phase validée le 31 décembre 2026. Vous m'avez alors demandé d'enchaîner les
 
 **Ce qui n'a pas été contrôlé.** Safari et l'iPhone, l'installation sur un vrai téléphone, et les mots exacts des menus, qui changent d'un appareil à l'autre.
 
-**Reste à décider.** La licence du dépôt (section 6).
+**Licences.** Votre choix du 1er janvier 2027 : MIT pour le code, les dessins et la documentation, CC BY-SA 4.0 pour le catalogue. Le relevé des sources (`outils/candidats.json`) reste à part, car il contient des valeurs de l'EPFL, interdites d'usage commercial. Aucune n'est dans le catalogue, et un test le vérifie. « À propos » mène à [LICENCES.md](../LICENCES.md).

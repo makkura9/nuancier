@@ -6,7 +6,7 @@ Appli web pour apprendre à nommer et à reconnaître les nuances de couleurs. U
 - Référence : `docs/cahier-des-charges.md`. S'il contredit ce fichier, c'est lui qui l'emporte.
 - Plan validé le 31 décembre 2026 : `docs/plan.md`. Ses points 1 à 22 s'appliquent ; les sections 8 et suivantes disent ce que chaque phase a changé ou fixé.
 
-**Avancement : phases 0 à 4 validées. Phases 5 à 8 faites et en ligne (version 0.8.0), à valider : le soir du 31 décembre, l'utilisateur a demandé de les enchaîner sans attendre. Reste à décider : la licence du dépôt.** (À mettre à jour à chaque validation.)
+**Avancement : phases 0 à 4 validées. Phases 5 à 8 faites et en ligne (version 0.8.1), à valider : le soir du 31 décembre, l'utilisateur a demandé de les enchaîner sans attendre.** (À mettre à jour à chaque validation.)
 
 ## Façon de travailler
 
@@ -42,6 +42,7 @@ Appli web pour apprendre à nommer et à reconnaître les nuances de couleurs. U
 - Là où le doigt déplace quelque chose : `touch-action: none` dans la feuille de style et `sansElan` (`js/interface.js`) sur `touchstart`, sinon l'appui suivant peut se perdre.
 - Après un changement dans les règles des questions, regarder aussi des exemples : une question peut respecter toutes les règles et n'avoir aucun intérêt.
 - Après toute modification du catalogue : `node outils/construire.js`, qui recalcule statuts, sources et voisines, et refait la planche.
+- Licences, choisies le 1er janvier 2027 : MIT pour le code (`LICENSE`), CC BY-SA 4.0 pour `donnees/nuances.json` (`LICENSE-CATALOGUE`), détail dans `LICENCES.md`. Une source de plus : vérifier que ses conditions le permettent, puis l'y ajouter. Jamais de valeur de l'EPFL (« photos ») dans le catalogue : elles excluent l'usage commercial.
 - Git : auteur anonyme et accès à GitHub (par `gh`) réglés dans ce dossier seulement. Ne pas les changer.
 
 ## Intégrer les choix faits sur la planche

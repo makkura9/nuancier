@@ -44,6 +44,9 @@ node --test              # les essais automatiques
 
 HTML, CSS et JavaScript simples : aucune dépendance, aucune étape de compilation, aucune ressource externe.
 
-## Licence
+## Licences
 
-Ce dépôt n'a pas encore de licence. Une partie des valeurs de couleur vient du Wiktionnaire (CC BY-SA 4.0), qui demande un partage aux mêmes conditions.
+- **Le code, les dessins et la documentation** : [licence MIT](LICENSE).
+- **Le catalogue**, `donnees/nuances.json` : [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr), car une partie de ses valeurs vient du Wiktionnaire, qui demande un partage aux mêmes conditions.
+
+[LICENCES.md](LICENCES.md) dit ce que chacune demande, et cite toutes les sources.

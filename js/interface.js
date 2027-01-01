@@ -96,6 +96,9 @@ export const nombre = (x) => x.toLocaleString('fr-FR', { maximumFractionDigits: 
 /** « 1 nuance », « 3 nuances ». Seul le premier mot du groupe s'accorde, sauf si l'on donne le pluriel. */
 export const compter = (n, mot, pluriel = `${mot}s`) => `${nombre(n)} ${n > 1 ? pluriel : mot}`;
 
+/** « 4 janvier 2027 », mais « 1er janvier 2027 ». */
+export const jourEnClair = (date) => date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }).replace(/^1 /, '1er ');
+
 /** « beiges et blancs » devient « beiges-et-blancs » dans une adresse. */
 export const enAdresse = (famille) => famille.replaceAll(' ', '-');
 export const majuscule = (texte) => texte[0].toUpperCase() + texte.slice(1);

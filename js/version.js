@@ -1,3 +1,3 @@
 // Écrit par outils/version.js. Ne pas modifier à la main.
-export const VERSION = '0.8.0';
+export const VERSION = '0.8.1';
 export const DATE = '2027-01-01';

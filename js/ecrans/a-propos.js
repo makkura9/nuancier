@@ -1,6 +1,6 @@
 // À propos : ce que vaut ce catalogue, d'où il vient, et quelle version tourne.
 
-import { barreDuHaut, boutonRetour, el, icone } from '../interface.js';
+import { barreDuHaut, boutonRetour, el, icone, jourEnClair } from '../interface.js';
 import { DATE, VERSION } from '../version.js';
 
 const SOURCES = [
@@ -16,7 +16,9 @@ const SOURCES = [
   ['Dictionnaire de l\'Académie française', 'd\'autres anecdotes', 'https://www.dictionnaire-academie.fr/']
 ];
 
-const source = ([nom, detail, url]) =>
+const REUTILISER = ['Réutiliser Nuancier', 'code sous licence MIT, catalogue sous licence CC BY-SA 4.0', 'https://github.com/makkura9/nuancier/blob/main/LICENCES.md'];
+
+const ailleurs = ([nom, detail, url]) =>
   el('li', {}, el('a', { href: url, target: '_blank', rel: 'noopener' }, el('span', {}, nom, el('small', {}, detail)), icone('ailleurs')));
 
 const ligne = (dessin, adresse, nom, detail) =>
@@ -39,12 +41,13 @@ export function aPropos(contexte) {
       ligne('info', '#/conseil', 'Conseils d\'affichage', 'pour des couleurs justes'),
 
       el('h2', {}, 'Sources et licences'),
-      el('ul', { class: 'lignes' }, ...SOURCES.map(source)),
+      el('ul', { class: 'lignes' }, ...SOURCES.map(ailleurs)),
       el('p', {}, 'S\'y ajoutent des articles de Wikipédia (CC BY-SA 4.0) et quelques musées. Chaque fiche cite les sources de sa couleur et de son anecdote. Les textes et les dessins sont originaux.'),
+      el('ul', { class: 'lignes' }, ailleurs(REUTILISER)),
 
       el('h2', {}, 'Vos données'),
       el('p', {}, 'Tout reste dans cet appareil. Pas de compte, pas de serveur, pas de statistiques de visite.'),
       ligne('reglages', '#/reglages', 'Réglages', 'exporter ou importer ma progression'),
-      el('p', { class: 'aide' }, `Version ${VERSION}, ${new Date(`${DATE}T12:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}`))
+      el('p', { class: 'aide' }, `Version ${VERSION}, ${jourEnClair(new Date(`${DATE}T12:00`))}`))
   };
 }

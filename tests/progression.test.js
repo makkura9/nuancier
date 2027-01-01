@@ -178,10 +178,10 @@ test('À propos : ce que vaut le catalogue, ses sources et leurs licences, et la
   const dit = texte(page.ecran);
   const combien = (statut) => nuances.filter((n) => n.statut === statut).length;
   assert.ok(dit.includes(`Sur 120 nuances, ${combien('confirmé')} sont confirmées`) && dit.includes(`${combien('arbitré')} ont été tranchées`) && dit.includes(`et ${combien('source unique')} n'ont qu'une source`), dit);
-  for (const mention of ['CC BY-SA 4.0', '© 2022 David Aerne, licence MIT', 'CC BY 4.0', 'CC0', 'Pas de compte, pas de serveur']) assert.ok(dit.includes(mention), mention);
-  assert.match(dit, new RegExp(`Version ${VERSION.replaceAll('.', '\\.')}, \\d+ \\S+ \\d{4}$`));
+  for (const mention of ['CC BY-SA 4.0', '© 2022 David Aerne, licence MIT', 'CC BY 4.0', 'CC0', 'Pas de compte, pas de serveur', 'code sous licence MIT, catalogue sous licence CC BY-SA 4.0']) assert.ok(dit.includes(mention), mention);
+  assert.match(dit, new RegExp(`Version ${VERSION.replaceAll('.', '\\.')}, (1er|[2-9]|[1-3]\\d) \\S+ \\d{4}$`));
   const dehors = tous(page.ecran).filter((x) => x.attributs.href?.startsWith('http'));
-  assert.equal(new Set(dehors.map((x) => x.attributs.href)).size, 10);
+  assert.equal(new Set(dehors.map((x) => x.attributs.href)).size, 11);
   for (const x of dehors) assert.deepEqual([x.attributs.target, x.attributs.rel], ['_blank', 'noopener'], x.attributs.href);
 });
 

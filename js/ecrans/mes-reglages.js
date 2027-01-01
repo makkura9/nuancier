@@ -1,12 +1,11 @@
 // Réglages : tout débloquer, garder une copie de sa progression, installer l'appli.
 
 import { commentInstaller, estInstallee, installer } from '../installation.js';
-import { barreDuHaut, boutonRetour, compter, el, icone } from '../interface.js';
+import { barreDuHaut, boutonRetour, compter, el, icone, jourEnClair } from '../interface.js';
 import { garder, lire, memoireRefusee } from '../memoire.js';
 import { sansReseau } from '../mise-a-jour.js';
 import { exporter, importer, nomDuFichier } from '../moteur/sauvegarde.js';
 
-const enClair = (date) => date.toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
 const decrire = ({ nuances, points }) => `${compter(Object.keys(nuances).length, 'nuance découverte', 'nuances découvertes')} et ${compter(points, 'point')}`;
 
 /**
@@ -81,7 +80,7 @@ export function mesReglages(contexte) {
         dire(el('p', {}, `Progression importée : ${decrire(progression)}.`));
       };
       dire(
-        el('p', {}, `Ce fichier${exporteLe ? ` du ${enClair(exporteLe)}` : ''} contient ${decrire(progression)}. Il remplacera votre progression actuelle : ${decrire(contexte.progression)}.`),
+        el('p', {}, `Ce fichier${exporteLe ? ` du ${jourEnClair(exporteLe)}` : ''} contient ${decrire(progression)}. Il remplacera votre progression actuelle : ${decrire(contexte.progression)}.`),
         el('button', { type: 'button', class: 'bouton', onclick: remplacer }, 'Remplacer'),
         el('button', { type: 'button', class: 'bouton discret', onclick: () => dire() }, 'Annuler'));
     } catch (erreur) {

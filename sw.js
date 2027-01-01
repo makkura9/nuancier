@@ -5,7 +5,7 @@
 // « Mettre à jour » (js/mise-a-jour.js).
 
 // Ces deux constantes sont écrites par outils/version.js : le numéro, et l'empreinte de chaque fichier.
-const VERSION = '0.8.0';
+const VERSION = '0.8.1';
 const FICHIERS = {
   'index.html': 'sha256-kl7baLj6AfWLepYMbI+jo4HHMvXnWVSH34iQGBTAzyY=',
   'manifest.webmanifest': 'sha256-M+BGET/STGAVbPeoBvBSz1W0kIFhaV0V64VfazlnOrE=',
@@ -23,7 +23,7 @@ const FICHIERS = {
   'images/scenes/marche.svg': 'sha256-96fNWcbhJZAFNnerC68gcRsK27wUpHi/LEg5t77idPk=',
   'images/scenes/salon.svg': 'sha256-8XrolghQRTNARxQlBSSLHKXy/vfwEIkre6nAH9/xT6c=',
   'js/app.js': 'sha256-lgA3pOXNDp0RhP8zt7S3vs1o/aFq7gzuf85SuLHir7M=',
-  'js/ecrans/a-propos.js': 'sha256-04y9QJW9Pww0nRpuPsrkEmQDhyo/2VEgKboewTS2w+g=',
+  'js/ecrans/a-propos.js': 'sha256-jABm9HigUHTOaz+E6xd/qZ4pdOKSFpJMk6q5vxlaAm8=',
   'js/ecrans/accueil.js': 'sha256-K1rKq+VgWw+PVr7wHbp5HpMSSS3h3RAPNvdFKn5CZAo=',
   'js/ecrans/badges.js': 'sha256-/W7Vj23exU5fUJ78haZT6SGkU7K6iIidSl04SlSVdP0=',
   'js/ecrans/bilan.js': 'sha256-Aez9pSSjLwOQhkycyFt/5tBP9D3qUcmwZnNHcaj/Ou0=',
@@ -32,7 +32,7 @@ const FICHIERS = {
   'js/ecrans/conseil.js': 'sha256-I0tSZeha0dK9EQdYJLfk5d4DFolyxJ6ejJPrvW6qNkA=',
   'js/ecrans/fiche.js': 'sha256-V+TudsazsHpU95D7UHaKXk+hnb3SnV2qn9C5Fh3usOk=',
   'js/ecrans/jeu-libre.js': 'sha256-gC+R1kcPlflHLjh3AVPzc7Nmp2WxaiTVekihR7zrPvg=',
-  'js/ecrans/mes-reglages.js': 'sha256-3gnLEupQyMpvDGbjvWpPeEEJeq5l4MvHQ4fYcSF3iak=',
+  'js/ecrans/mes-reglages.js': 'sha256-msXsEhyo96HPkN0mLHq+NiJPYzR9iMjUE9SJcTZSyoI=',
   'js/ecrans/nuancier.js': 'sha256-pG2pMfPTy9Zk97MHq0IStmuOKkn3SSpjx4SAb2JzW+Y=',
   'js/ecrans/partie.js': 'sha256-JRuAUzJK66dlwQi+Rr9SmErPrg4O9fhWL2681patYDg=',
   'js/ecrans/presentation.js': 'sha256-v69YiMOO72PJqBg4t/bugQIrMR5W602tBdHsXjZiEps=',
@@ -46,7 +46,7 @@ const FICHIERS = {
   'js/exercices/tous.js': 'sha256-lvNSvtJRbItPQ/g+lP/g3IYnm9+VolNZcVdDrsIwjac=',
   'js/exercices/trier.js': 'sha256-i8G3/19yMj3q3lU9enjnHVmU+WEjsM6Jzmi4IZrUszE=',
   'js/installation.js': 'sha256-zmgwWp6Pi2FoCXlPo0oiCO6j/nA2w2Gp+tPYCo1vfvw=',
-  'js/interface.js': 'sha256-DrYt8vKcJ2qIVyqkC+enqxuaGy3aPnR3L4MtXORF9Fk=',
+  'js/interface.js': 'sha256-mEMSOUuIYyo6ZJfcZtS7G2pU8dnKkga49KGOC+3yf1s=',
   'js/memoire.js': 'sha256-gn1jz3WWr917XslO9qPqtJhNex7ZT/gBR7v/BY4/SyE=',
   'js/mise-a-jour.js': 'sha256-0hVaa8DDo9PKH3XPVl1zOMNt8aAmv3wf0iXUZEgz/HM=',
   'js/moteur/couleur.js': 'sha256-PIihIHzhwizQ/sFn4QfflquN/shX4WpbFwmommlzdkQ=',
@@ -60,7 +60,7 @@ const FICHIERS = {
   'js/moteur/seance.js': 'sha256-wHgoQpTgcVQoXTZa36Epn+uAwuhjacNGJgEKKo+Fa2Q=',
   'js/reglages.js': 'sha256-h5B5gsh3PlvvnFsRKQQ9ydXbRPf7sBc21ud49fHE450=',
   'js/sources.js': 'sha256-L7DcygZWxIY5de8R6Mcxd2if/yX28MXGcspQFd/GDBk=',
-  'js/version.js': 'sha256-fjvcoZkZ9OurGOa+R6nfnh7CXxbe+sSQvXj8iFbr/BE='
+  'js/version.js': 'sha256-ySXlbZpsGFo4cyuI/NwNNsimsQP936y4Ry7VJjxbbl0='
 };
 
 // Tous les sites de makkura9.github.io partagent la même réserve de fichiers : ne toucher qu'à ce qui porte ce préfixe.
