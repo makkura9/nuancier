@@ -29,6 +29,7 @@ function garnir(e, attributs, enfants) {
 // Dessins de 24 × 24, au trait.
 const ICONES = {
   accueil: 'M4 11.5 12 5l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z',
+  ailleurs: 'M8 16 17 7M9.5 7H17v7.5',
   cadenas: 'M6 11h12v9H6zM8.5 11V7.5a3.5 3.5 0 0 1 7 0V11',
   comparer: 'M4 5h7v14H4zM13 5h7v14h-7z',
   croix: 'M6 6l12 12M18 6 6 18',

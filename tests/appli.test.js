@@ -54,7 +54,7 @@ test('la page de relecture des anecdotes n\'utilise que des fichiers et des fonc
   const relecture = await lire('outils/anecdotes.html');
   const adresses = [...relecture.matchAll(/(?:href="|src="|from '|fetch\(')([^"']+)/g)].map((m) => m[1]);
   assert.equal(adresses.length, 5);
-  for (const a of adresses) assert.ok(a.startsWith('../') && fichiers.includes(a.slice(3)), a);
+  for (const a of adresses) assert.ok(a.startsWith('../') && fichiers.includes(a.slice(3).split('?')[0]), a);
   for (const [, noms, module] of relecture.matchAll(/import \{ (.+) \} from '([^']+)'/g)) {
     const fourni = await import(new URL(module.slice(3), RACINE).href);
     for (const nom of noms.split(', ')) assert.equal(typeof fourni[nom], 'function', nom);

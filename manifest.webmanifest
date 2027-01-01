@@ -1,0 +1,15 @@
+{
+  "name": "Nuancier",
+  "description": "Apprendre à nommer et à reconnaître les nuances de couleurs.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f2f2",
+  "theme_color": "#f2f2f2",
+  "icons": [
+    { "src": "images/icones/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "images/icones/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "images/icones/icone-masquable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

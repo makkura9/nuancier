@@ -79,7 +79,7 @@ export function nouvellePage(adresse = '#/') {
   const ecouteurs = {};
   const ecouter = (type, f) => (ecouteurs[type] ??= []).push(f);
   const zones = { ecran: new Element('main'), onglets: new Element('nav') };
-  const page = { ...zones, prevenir: (type) => ecouteurs[type]?.forEach((f) => f({ type })) };
+  const page = { ...zones, prevenir: (type, details) => ecouteurs[type]?.forEach((f) => f({ type, ...details })) };
   let ici = adresse;
   poser('document', {
     title: '',
@@ -88,7 +88,7 @@ export function nouvellePage(adresse = '#/') {
     createElement: (balise) => new Element(balise),
     createElementNS: (_, balise) => new Element(balise),
     getElementById: (id) => zones[id],
-    querySelector: (choix) => (choix.startsWith('meta') ? { content: '' } : null),
+    querySelector: (choix) => (choix.startsWith('meta') ? { content: '' } : document.body.querySelector(choix)),
     addEventListener: ecouter
   });
   poser('window', { scrollY: 0, scrollTo() {}, addEventListener: ecouter });

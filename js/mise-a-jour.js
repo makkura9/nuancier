@@ -1,40 +1,74 @@
-// Une nouvelle version ne doit pas rester bloquée derrière d'anciens fichiers.
+// L'appli sans réseau, et le passage à une nouvelle version.
 //
-// Le navigateur garde les fichiers une dizaine de minutes, chacun de son côté : juste après une mise en ligne,
-// il pourrait mélanger l'ancienne et la nouvelle version. On lit donc version.json sans passer par cette réserve.
-// S'il annonce autre chose que la version qui tourne, on propose de tout recharger d'un coup.
+// D'ordinaire, sw.js garde l'appli dans l'appareil et prépare la suivante à part : on propose d'en changer quand elle est
+// complète. Là où il ne peut pas servir (navigation privée, par exemple), on compare version.json à la version qui tourne.
+// Dans les deux cas, une nouvelle version ne reste jamais bloquée derrière d'anciens fichiers.
 
 import { el } from './interface.js';
 import { VERSION } from './version.js';
 
-async function versionEnLigne() {
-  const reponse = await fetch('version.json', { cache: 'no-store' });
-  if (!reponse.ok) throw new Error(`Réponse ${reponse.status}`);
-  return reponse.json();
-}
+let dire;
+/** L'appli est-elle entière dans l'appareil ? Promesse tenue dès qu'on le sait : false si ce navigateur ne le permet pas. */
+export const sansReseau = new Promise((suite) => (dire = suite));
 
-function proposer({ version, fichiers }) {
+/** Annonce une nouvelle version, une seule fois. « installer » doit finir par recharger la page. */
+function proposer(installer) {
   if (document.querySelector('.nouvelle-version')) return;
-  const installer = async (e) => {
+  const accepter = (e) => {
     e.target.disabled = true;
     e.target.textContent = 'Un instant…';
-    await Promise.allSettled(fichiers.map((f) => fetch(f, { cache: 'reload' })));
-    location.reload();
+    installer();
   };
-  document.body.append(el('div', { class: 'nouvelle-version', role: 'status' }, `Une nouvelle version est prête (${version}).`, el('button', { type: 'button', onclick: installer }, 'Mettre à jour')));
+  document.body.append(el('div', { class: 'nouvelle-version', role: 'status' }, el('span', {}, 'Une nouvelle version est prête.'), el('button', { type: 'button', onclick: accepter }, 'Mettre à jour')));
 }
 
-export function surveillerLaVersion() {
-  const verifier = async () => {
-    try {
-      const enLigne = await versionEnLigne();
-      if (enLigne.version !== VERSION) proposer(enLigne);
-    } catch {
-      // Hors ligne : on garde la version présente.
-    }
+const recharger = () => location.reload();
+
+/** Avec sw.js. Rend de quoi chercher une nouvelle version. */
+async function garderLAppli() {
+  const { serviceWorker } = navigator;
+  if (serviceWorker.controller) dire(true); // cette page vient déjà de la réserve
+  const inscription = await serviceWorker.register('sw.js');
+  serviceWorker.ready.then(() => dire(true));
+
+  const remplacer = () => {
+    const nouvelle = inscription.waiting;
+    if (!nouvelle) return recharger(); // elle a déjà pris la place
+    nouvelle.addEventListener('statechange', () => nouvelle.state === 'activated' && recharger());
+    nouvelle.postMessage('remplacer');
   };
-  verifier();
+  const suivre = (arrivante) =>
+    arrivante?.addEventListener('statechange', () => {
+      // La toute première installation ne remplace rien : pas d'annonce.
+      if (arrivante.state === 'installed' && inscription.active) proposer(remplacer);
+    });
+  if (inscription.waiting) proposer(remplacer);
+  suivre(inscription.installing);
+  inscription.addEventListener('updatefound', () => suivre(inscription.installing));
+  // La mise à jour a été acceptée ici, ou dans un autre onglet.
+  serviceWorker.addEventListener('controllerchange', recharger);
+  return () => inscription.update();
+}
+
+/** Sans sw.js. Le navigateur garde chaque fichier une dizaine de minutes : on les redemande tous avant de recharger. */
+async function comparerLesVersions() {
+  const reponse = await fetch('version.json', { cache: 'no-store' });
+  if (!reponse.ok) throw new Error(`Réponse ${reponse.status}`);
+  const { version, fichiers } = await reponse.json();
+  if (version !== VERSION) proposer(() => Promise.allSettled(fichiers.map((f) => fetch(f, { cache: 'reload' }))).then(recharger));
+}
+
+export async function surveillerLaVersion() {
+  let verifier;
+  try {
+    verifier = await garderLAppli();
+  } catch {
+    dire(false);
+    verifier = comparerLesVersions;
+    verifier().catch(() => {});
+  }
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') verifier();
+    // Sans réseau, la recherche échoue : on garde la version présente.
+    if (document.visibilityState === 'visible') verifier().catch(() => {});
   });
 }

@@ -27,7 +27,7 @@ while (enLigne !== VERSION && Date.now() - debut < ATTENTE_MAXIMALE) {
   enLigne = await versionEnLigne();
 }
 
-const fichiers = [...(await fichiersDeLAppli()), 'version.json'];
+const fichiers = [...(await fichiersDeLAppli()), 'version.json', 'sw.js'];
 const comparaisons = await Promise.all(
   fichiers.map(async (f) => {
     try {

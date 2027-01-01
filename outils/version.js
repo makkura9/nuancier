@@ -1,7 +1,8 @@
-// Prépare une mise en ligne : inscrit le numéro de version et la liste des fichiers de l'appli.
+// Prépare une mise en ligne : inscrit le numéro de version, la liste des fichiers de l'appli et leurs empreintes.
 // Lancement : node outils/version.js 0.3.0
 
-import { readdir, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { readFile, readdir, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
 const RACINE = new URL('../', import.meta.url);
@@ -18,7 +19,16 @@ export async function fichiersDeLAppli() {
         .map((f) => `${dossier}/${decodeURIComponent(pathToFileURL(`${f.parentPath}/${f.name}`).pathname).slice(base.length)}`);
     })
   );
-  return ['index.html', ...listes.flat().sort()];
+  return ['index.html', 'manifest.webmanifest', ...listes.flat().sort()];
+}
+
+/** sw.js tel qu'il doit être pour cette version : son numéro, et l'empreinte de chaque fichier. */
+export async function completerLeGardien(code, version) {
+  const empreinte = async (f) => `sha256-${createHash('sha256').update(await readFile(new URL(f, RACINE))).digest('base64')}`;
+  const lignes = await Promise.all((await fichiersDeLAppli()).map(async (f) => `  '${f}': '${await empreinte(f)}'`));
+  return code
+    .replace(/^const VERSION = .*$/m, `const VERSION = '${version}';`)
+    .replace(/^const FICHIERS = \{[^}]*\};$/m, () => `const FICHIERS = {\n${lignes.join(',\n')}\n};`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
@@ -29,5 +39,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   await writeFile(new URL('js/version.js', RACINE), `// Écrit par outils/version.js. Ne pas modifier à la main.\nexport const VERSION = '${version}';\nexport const DATE = '${date}';\n`);
   const fichiers = await fichiersDeLAppli();
   await writeFile(new URL('version.json', RACINE), `${JSON.stringify({ version, date, fichiers }, null, 2)}\n`);
+  // En dernier : les empreintes portent sur les fichiers définitifs, js/version.js compris.
+  const gardien = new URL('sw.js', RACINE);
+  await writeFile(gardien, await completerLeGardien(await readFile(gardien, 'utf8'), version));
   console.log(`Version ${version}, ${fichiers.length} fichiers.`);
 }

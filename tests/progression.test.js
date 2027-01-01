@@ -7,6 +7,7 @@ import { bilan } from '../js/ecrans/bilan.js';
 import { fiche } from '../js/ecrans/fiche.js';
 import { progressionVide } from '../js/moteur/sauvegarde.js';
 import { nomDeLaSource } from '../js/sources.js';
+import { VERSION } from '../js/version.js';
 import { boutonDit, cliquer, deClasse, hasardDe, lancerLAppli, lienDit, nuances, parId, repondreSelon, stockage, texte, tous } from './page-factice.js';
 
 // Un lundi, à midi
@@ -171,6 +172,41 @@ test('l\'appli ouverte deux fois : la page qui dormait reprend ce que l\'autre a
   assert.match(texte(page.ecran), /Matière grise niveau 3 1 jour de suite/);
 });
 
+test('À propos : ce que vaut le catalogue, ses sources et leurs licences, et la version', async () => {
+  neuf();
+  const page = await lancerLAppli('#/a-propos');
+  const dit = texte(page.ecran);
+  const combien = (statut) => nuances.filter((n) => n.statut === statut).length;
+  assert.ok(dit.includes(`Sur 120 nuances, ${combien('confirmé')} sont confirmées`) && dit.includes(`${combien('arbitré')} ont été tranchées`) && dit.includes(`et ${combien('source unique')} n'ont qu'une source`), dit);
+  for (const mention of ['CC BY-SA 4.0', '© 2022 David Aerne, licence MIT', 'CC BY 4.0', 'CC0', 'Pas de compte, pas de serveur']) assert.ok(dit.includes(mention), mention);
+  assert.match(dit, new RegExp(`Version ${VERSION.replaceAll('.', '\\.')}, \\d+ \\S+ \\d{4}$`));
+  const dehors = tous(page.ecran).filter((x) => x.attributs.href?.startsWith('http'));
+  assert.equal(new Set(dehors.map((x) => x.attributs.href)).size, 10);
+  for (const x of dehors) assert.deepEqual([x.attributs.target, x.attributs.rel], ['_blank', 'noopener'], x.attributs.href);
+});
+
+test('un jour sans rien à revoir : l\'accueil rappelle qu\'une partie garde la série', async () => {
+  neuf();
+  // Tout est su, sauf une nuance qui revient dans deux jours
+  const su = { boite: 6, vue: numero(-1), depuis: numero(-1), acquise: numero(-1) };
+  const connues = Object.fromEntries(nuances.map((n) => [n.id, { ...su }]));
+  connues['vert-olive'] = { ...su, boite: 2, vue: numero(0) };
+  const preparer = (joues) => mettre('progression', { ...progressionVide(), points: 500, nuances: connues, joues });
+  const rappel = /Une partie suffit pour garder votre série\./;
+
+  preparer([numero(-2), numero(-1)]);
+  const page = await lancerLAppli();
+  assert.match(texte(page.ecran), /2 jours de suite.*Rien à revoir aujourd'hui\. Prochaine séance dans \d+ jours\. Une partie suffit pour garder votre série\. Jouer/);
+  toucher(page, /^Jouer/);
+  finir(page, 'partie', () => true);
+  location.hash = '#/';
+  assert.match(texte(page.ecran), /3 jours de suite.*Rien à revoir/);
+  assert.doesNotMatch(texte(page.ecran), rappel, 'c\'est fait');
+
+  preparer([numero(-20)]);
+  assert.doesNotMatch(texte((await lancerLAppli()).ecran), rappel, 'aucune série à garder');
+});
+
 test('dix-huit jours de séances : le palier 2 s\'ouvre, et le bilan l\'annonce', async () => {
   neuf();
   const hasard = hasardDe(7);
@@ -180,7 +216,7 @@ test('dix-huit jours de séances : le palier 2 s\'ouvre, et le bilan l\'annonce'
     const page = await lancerLAppli();
     const accueil = texte(page.ecran);
     if (!boutonDit(page.ecran, /^Séance du jour/)) {
-      assert.match(accueil, /Rien à revoir aujourd'hui\. (Demain|Prochaine séance)/);
+      assert.match(accueil, /Rien à revoir aujourd'hui\. (Demain|Prochaine séance).*votre série\./);
       continue;
     }
     toucher(page, /^Séance du jour/);
@@ -312,7 +348,7 @@ test('réglages : exporter, puis importer sur un autre appareil', async () => {
   location.hash = '#/reglages';
   const choisir = (f) => tous(page.ecran).find((x) => x.attributs.type === 'file').ecouteurs.change({ target: { files: [f], value: 'C:\\fakepath' } });
   await choisir(new File(['{"appli":"autre"}'], 'autre.json'));
-  assert.match(texte(page.ecran), /Ce fichier ne vient pas de Nuancier\.$/);
+  assert.match(texte(page.ecran), /Ce fichier ne vient pas de Nuancier\./);
   await choisir(fichier);
   assert.match(texte(page.ecran), new RegExp(`Ce fichier du 4 janvier 2027 contient 3 nuances découvertes et ${progression.points} points\\. Il remplacera votre progression actuelle : 0 nuance découverte et 40 points\\.`));
   assert.equal(gardee('progression').points, 40, 'rien ne change sans accord');

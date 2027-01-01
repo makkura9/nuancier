@@ -47,7 +47,8 @@
   import { nomDeLaSource } from '../js/sources.js';
 
   const CLE = 'anecdotes-a-revoir';
-  const nuances = await (await fetch('../donnees/nuances.json', { cache: 'no-cache' })).json();
+  // « ?relecture » : lu en ligne à chaque fois, et non dans la version que l'appli garde pour le mode avion.
+  const nuances = await (await fetch('../donnees/nuances.json?relecture', { cache: 'no-cache' })).json();
   const racontees = nuances.filter((n) => n.anecdote);
   const aRevoir = new Set(lire(CLE, []));
 

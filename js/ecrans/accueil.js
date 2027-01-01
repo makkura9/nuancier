@@ -58,12 +58,18 @@ export function accueil(contexte) {
   const etapes = enPause || faite ? [] : programme(contexte, jour);
   const grand = (texte, detail, action) => el('button', { type: 'button', class: 'bouton grand', onclick: action }, texte, el('small', {}, detail));
 
+  /** Un jour sans séance, rien n'oblige à jouer, mais la série s'arrêterait sans prévenir. */
+  const rappeler = () => {
+    const { jours, aJoue } = serieDeJours(contexte.progression.joues, jour);
+    return jours > 0 && !aJoue ? ' Une partie suffit pour garder votre série.' : '';
+  };
+
   const actions = () => {
     if (enPause) return [grand('Reprendre la séance', enPause, () => contexte.aller('/seance'))];
     if (etapes.length > 0) return [grand('Séance du jour', decrireLeProgramme(compterLesEtapes(etapes)), () => nouvelleSeance(contexte))];
     const options = optionsGardees(contexte);
     return [
-      el('p', { class: 'seance-faite' }, faite && icone('coche'), el('span', {}, el('strong', {}, faite ? 'Séance du jour terminée.' : 'Rien à revoir aujourd\'hui.'), ` ${annoncerLaProchaine(contexte, jour)}`)),
+      el('p', { class: 'seance-faite' }, faite && icone('coche'), el('span', {}, el('strong', {}, faite ? 'Séance du jour terminée.' : 'Rien à revoir aujourd\'hui.'), ` ${annoncerLaProchaine(contexte, jour)}${rappeler()}`)),
       grand('Jouer', decrireOptions(options), () => nouvellePartie(contexte, options))
     ];
   };

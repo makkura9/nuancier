@@ -139,6 +139,7 @@ nuancier/
 │   ├── reglages.js          tous les seuils, à un seul endroit            phase 1
 │   ├── interface.js         boutons, aplats, icônes, communs aux écrans   phase 3
 │   ├── memoire.js           ce que garde le navigateur                    phase 3
+│   ├── installation.js      installer l'appli sur l'écran d'accueil       phase 8
 │   ├── mise-a-jour.js       propose la nouvelle version                   phase 3
 │   ├── sources.js           noms des sources affichés dans les fiches     phase 3
 │   ├── version.js           la version qui tourne                         phase 3
@@ -172,6 +173,7 @@ nuancier/
 ├── tests/                   un fichier par sujet                          phase 1
 ├── docs/
 │   ├── cahier-des-charges.md                                              fait
+│   ├── ecrans.png           l'image du README                             phase 8
 │   └── plan.md              ce document                                   fait
 ├── CLAUDE.md                règles de travail                             fait
 ├── README.md                présentation du projet                        phase 8
@@ -202,7 +204,7 @@ Une barre en bas de l'écran, sous le pouce : **Accueil, Jeu libre, Nuancier, Pr
 | Comparaison | Deux nuances au choix et ce qui les distingue | 3 |
 | Progrès | Niveau et titre, badges, paliers, série et joker | 5 |
 | Mes confusions | Nuances confondues, avec un bouton pour les opposer en duel | 5 |
-| Réglages | Tout débloquer, exporter, importer, revoir le conseil d'affichage | 5 |
+| Réglages | Tout débloquer, exporter, importer, revoir le conseil d'affichage, installer l'appli, état du mode avion | 5, complété en 8 |
 | À propos | Le catalogue est une convention, sources et licences, version de l'appli | 3 |
 
 Le Nuancier montre les 120 nuances dès le début : les paliers ne limitent que les exercices. Les écrans où l'on juge une couleur sont en gris neutre ; la fantaisie va dans Accueil, Bilan et Progrès.
@@ -378,3 +380,46 @@ Phase validée le 31 décembre 2026. Vous m'avez alors demandé d'enchaîner les
 **Ce qui a été contrôlé.** Les 120 fiches et un bilan à cinq nuances acquises, en 390 × 844, 320 × 568 et 844 × 390 px, et avec le texte agrandi à 200 % : sur une fiche, des noms longs dépassaient de l'écran, c'est corrigé. La fiche et la page de relecture dans Firefox. 21 erreurs volontaires : une avait échappé aux tests, qui ont été complétés.
 
 **Ce qui ne l'a pas été.** Chaque anecdote repose sur une seule source. Les dates sont celles des premiers emplois relevés par le dictionnaire : des recherches plus récentes ont pu remonter plus loin.
+
+## 15. Ce que la phase 8 a fixé
+
+**Sans réseau.** À la première visite, l'appli entière (54 fichiers, 345 Ko) est gardée dans l'appareil. Réglages dit quand elle est prête pour le mode avion.
+
+**Jamais deux versions mélangées.** `sw.js` contient l'empreinte de chaque fichier. S'il en manque un, ou s'il vient d'une autre version, rien n'est gardé et le navigateur recommence plus tard.
+
+**Mettre à jour.** La nouvelle version se prépare à part. Une fois complète, elle est annoncée, jamais pendant une partie. Sans réponse, elle prend la place après la fermeture de l'appli. Si le navigateur refuse de garder l'appli, `version.json` sert encore à repérer la nouvelle version, comme depuis la phase 3.
+
+**Les autres sites du compte** (point 20). Ils partagent cette réserve de fichiers. Nuancier n'y jette que ce qui porte son préfixe, et si un autre site la vidait, il la remplirait à nouveau à la visite suivante.
+
+**Installer.** Réglages affiche un bouton quand le navigateur le permet, sinon la marche à suivre. Sur iPhone, l'appli installée a sa propre mémoire (point 10) : il faut exporter avant, puis importer. D'après [WebKit](https://webkit.org/tracking-prevention/), l'effacement des données après sept jours sans visite ne vise pas les applis de l'écran d'accueil.
+
+**Série.** Certains jours, il n'y a rien à revoir. L'accueil rappelle maintenant qu'une partie suffit pour la garder : sans cela, on pouvait la perdre sans le savoir.
+
+**À propos.** Chaque source est une ligne entière à toucher. C'étaient les derniers liens de moins de 44 px.
+
+**Icônes.** Les images PNG sont tirées de `images/icones/icone.svg` avec Chrome.
+
+### Contrôle final
+
+| Section | Demande | Ce qui le montre |
+|---|---|---|
+| 3 | 120 nuances, six paliers de 20, vos trois verts au plus tard au palier 2 | `catalogue.test.js`. Ils sont au palier 1. 84 valeurs confirmées, 32 arbitrées par vous, 4 à source unique |
+| 4 | Le calcul des écarts | Vos trois valeurs de contrôle et 34 paires publiées, dans `couleur.test.js` |
+| 5 | Six exercices, une seule bonne réponse, une explication à chaque fois | 10 000 questions par type d'exercice ; 300 jouées dans Chrome à quatre tailles d'écran |
+| 5 | Mode terrain | 10 000 questions ; écart de 3 au plus, et deux fois plus proche du bon nom que des autres |
+| 5 | Ni chronomètre ni compte à rebours | Aucune minuterie dans l'appli, sauf pour libérer la mémoire après un export |
+| 6 et 7 | Séance, révisions, confusions, points, badges, série, anecdotes | Quatre parcours entiers dans Chrome, à dates simulées : 596 séances, de la première nuance à la dernière |
+| 8 | Fond gris neutre et couleurs exactes | 48 écrans d'exercice comparés pixel par pixel : chaque nuance a exactement la valeur du catalogue, et tout le reste est gris. 7 autres écrans montrent les mêmes valeurs |
+| 8 | Ni mode sombre automatique, ni animation imposée | Les mêmes mesures, mode sombre forcé et animations réduites |
+| 8 | 44 px et texte lisible | Chaque écran mesuré en 390 × 844, 320 × 568 et 844 × 390 px, puis avec un texte doublé. Contraste de 4,5 au moins, 3 pour les gros titres |
+| 9 | Rien d'extérieur, chemins relatifs, `noindex` | `appli.test.js` |
+| 9 | Aucune donnée personnelle | Recherche dans tout l'historique git : un seul auteur, anonyme |
+| 9 | Installable, hors ligne, mise à jour | Chrome juge l'appli installable. Serveur coupé : une séance entière dans Chrome et dans Firefox. Nouvelle version acceptée, ignorée, abîmée puis réparée, dans deux onglets |
+| 9 | Données absentes ou abîmées, export et import | `sauvegarde.test.js`, `progression.test.js`, et de vrais fichiers en phase 5 |
+| 9 | Changement d'heure | `revision.test.js` |
+
+**Erreurs volontaires.** 61 dans le code de cette phase : deux avaient échappé aux tests, qui ont été complétés et les détectent maintenant toutes.
+
+**Ce qui n'a pas été contrôlé.** Safari et l'iPhone, l'installation sur un vrai téléphone, et les mots exacts des menus, qui changent d'un appareil à l'autre.
+
+**Reste à décider.** La licence du dépôt (section 6).

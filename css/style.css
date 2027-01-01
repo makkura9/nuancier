@@ -172,6 +172,13 @@ main:focus {
   font-size: 0.9375rem;
 }
 
+/* Un lien dans une phrase : la zone à toucher dépasse du mot, sans écarter les lignes. */
+.aide a {
+  display: inline-block;
+  margin-block: -0.75rem;
+  padding-block: 0.75rem;
+}
+
 /* --- Mise en page ------------------------------------------------------------------------------------------- */
 
 .page {
@@ -212,7 +219,7 @@ body[data-ambiance='gris'] #onglets {
   gap: 0.125rem;
   padding: 0.5rem 0.25rem 0.45rem;
   color: var(--encre-2);
-  font-size: 0.8125rem;
+  font-size: min(0.8125rem, 5vw);
   text-decoration: none;
 }
 
@@ -257,7 +264,7 @@ body[data-ambiance='gris'] #onglets {
   gap: 0.6rem;
   width: 100%;
   min-height: 3.5rem;
-  padding: 0.75rem 1.25rem;
+  padding: 0.75rem min(1.25rem, 5vw);
   border: 0;
   border-radius: var(--rayon);
   background: var(--encre);
@@ -344,9 +351,9 @@ body[data-onglets] .pied {
 
 /* Trois chiffres côte à côte : niveau, série, palier */
 .situation {
-  display: grid;
-  grid-template-columns: 1.25fr 1fr 1fr;
-  gap: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 0.75rem;
   margin-bottom: 0.75rem;
   padding-block: 0.6rem;
   border-block: 1px solid var(--trait);
@@ -355,9 +362,14 @@ body[data-onglets] .pied {
 }
 
 .situation > * {
+  flex: 1 1 0;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+}
+
+.situation > :first-child {
+  flex-grow: 1.25;
 }
 
 .situation small {
@@ -380,7 +392,7 @@ body[data-onglets] .pied {
 
 /* Sa taille suit aussi la hauteur de l'écran, pour que les boutons restent visibles sans défiler. */
 .eventail {
-  --largeur: min(100% + 1.5rem, 32rem, 48dvh);
+  --largeur: min(100% + 1.5rem, 100vw, 32rem, 48dvh);
   display: block;
   width: var(--largeur);
   margin-block: -1.5rem 0.25rem;
@@ -1218,7 +1230,7 @@ figcaption span {
   text-decoration: none;
 }
 
-.lignes a > span:nth-child(2) {
+.lignes a > span:not(.bandeau, .rang) {
   flex: 1;
   min-width: 0;
   overflow-wrap: anywhere;
@@ -1321,9 +1333,10 @@ figcaption span {
 
 .bascule {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.5rem 1rem;
   margin-top: 1.25rem;
   padding-block: 0.75rem;
   border-top: 1px solid var(--trait);
@@ -1332,6 +1345,7 @@ figcaption span {
 }
 
 .bascule > span {
+  flex: 1 1 0;
   display: grid;
 }
 
@@ -1372,7 +1386,8 @@ figcaption span {
   left: 1.75rem;
 }
 
-.mes-reglages .lignes {
+.mes-reglages .lignes,
+.texte .lignes {
   border-bottom: 1px solid var(--trait);
 }
 
@@ -1615,8 +1630,16 @@ figcaption span {
 /* --- Textes et messages ---------------------------------------------------------------------------------------- */
 
 .texte p + p,
-.texte li + li {
+.texte .lignes {
   margin-top: 0.6rem;
+}
+
+.texte .lignes a {
+  padding-block: 0.6rem;
+}
+
+.texte .lignes + p {
+  margin-top: 1rem;
 }
 
 .texte .aide {
@@ -1631,30 +1654,63 @@ figcaption span {
   padding: var(--marge);
 }
 
+/* Une carte blanche, pour ne pas la confondre avec les boutons noirs qu'elle peut frôler.
+   Elle reste en vue, mais elle a sa place en fin de page : rien n'est caché pour de bon. */
 .nouvelle-version {
-  position: fixed;
-  inset: auto var(--marge) calc(5rem + env(safe-area-inset-bottom));
+  --bas: calc(1rem + env(safe-area-inset-bottom));
+  position: sticky;
+  bottom: var(--bas);
   z-index: 3;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  max-width: 32rem;
-  margin-inline: auto;
+  gap: 0.5rem 1rem;
+  width: min(100% - 2 * var(--marge), 32rem);
+  margin: 0 auto var(--bas);
   padding: 0.6rem 0.6rem 0.6rem 1rem;
+  border: 1.5px solid var(--encre);
   border-radius: var(--rayon);
-  background: var(--encre);
-  color: var(--blanc);
+  background: var(--blanc);
+}
+
+body[data-onglets] .nouvelle-version {
+  --bas: calc(5rem + env(safe-area-inset-bottom));
+}
+
+body:has(.nouvelle-version) {
+  display: flex;
+  flex-direction: column;
+}
+
+body:has(.nouvelle-version) #ecran {
+  flex: 1 0 auto;
+}
+
+/* En pleine partie, et sur le bouton « Commencer », elle recouvrirait ce qu'il faut toucher : elle attend l'écran suivant. */
+body[data-ambiance='gris']:not([data-onglets]) .nouvelle-version,
+body:has(.pied) .nouvelle-version {
+  display: none;
+}
+
+/* Là où elle se montre, c'est elle qui laisse sa place à la barre du bas. */
+body[data-onglets]:has(.nouvelle-version):not(:has(.pied)) #ecran {
+  padding-bottom: 0;
+}
+
+.nouvelle-version span {
+  flex: 1 1 9rem;
+  line-height: 1.3;
 }
 
 .nouvelle-version button {
-  flex: none;
+  flex: 0 1 auto;
   min-height: 2.75rem;
-  padding: 0 1rem;
+  padding: 0.3rem 1rem;
   border: 0;
   border-radius: 0.6rem;
-  background: var(--blanc);
-  color: var(--encre);
+  background: var(--encre);
+  color: var(--blanc);
   font-weight: 650;
   cursor: pointer;
 }

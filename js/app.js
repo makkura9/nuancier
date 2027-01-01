@@ -11,6 +11,7 @@ import { mesReglages } from './ecrans/mes-reglages.js';
 import { nuancier } from './ecrans/nuancier.js';
 import { garderLesParties, partie, retrouver, seance } from './ecrans/partie.js';
 import { progres } from './ecrans/progres.js';
+import { surveillerLInstallation } from './installation.js';
 import { el, icone } from './interface.js';
 import { aChangeAilleurs, garder, lire } from './memoire.js';
 import { surveillerLaVersion } from './mise-a-jour.js';
@@ -185,4 +186,5 @@ async function demarrer() {
   surveillerLaVersion();
 }
 
+surveillerLInstallation(); // sans attendre le catalogue : le navigateur peut annoncer l'installation avant
 demarrer();

@@ -2,6 +2,9 @@
 //
 // Un navigateur refuse de lire le catalogue quand on ouvre index.html d'un double-clic : il faut une adresse http.
 // L'appli est servie dans /nuancier/, comme sur GitHub Pages, et seulement pour ce PC.
+//
+// D'ordinaire, sw.js n'est pas servi : le navigateur garderait l'appli, et vos modifications ne se verraient pas.
+// Pour essayer le mode avion : PORT=8090 node outils/serveur.js avion. Un autre port, donc une autre mémoire.
 
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
@@ -11,6 +14,7 @@ import { fileURLToPath } from 'node:url';
 const RACINE = normalize(fileURLToPath(new URL('..', import.meta.url)));
 const DOSSIER = '/nuancier/';
 const PORT = Number(process.env.PORT) || 8080;
+const MODE_AVION = process.argv.includes('avion');
 const TYPES = {
   '.css': 'text/css',
   '.html': 'text/html',
@@ -32,6 +36,7 @@ const serveur = createServer(async (requete, reponse) => {
     if (!pathname.startsWith(DOSSIER)) throw new Error('hors du dossier');
     const chemin = decodeURIComponent(pathname.slice(DOSSIER.length)) || 'index.html';
     const fichier = join(RACINE, chemin);
+    if (chemin === 'sw.js' && !MODE_AVION) throw new Error('réservé au mode avion');
     // Rien en dehors du projet, ni les dossiers cachés comme .git
     if (!fichier.startsWith(RACINE) || chemin.split(/[\\/]/).some((x) => x.startsWith('.'))) throw new Error('interdit');
     const contenu = await readFile(fichier);
